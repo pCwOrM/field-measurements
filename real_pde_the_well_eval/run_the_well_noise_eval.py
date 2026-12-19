@@ -88,6 +88,11 @@ def _downsample_2d_to_128(arr_t_nx_ny: np.ndarray) -> np.ndarray:
 
 def _stream_single_hdf5(rel_path: str, n_trajs: int = 3, t_start: int = 120, T: int = 8) -> Dict[str, Any]:
     url = f"https://huggingface.co/datasets/polymathic-ai/rayleigh_benard/resolve/main/{rel_path}"
+    if fsspec is None or h5py is None:
+        raise ImportError(
+            "Streaming from HuggingFace requires fsspec, aiohttp, and h5py "
+            "(install with: pip install -r requirements-full.txt)."
+        )
     fs = fsspec.filesystem("http")
     last_err: Exception | None = None
     for attempt in range(3):
@@ -98,8 +103,8 @@ def _stream_single_hdf5(rel_path: str, n_trajs: int = 3, t_start: int = 120, T: 
                 x_arr = np.asarray(hf["dimensions"]["x"][:], dtype=np.float64)
                 y_arr = np.asarray(hf["dimensions"]["y"][:], dtype=np.float64)
                 t_arr = np.asarray(hf["dimensions"]["time"][:], dtype=np.float64)
-                # After 4x x-averaging from 512 -> 128: dx = 4 * (x[1]-x[0]), dy = y[1]-y[0]
-                dx = float((x_arr[-1] - x_arr[0]) / 127.0)
+                # After 4x x-averaging from 512 -> 128 on periodic x: dx = 4 * (x[1]-x[0]), dy = (y[-1]-y[0]) / 127
+                dx = float(4.0 * (x_arr[1] - x_arr[0]))
                 dy = float((y_arr[-1] - y_arr[0]) / 127.0)
                 dt = float(t_arr[1] - t_arr[0])
 
@@ -217,11 +222,15 @@ def _extract_features_all(
         for i in range(N):
             x12 = np.zeros((1, T, 12, H, W), dtype=np.float32)
             x12[0, :, 0:4] = clips4[i]
-            xt = torch_mod.from_numpy(x12)
+            # Transpose spatial axes (-2, -1) back to native (x periodic [dx], y wall-bounded [dy])
+            # consistently for BOTH base/evolved programs AND families_74_77 so div = dvx/dx + dvy/dy,
+            # vort = dvy/dx - dvx/dy, and wall masks [..., 2:-2] act on the physical y walls!
+            x12_xy = np.ascontiguousarray(np.swapaxes(x12, -2, -1))
+            xt = torch_mod.from_numpy(x12_xy)
             out_m = model({
                 "x": xt,
-                "dx": torch_mod.tensor([float(dy_arr[i])], dtype=torch_mod.float32),
-                "dy": torch_mod.tensor([float(dx_arr[i])], dtype=torch_mod.float32),
+                "dx": torch_mod.tensor([float(dx_arr[i])], dtype=torch_mod.float32),
+                "dy": torch_mod.tensor([float(dy_arr[i])], dtype=torch_mod.float32),
                 "dt": torch_mod.tensor([float(dt_arr[i])], dtype=torch_mod.float32),
             })
             if isinstance(out_m, dict):
@@ -230,9 +239,12 @@ def _extract_features_all(
             z = np.nan_to_num(z, nan=0.0, posinf=0.0, neginf=0.0)
             F_base_rows.append(z)
 
-            # Transpose spatial axes (-2,-1) back to native (x periodic [dx], y wall-bounded [dy]) for families_74_77
             f_ext = compute_families_74_77_single(
-                np.swapaxes(x12[0], -2, -1), dx=float(dx_arr[i]), dy=float(dy_arr[i]), dt=float(dt_arr[i])
+                x12_xy[0],
+                dx=float(dx_arr[i]),
+                dy=float(dy_arr[i]),
+                dt=float(dt_arr[i]),
+                periodic_y=False,
             )
             f_ext = np.nan_to_num(f_ext, nan=0.0, posinf=0.0, neginf=0.0)
             F_ext_rows.append(f_ext)

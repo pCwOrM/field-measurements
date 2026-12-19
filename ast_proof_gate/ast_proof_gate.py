@@ -209,9 +209,10 @@ class PhysicsASTAnalyzer(ast.NodeVisitor):
             if isinstance(node.op, ast.Mult):
                 src_l = ast.unparse(node.left)
                 src_r = ast.unparse(node.right)
+                # Require leading temporal axis slice (`[:-1` / `[1:`) rather than spatial `[:, :-1]`
                 if (
-                    (":-1" in src_l and "1:" in src_r)
-                    or (":-1" in src_r and "1:" in src_l)
+                    ("[:-1" in src_l and "[1:" in src_r)
+                    or ("[:-1" in src_r and "[1:" in src_l)
                     or ("_t" in src_l and "_t1" in src_r)
                     or ("_t1" in src_l and "_t" in src_r)
                 ):
@@ -309,7 +310,16 @@ class PhysicsASTAnalyzer(ast.NodeVisitor):
                 return None
             if cname in ("mean", "sum", "abs", "rms", "std", "mean_spatial"):
                 return self._infer_expr_dim(node.args[0]) if node.args else (0, 0, 0)
-            if cname in ("log", "log10", "log1p", "asinh", "sin", "cos", "tanh", "exp", "zernike_fourier"):
+            if cname in ("sin", "cos", "tanh", "exp"):
+                if node.args:
+                    arg_d = self._infer_expr_dim(node.args[0])
+                    if arg_d is not None and arg_d != (0, 0, 0):
+                        self.has_dim_addition_error = True
+                        self._add_fail(f"DIM_TRANSCENDENTAL_NON_DIMLESS({cname}:{arg_d})")
+                return (0, 0, 0)
+            if cname in ("log", "log10", "log1p", "asinh", "zernike_fourier"):
+                if node.args:
+                    self._infer_expr_dim(node.args[0])
                 return (0, 0, 0)
             if cname == "sqrt" and node.args:
                 bd = self._infer_expr_dim(node.args[0])
@@ -358,10 +368,9 @@ class PhysicsASTAnalyzer(ast.NodeVisitor):
                     self._add_fail("FIXED_DIM_THRESHOLD(breaks_unit_rescaling)")
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        # Record formal parameters without marking dx/dy as used unless actually referenced in body
         for arg in node.args.args:
             self.param_names.add(arg.arg)
-            if arg.arg in ("dx", "dy", "h", "Lx", "Ly"):
-                self.uses_dx_dy = True
         for stmt in node.body:
             self.visit(stmt)
 
@@ -401,9 +410,13 @@ class PhysicsASTAnalyzer(ast.NodeVisitor):
                 return f"(DimExpr.diff ({dL}) ({dT}) ({dM}) {a0})"
             if cname in ("mean", "sum", "abs", "rms", "std", "mean_spatial") and node.args:
                 return self._lower_dim_expr(node.args[0])
-            if cname in ("log", "log10", "log1p", "asinh", "sin", "cos", "tanh", "exp", "zernike_fourier"):
+            if cname in ("sin", "cos", "tanh", "exp"):
                 if node.args:
                     return f"(DimExpr.dimlessOp {self._lower_dim_expr(node.args[0])})"
+                return "DimExpr.const"
+            if cname in ("log", "log10", "log1p", "asinh", "zernike_fourier"):
+                if node.args:
+                    return f"(DimExpr.logOp {self._lower_dim_expr(node.args[0])})"
                 return "DimExpr.const"
             if cname == "sqrt" and node.args:
                 return f"(DimExpr.sqrt {self._lower_dim_expr(node.args[0])})"
@@ -476,7 +489,7 @@ def audit_python_source_ast(
         analyzer._add_fail(f"GRID64_CRASH_RISK(pad={analyzer.max_pad}>30)")
     if analyzer.deriv_order >= 1 and analyzer.has_raw_fd_diff and not analyzer.uses_dx_dy:
         analyzer._add_fail("MISSING_DX_DY_SCALING(anisotropic_and_refinement_bias)")
-    if analyzer.deriv_order >= 2 and not analyzer.uses_lag1_cross:
+    if analyzer.deriv_order >= 2:
         analyzer._add_fail("UNREGULARIZED_2ND_ORDER_NOISE_BLOWUP(20/(kh)^2)")
     if expected_dim is not None and analyzer.return_dim is not None:
         if analyzer.return_dim != expected_dim:
@@ -537,6 +550,7 @@ inductive DimExpr where
   | sqrt      : DimExpr → DimExpr
   | cmp       : DimExpr → DimExpr → DimExpr
   | dimlessOp : DimExpr → DimExpr
+  | logOp     : DimExpr → DimExpr
 
 def evalDim : DimExpr → Option (Int × Int × Int)
   | .const => some (0, 0, 0)
@@ -574,6 +588,10 @@ def evalDim : DimExpr → Option (Int × Int × Int)
       | _, _ => none
   | .dimlessOp a =>
       match evalDim a with
+      | some (0, 0, 0) => some (0, 0, 0)
+      | _ => none
+  | .logOp a =>
+      match evalDim a with
       | some _ => some (0, 0, 0)
       | none => none
 
@@ -601,7 +619,10 @@ end {ns}
     cert_path.write_text(code, encoding="utf-8")
     sha = hashlib.sha256(code.encode("utf-8")).hexdigest()
     res.lean_cert_sha256 = sha
-    res.lean_cert_file = str(cert_path.relative_to(REPO_ROOT)).replace("\\", "/")
+    try:
+        res.lean_cert_file = str(cert_path.relative_to(REPO_ROOT)).replace("\\", "/")
+    except ValueError:
+        res.lean_cert_file = str(cert_path).replace("\\", "/")
 
     lean_bin = shutil.which("lean")
     if compile_live and lean_bin:

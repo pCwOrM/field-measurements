@@ -112,11 +112,13 @@ def _eval_single_clip_worker(args: Tuple[np.ndarray, float, float, float]) -> np
     T, _, H, W = clip4.shape
     x12 = np.zeros((1, T, 12, H, W), dtype=np.float32)
     x12[0, :, 0:4] = clip4
+    # Native (x periodic [dx], y wall-bounded [dy]) orientation matching channels (2=vx, 3=vy)
+    x12_xy = np.ascontiguousarray(np.swapaxes(x12, -2, -1))
     with _WORKER_TORCH.no_grad():
         out_m = _WORKER_MODEL({
-            "x": _WORKER_TORCH.from_numpy(x12),
-            "dx": _WORKER_TORCH.tensor([float(dy_i)], dtype=_WORKER_TORCH.float32),
-            "dy": _WORKER_TORCH.tensor([float(dx_i)], dtype=_WORKER_TORCH.float32),
+            "x": _WORKER_TORCH.from_numpy(x12_xy),
+            "dx": _WORKER_TORCH.tensor([float(dx_i)], dtype=_WORKER_TORCH.float32),
+            "dy": _WORKER_TORCH.tensor([float(dy_i)], dtype=_WORKER_TORCH.float32),
             "dt": _WORKER_TORCH.tensor([float(dt_i)], dtype=_WORKER_TORCH.float32),
         })
         if isinstance(out_m, dict):
@@ -164,7 +166,7 @@ def _extract_fam74_77(
         # `compute_families_74_77_single` uses native (x, y) order: axis -2 = x (dx, periodic), axis -1 = y (dy, wall-bounded).
         x12_xy = np.swapaxes(x12, -2, -1)
         f_ext = compute_families_74_77_single(
-            x12_xy, dx=float(dx_arr[i]), dy=float(dy_arr[i]), dt=float(dt_arr[i])
+            x12_xy, dx=float(dx_arr[i]), dy=float(dy_arr[i]), dt=float(dt_arr[i]), periodic_y=False
         )
         rows.append(np.nan_to_num(f_ext, nan=0.0, posinf=0.0, neginf=0.0))
     elapsed_ms = (time.perf_counter() - t0) * 1000.0 / max(1, N)
@@ -494,13 +496,6 @@ def run_later_ablation() -> Dict[str, Any]:
             "pr_mae_it98b_over_fam74_77_unbiased20": round(pr_zs10_it98b / max(1e-9, pr_zs10_u20), 2),
             "pr_mae_it125a_over_fam74_77_unbiased20": round(pr_zs10_it125a / max(1e-9, pr_zs10_u20), 2),
             "pr_mae_it125a_over_fam74_77_all24": round(pr_zs10_it125a / max(1e-9, pr_zs10_f74), 2),
-        },
-        "upstream_realpdebench_note": {
-            "source": "Upstream companion RealPDEBench search monitor (it98b, it111b, it121a, it125a)",
-            "active_fluid_qu_noise_error": {"it98b": 0.108, "it111b": 0.105, "it121a": 0.084, "it125a": 0.067, "JEPA_Qu": 0.079, "DISCO_Qu": 0.057},
-            "realpdebench_forced_cyl_freq_error": {"it98b": 0.065, "it111b": 0.062, "it121a": 0.076, "it125a": 0.085},
-            "realpdebench_free_cyl_mass_ratio_error": {"it98b": 0.564, "it111b": 0.592, "it121a": 0.899, "it125a": 0.714},
-            "realpdebench_foil_aoa_error": {"it98b": 0.024, "it111b": 0.023, "it121a": 0.031, "it125a": 0.029},
         },
     }
 

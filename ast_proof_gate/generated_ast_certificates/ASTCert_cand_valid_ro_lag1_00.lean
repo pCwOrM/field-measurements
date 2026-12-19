@@ -19,6 +19,7 @@ inductive DimExpr where
   | sqrt      : DimExpr → DimExpr
   | cmp       : DimExpr → DimExpr → DimExpr
   | dimlessOp : DimExpr → DimExpr
+  | logOp     : DimExpr → DimExpr
 
 def evalDim : DimExpr → Option (Int × Int × Int)
   | .const => some (0, 0, 0)
@@ -55,6 +56,10 @@ def evalDim : DimExpr → Option (Int × Int × Int)
       | some d1, some d2 => if d1 == d2 then some (0, 0, 0) else none
       | _, _ => none
   | .dimlessOp a =>
+      match evalDim a with
+      | some (0, 0, 0) => some (0, 0, 0)
+      | _ => none
+  | .logOp a =>
       match evalDim a with
       | some _ => some (0, 0, 0)
       | none => none

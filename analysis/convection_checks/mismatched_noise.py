@@ -161,7 +161,7 @@ def verify_stored_table(csv_path: Path) -> None:
     assert len(rows) == 128, f"Expected 128 rows, got {len(rows)}"
     lookup = {
         (
-            r["cv_mode"],
+            r["subset"],
             r["target"],
             r["train_regime"],
             r["program"],
@@ -169,19 +169,17 @@ def verify_stored_table(csv_path: Path) -> None:
         ): float(r["log10_mae"])
         for r in rows
     }
-    # Verify exact parity with Extended Data Table 1 & fresh unseen 15% noise (seed 202699)
-    assert abs(lookup[("original_cv", "Ra", "0%", "base", 10)] - 2.3892) < 1e-4
-    assert abs(lookup[("original_cv", "Ra", "10%", "base", 10)] - 0.1076) < 1e-4
-    assert abs(lookup[("original_cv", "Ra", "10%", "base", 0)] - 2.7661) < 1e-4
-    assert abs(lookup[("original_cv", "Ra", "Bracket(0,5,10%)", "base", 0)] - 0.1077) < 1e-4
-    assert abs(lookup[("original_cv", "Ra", "Bracket(0,5,10%)", "base", 15)] - 0.1462) < 1e-4
-    assert abs(lookup[("original_cv", "Pr", "Bracket(0,5,10%)", "base", 15)] - 0.1198) < 1e-4
-    assert abs(lookup[("grouped_nested_cv", "Ra", "0%", "base", 10)] - 2.4957) < 1e-4
-    assert abs(lookup[("grouped_nested_cv", "Ra", "10%", "base", 10)] - 0.0967) < 1e-4
-    assert abs(lookup[("grouped_nested_cv", "Ra", "Bracket(0,5,10%)", "base", 15)] - 0.0732) < 1e-4
-    assert abs(lookup[("grouped_nested_cv", "Pr", "Bracket(0,5,10%)", "base", 15)] - 0.1056) < 1e-4
+    # Verify exact 5-draw strictly grouped nested CV bounds on 35_settings and 21_settings
+    assert abs(lookup[("35_settings", "Ra", "0%", "base", 10)] - 2.5927) < 1e-4
+    assert abs(lookup[("35_settings", "Ra", "0%", "reduced", 10)] - 0.3542) < 1e-4
+    assert abs(lookup[("35_settings", "Ra", "10%", "base", 10)] - 0.1048) < 1e-4
+    assert abs(lookup[("35_settings", "Ra", "10%", "base", 0)] - 1.5583) < 1e-4
+    assert abs(lookup[("35_settings", "Ra", "Bracket(0,5,10%)", "base", 0)] - 0.0979) < 1e-4
+    assert abs(lookup[("35_settings", "Ra", "Bracket(0,5,10%)", "base", 15)] - 0.1432) < 1e-4
+    assert abs(lookup[("35_settings", "Pr", "Bracket(0,5,10%)", "base", 15)] - 0.1030) < 1e-4
+    assert abs(lookup[("21_settings", "Ra", "Bracket(0,5,10%)", "base", 15)] - 0.1093) < 1e-4
     print(
-        "mismatched_noise.csv verified: 128 rows, exact reversal and fresh seed-202699 15% bracket bounds OK."
+        "mismatched_noise.csv verified: 128 rows (35-setting & 21-setting 5-draw strictly grouped nested CV), reversal and 0-10% bracket bounds OK."
     )
 
 

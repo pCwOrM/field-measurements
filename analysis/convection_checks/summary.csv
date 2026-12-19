@@ -1,33 +1,65 @@
-split,target,calibration,measurements,n_draws,mean_mae,min_mae,max_mae
-Prandtl level,Pr,clean,20,5,0.22057151466583336,0.21304526427047846,0.22887543425419685
-Prandtl level,Pr,clean,1102,5,0.557078087835937,0.5543219042413435,0.5589351623354064
-Prandtl level,Pr,matched,20,5,0.2285343529558333,0.20621830130407642,0.2448241639340804
-Prandtl level,Pr,matched,1102,5,0.1341907680503871,0.12489369986309239,0.13837812558311152
-Prandtl level,Ra,clean,20,5,0.40255824375737503,0.37155349377637215,0.4398584942862974
-Prandtl level,Ra,clean,1102,5,2.2826918034575834,2.280551578691342,2.2885715033328156
-Prandtl level,Ra,matched,20,5,0.3809359606548621,0.34623807567151693,0.4363140192713181
-Prandtl level,Ra,matched,1102,5,0.1908653380099304,0.1869509819097654,0.1969888789196803
-Rayleigh level,Pr,clean,20,5,0.5552096220460261,0.5500371308556437,0.5587818704707954
-Rayleigh level,Pr,clean,1102,5,0.4767901892872414,0.47611632635926343,0.4776173536994016
-Rayleigh level,Pr,matched,20,5,0.6549907839636117,0.5545074639216493,0.7246937948448705
-Rayleigh level,Pr,matched,1102,5,0.17881897767737787,0.17149763074832927,0.18540559965275424
-Rayleigh level,Ra,clean,20,5,2.1441453702714215,2.12377644211113,2.1676540522073102
-Rayleigh level,Ra,clean,1102,5,2.0562149062557653,2.0499525406402213,2.059165690067847
-Rayleigh level,Ra,matched,20,5,1.7583800478844807,1.4867212135292542,1.9546268808585918
-Rayleigh level,Ra,matched,1102,5,0.4256806544788815,0.4081160025011125,0.45000812031232645
-familiar,Pr,clean,20,5,0.21253401754634055,0.2080159235035161,0.2191911156034165
-familiar,Pr,clean,1102,5,0.5083943528151516,0.5069381198032316,0.5103239686377752
-familiar,Pr,matched,20,5,0.19961226923002967,0.18953941624043594,0.21340824425700808
-familiar,Pr,matched,1102,5,0.09521678265599501,0.08275979551317392,0.10360630788395639
-familiar,Ra,clean,20,5,0.3446604087372413,0.3213862971159738,0.3743778592680493
-familiar,Ra,clean,1102,5,2.3948339944155497,2.3924566323025336,2.4008267747470775
-familiar,Ra,matched,20,5,0.32272664623294967,0.29810634168001904,0.34567109097700444
-familiar,Ra,matched,1102,5,0.10906408027958267,0.09359142866314653,0.11718340761607954
-pair,Pr,clean,20,5,0.22129481640342039,0.21619540919939467,0.22573845973964637
-pair,Pr,clean,1102,5,0.5171291281949411,0.5156068527203981,0.5193828337019318
-pair,Pr,matched,20,5,0.23817804790521366,0.2188600691071022,0.2504979298029578
-pair,Pr,matched,1102,5,0.1126245964716404,0.10277468024540952,0.1178980263965141
-pair,Ra,clean,20,5,0.46232398483680015,0.42594884899464297,0.5104747402730061
-pair,Ra,clean,1102,5,2.2955996255033098,2.2927448665012213,2.3011243711336213
-pair,Ra,matched,20,5,0.40991089961360805,0.38006345504871936,0.4411993095048717
-pair,Ra,matched,1102,5,0.18906788263158644,0.183639737519999,0.19576682933192852
+scope,split,target,calibration,measurements,n_draws,mean_mae,min_mae,max_mae
+35_settings,"Five new draws, same settings",Ra,clean,1102,5,2.5927,2.589,2.5976
+35_settings,"Five new draws, same settings",Ra,clean,20,5,0.3542,0.3399,0.3679
+35_settings,"Five new draws, same settings",Ra,matched,1102,5,0.1048,0.0936,0.1213
+35_settings,"Five new draws, same settings",Ra,matched,20,5,0.2598,0.2429,0.2799
+35_settings,"Five new draws, same settings",Pr,clean,1102,5,0.6517,0.6513,0.6523
+35_settings,"Five new draws, same settings",Pr,clean,20,5,0.1716,0.1638,0.1772
+35_settings,"Five new draws, same settings",Pr,matched,1102,5,0.0742,0.071,0.0828
+35_settings,"Five new draws, same settings",Pr,matched,20,5,0.1768,0.1682,0.1826
+35_settings,"Withhold one (Ra, Pr) pair",Ra,clean,1102,5,2.6095,2.6056,2.6131
+35_settings,"Withhold one (Ra, Pr) pair",Ra,clean,20,5,0.5042,0.4788,0.5234
+35_settings,"Withhold one (Ra, Pr) pair",Ra,matched,1102,5,0.1177,0.1055,0.1282
+35_settings,"Withhold one (Ra, Pr) pair",Ra,matched,20,5,0.3,0.2855,0.313
+35_settings,"Withhold one (Ra, Pr) pair",Pr,clean,1102,5,0.6498,0.6488,0.6511
+35_settings,"Withhold one (Ra, Pr) pair",Pr,clean,20,5,0.1938,0.1868,0.1987
+35_settings,"Withhold one (Ra, Pr) pair",Pr,matched,1102,5,0.0833,0.0785,0.0953
+35_settings,"Withhold one (Ra, Pr) pair",Pr,matched,20,5,0.199,0.1963,0.2028
+35_settings,Withhold one Prandtl number,Ra,clean,1102,5,2.6241,2.6211,2.627
+35_settings,Withhold one Prandtl number,Ra,clean,20,5,0.5098,0.4797,0.5294
+35_settings,Withhold one Prandtl number,Ra,matched,1102,5,0.1251,0.1058,0.1421
+35_settings,Withhold one Prandtl number,Ra,matched,20,5,0.3227,0.3086,0.3381
+35_settings,Withhold one Prandtl number,Pr,clean,1102,5,0.6565,0.6555,0.6588
+35_settings,Withhold one Prandtl number,Pr,clean,20,5,0.2011,0.1923,0.2071
+35_settings,Withhold one Prandtl number,Pr,matched,1102,5,0.1039,0.093,0.1107
+35_settings,Withhold one Prandtl number,Pr,matched,20,5,0.2037,0.1964,0.2119
+35_settings,Withhold one Rayleigh number,Ra,clean,1102,5,2.5981,2.5952,2.6
+35_settings,Withhold one Rayleigh number,Ra,clean,20,5,0.6191,0.6076,0.6303
+35_settings,Withhold one Rayleigh number,Ra,matched,1102,5,0.1726,0.1612,0.1929
+35_settings,Withhold one Rayleigh number,Ra,matched,20,5,0.5304,0.5037,0.5744
+35_settings,Withhold one Rayleigh number,Pr,clean,1102,5,0.6168,0.6151,0.6182
+35_settings,Withhold one Rayleigh number,Pr,clean,20,5,0.2961,0.2898,0.3067
+35_settings,Withhold one Rayleigh number,Pr,matched,1102,5,0.093,0.0809,0.0975
+35_settings,Withhold one Rayleigh number,Pr,matched,20,5,0.265,0.2558,0.274
+21_settings,"Five new draws, same settings",Ra,clean,1102,5,2.607,2.602,2.614
+21_settings,"Five new draws, same settings",Ra,clean,20,5,0.3807,0.3709,0.3886
+21_settings,"Five new draws, same settings",Ra,matched,1102,5,0.108,0.0891,0.1312
+21_settings,"Five new draws, same settings",Ra,matched,20,5,0.3338,0.323,0.3432
+21_settings,"Five new draws, same settings",Pr,clean,1102,5,0.4646,0.4622,0.4667
+21_settings,"Five new draws, same settings",Pr,clean,20,5,0.1753,0.1708,0.1872
+21_settings,"Five new draws, same settings",Pr,matched,1102,5,0.0923,0.0835,0.104
+21_settings,"Five new draws, same settings",Pr,matched,20,5,0.1698,0.1616,0.1818
+21_settings,"Withhold one (Ra, Pr) pair",Ra,clean,1102,5,2.5967,2.5929,2.6022
+21_settings,"Withhold one (Ra, Pr) pair",Ra,clean,20,5,0.4444,0.431,0.4567
+21_settings,"Withhold one (Ra, Pr) pair",Ra,matched,1102,5,0.1643,0.1331,0.204
+21_settings,"Withhold one (Ra, Pr) pair",Ra,matched,20,5,0.37,0.3465,0.3997
+21_settings,"Withhold one (Ra, Pr) pair",Pr,clean,1102,5,0.4689,0.4659,0.4709
+21_settings,"Withhold one (Ra, Pr) pair",Pr,clean,20,5,0.235,0.2278,0.2384
+21_settings,"Withhold one (Ra, Pr) pair",Pr,matched,1102,5,0.1116,0.1036,0.1194
+21_settings,"Withhold one (Ra, Pr) pair",Pr,matched,20,5,0.2251,0.2127,0.2395
+21_settings,Withhold one Prandtl number,Ra,clean,1102,5,2.5559,2.5525,2.5599
+21_settings,Withhold one Prandtl number,Ra,clean,20,5,0.412,0.3985,0.4231
+21_settings,Withhold one Prandtl number,Ra,matched,1102,5,0.1464,0.1139,0.1882
+21_settings,Withhold one Prandtl number,Ra,matched,20,5,0.38,0.34,0.4143
+21_settings,Withhold one Prandtl number,Pr,clean,1102,5,0.5317,0.5264,0.5369
+21_settings,Withhold one Prandtl number,Pr,clean,20,5,0.2302,0.2231,0.2365
+21_settings,Withhold one Prandtl number,Pr,matched,1102,5,0.1112,0.1025,0.1236
+21_settings,Withhold one Prandtl number,Pr,matched,20,5,0.2192,0.193,0.234
+21_settings,Withhold one Rayleigh number,Ra,clean,1102,5,2.0267,2.0251,2.0305
+21_settings,Withhold one Rayleigh number,Ra,clean,20,5,2.5406,2.5152,2.5773
+21_settings,Withhold one Rayleigh number,Ra,matched,1102,5,0.3536,0.314,0.3811
+21_settings,Withhold one Rayleigh number,Ra,matched,20,5,2.1618,1.9878,2.3735
+21_settings,Withhold one Rayleigh number,Pr,clean,1102,5,0.4699,0.4662,0.4726
+21_settings,Withhold one Rayleigh number,Pr,clean,20,5,0.4654,0.4613,0.4702
+21_settings,Withhold one Rayleigh number,Pr,matched,1102,5,0.193,0.1813,0.2081
+21_settings,Withhold one Rayleigh number,Pr,matched,20,5,0.7926,0.4824,1.0948

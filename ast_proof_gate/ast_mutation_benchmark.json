@@ -13,15 +13,15 @@
   "recall": 1.0,
   "specificity": 1.0,
   "gpu_evaluations_saved_pct": 50.0,
-  "mean_ast_screen_us": 678.7908334445092,
-  "median_ast_screen_us": 397.55000034347177,
-  "max_ast_screen_us": 3089.9000012141187,
-  "total_ast_screen_ms_for_120": 81.4549000133411,
+  "mean_ast_screen_us": 472.16416669471073,
+  "median_ast_screen_us": 241.7999985482311,
+  "max_ast_screen_us": 2495.600001566345,
+  "total_ast_screen_ms_for_120": 56.65970000336529,
   "est_gpu_unscreened_s_at_1600ms_cand": 192.0,
-  "est_gpu_screened_s_at_1600ms_cand": 96.08145490001334,
+  "est_gpu_screened_s_at_1600ms_cand": 96.05665970000337,
   "live_lean4_certs_compiled": 6,
   "live_lean4_certs_target": 6,
-  "mean_lean4_compile_ms": 1689.875499999592,
+  "mean_lean4_compile_ms": 1796.2984500002979,
   "category_breakdown": {
     "valid_lag1_reynolds_orr": {
       "total": 10,
@@ -119,8 +119,8 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 4431.6,
-      "sha256": "eb6c4ae6e77113d8334039447b2f11380cc03e9bd58539152a5ea234df58cddc",
+      "lean_compile_ms": 4749.5,
+      "sha256": "07e8e18c56f594eee256a73e0e75d7bdedc3dde1a818417a96b34159ffddba39",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_ro_lag1_00.lean"
     },
     {
@@ -133,8 +133,8 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1133.4,
-      "sha256": "8bdbcfe633598167729879112566b70f5b91fd3340f21ebd405ce95c437403cf",
+      "lean_compile_ms": 1082.5,
+      "sha256": "213103b5cf896a0fdb594caed8142512827ee2eec70db68ff034045998a44176",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_by_lag1_00.lean"
     },
     {
@@ -147,8 +147,8 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1176.6,
-      "sha256": "a1a940eb837cde57e2f7e163dec00827fc4008bda02ced4efd9453ed8bc05d76",
+      "lean_compile_ms": 1102.7,
+      "sha256": "5a2802c73380f5dec2a222446338c06b9e433a36f517a6753b994c48133ec433",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_pr_ratio_00.lean"
     },
     {
@@ -161,8 +161,8 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1156.3,
-      "sha256": "104f464caf8f0e718248800741a3898aebbc701feeb146eeda649a47bd0c2d74",
+      "lean_compile_ms": 1115.2,
+      "sha256": "f895c6254d0b86a10011f68fab84f284f3d677fe9198996f3425c8ea002bb5b5",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_euler_gamma_00.lean"
     },
     {
@@ -175,8 +175,8 @@
       "max_pad": 2,
       "deriv_order": 0,
       "lean_verified": true,
-      "lean_compile_ms": 1095.5,
-      "sha256": "4fa0235a400a83f1cac8061f54edc964abc929ddfe78ffcef1f39bc55fc267a0",
+      "lean_compile_ms": 1519.2,
+      "sha256": "61d118fd529a788814bd212a23e3ed0a306e58be7badd85f08c6f346c6a83389",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_zernike_fourier_00.lean"
     },
     {
@@ -189,8 +189,8 @@
       "max_pad": 0,
       "deriv_order": 0,
       "lean_verified": true,
-      "lean_compile_ms": 1145.9,
-      "sha256": "699008d7bd159b697fe565d01be32420c577a42670fccd8442d2ab7ba16bebda",
+      "lean_compile_ms": 1208.7,
+      "sha256": "acad1556664715fc6579377695129e5db02ca72c806b789afb1bd52ea53aaf6c",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_rms_levelset_00.lean"
     }
   ]

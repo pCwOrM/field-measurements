@@ -1,0 +1,20 @@
+name: Optional Companion RTL Tests (Outside Manuscript Scope)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'hardware_asic/**'
+
+jobs:
+  verify-rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install numpy
+      - name: Run companion open-hardware RTL tests
+        run: python hardware_asic/sim/test_rtl_open.py

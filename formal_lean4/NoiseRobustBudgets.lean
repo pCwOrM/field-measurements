@@ -314,78 +314,22 @@ theorem energy_slope_const_noise_invariance :
   exact h
 
 /--
-  Theorem 14 (Strict Positive Bias of Raw Same-Frame 1st-Order Dissipation):
-  Even for 1st-order gradients, same-frame quadratic dissipation `Omega_raw = Omega_sig + N1`
-  with noise variance `N1 > 0` strictly underestimates `nu` (`nu_raw < nu`).
--/
-theorem raw_1st_order_denominator_strict_bias
-    (nu Omega_sig N1 : Int) (hnu : 0 < nu) (hN1 : 0 < N1) :
-    nu * Omega_sig < nu * (Omega_sig + N1) := by
-  have hlt : Omega_sig < Omega_sig + N1 := by omega
-  exact Int.mul_lt_mul_of_pos_left hlt hnu
-
-/--
-  Theorem 15 (Exact Zero Noise-Floor Identity for Lag-1 Cross-Temporal Dissipation):
-  Expanding `(omega_t + eta_t) * (omega_{t+1} + eta_{t+1})` gives
-  `omega_t * omega_{t+1} + omega_t * eta_{t+1} + eta_t * omega_{t+1} + eta_t * eta_{t+1}`.
-  When frame noises are zero-mean independent across frames (`cross_sig_noise = 0` and
-  `noise_cross_lag1 = 0`), the expected lag-1 cross-dissipation equals pure signal
-  `omega_t * omega_{t+1}` with ZERO quadratic noise floor.
--/
-theorem lag1_cross_dissipation_zero_noise_floor
-    (sig_lag1 cross1 cross2 noise_lag1 : Int)
-    (hc1 : cross1 = 0) (hc2 : cross2 = 0) (hn : noise_lag1 = 0) :
-    sig_lag1 + cross1 + cross2 + noise_lag1 = sig_lag1 := by
-  omega
-
-/--
-  Theorem 16 (Exact Algebraic Expansion of Noisy Lag-1 Cross-Product):
-  Pointwise bilinear decomposition underlying Theorem 15.
+  Theorem 14 (Exact Algebraic Expansion of Noisy Lag-1 Cross-Product):
+  Pointwise bilinear decomposition `(w0 + e0) * (w1 + e1) = w0*w1 + w0*e1 + e0*w1 + e0*e1`
+  separating the signal cross-product from the three noise-dependent terms.
 -/
 theorem lag1_bilinear_expansion (w0 w1 e0 e1 : Int) :
     (w0 + e0) * (w1 + e1) = w0 * w1 + w0 * e1 + e0 * w1 + e0 * e1 := by
   rw [Int.add_mul, Int.mul_add, Int.mul_add]
   omega
 
-/--
-  Theorem 17 (Unbiased Lag-1 Reynolds-Orr & Shraiman-Siggia Prandtl Recovery):
-  When both numerator slope (`neg_dE_noisy = neg_dE_clean`, `neg_dVt_noisy = neg_dVt_clean`
-  by Theorem 13) and lag-1 cross-dissipation (`Omega_lag1 = Omega_sig`, `Gt_lag1 = Gt_sig`
-  by Theorem 15) are unbiased, the Lag-1 Prandtl estimator recovers exact `Pr = nu / kappa`
-  even under multi-scale wavenumber separation `k_u != k_s`.
--/
-theorem lag1_unbiased_prandtl_exact
-    (neg_dE_clean neg_dE_noisy Omega_sig Omega_lag1
-     neg_dVt_clean neg_dVt_noisy Gt_sig Gt_lag1
-     nu_n nu_d kap_n kap_d : Int)
-    (hE : neg_dE_noisy = neg_dE_clean)
-    (hOm : Omega_lag1 = Omega_sig)
-    (hV : neg_dVt_noisy = neg_dVt_clean)
-    (hG : Gt_lag1 = Gt_sig)
-    (h_ro : nu_d * neg_dE_clean = nu_n * Omega_sig)
-    (h_ss : kap_d * neg_dVt_clean = kap_n * Gt_sig) :
-    (nu_d * kap_n) * (neg_dE_noisy * Gt_lag1) = (nu_n * kap_d) * (Omega_lag1 * neg_dVt_noisy) := by
-  rw [hE, hOm, hV, hG]
-  exact shraiman_siggia_exact_prandtl neg_dE_clean Omega_sig neg_dVt_clean Gt_sig nu_n nu_d kap_n kap_d h_ro h_ss
+/-! ## Section 4: Safe 2-Axis Interior Crop -/
 
 /--
-  Theorem 18 (Monotonicity of the Lag-1 SNR Diagnostic Ratio):
-  When lag-1 signal cross-dissipation is bounded above by clean same-frame dissipation
-  (`Omega_lag1 <= Omega_sig`) and additive sensor noise adds `N1 >= 0` to raw same-frame
-  dissipation (`Omega_raw = Omega_sig + N1`), we always have `Omega_lag1 <= Omega_raw`
-  (so `log(Omega_lag1 / Omega_raw) <= 0` is a calibrated noise-floor indicator).
--/
-theorem snr_lag1_le_raw (Omega_lag1 Omega_sig N1 : Int)
-    (h_cs : Omega_lag1 ≤ Omega_sig) (hN1 : 0 ≤ N1) :
-    Omega_lag1 ≤ Omega_sig + N1 := by omega
-
-/-! ## Section 4: Safe 2-Axis Interior Crop (`Patch P2`) & T=8 Slope Compatibility (`Patch P3`) -/
-
-/--
-  Theorem 19 (Zero Negative-Dimension Crash Guarantee for `_safe_mask`):
+  Theorem 15 (Zero Negative-Dimension Crash Guarantee for `_safe_mask`):
   For any grid width `W >= 2` and any requested pad `pad >= 0`, clamping
   `p = min(pad, (W - 2) / 2)` guarantees interior width `W - 2 * p >= 2 > 0`,
-  eliminating the `W - 68 = -4` runtime crash on `64x64` grids in `it98b.py`.
+  eliminating negative-width padding crashes on `64x64` grids.
 -/
 theorem safe_mask_positive_interior (W pad : Nat) (hW : 2 ≤ W) :
     let p := Nat.min pad ((W - 2) / 2)
@@ -395,16 +339,15 @@ theorem safe_mask_positive_interior (W pad : Nat) (hW : 2 ≤ W) :
   omega
 
 /--
-  Theorem 20 (Bit-Exact Backward Compatibility of `_safe_mask` on 128x128 Grids):
-  For `W = 128` and every padding radius `pad <= 34` occurring in `it98b.py`
-  (`_feat_28`, `_feat_45`, `_feat_47`), clamped `p` equals `pad` identically.
+  Theorem 16 (Exact Backward Compatibility of `_safe_mask` on 128x128 Grids):
+  For `W = 128` and every padding radius `pad <= 34`, clamped `p` equals `pad` identically.
 -/
 theorem safe_mask_exact_on_128_grid (pad : Nat) (hpad : pad ≤ 34) :
     Nat.min pad ((128 - 2) / 2) = pad := by
   exact Nat.min_eq_left (by omega)
 
 /--
-  Theorem 21 (Strictly Positive 2-Axis Interior Area for All Grids >= 8x8):
+  Theorem 17 (Strictly Positive 2-Axis Interior Area for All Grids >= 8x8):
   Symmetric 2-axis interior cropping (`mh <= (H - 4)/2`, `mw <= (W - 4)/2`)
   guarantees at least `4 * 4 = 16` interior pixels on every `H, W >= 8`.
 -/
@@ -415,21 +358,6 @@ theorem two_axis_interior_area_pos (H W mh mw : Nat)
   have h1 : 4 ≤ H - 2 * mh := by omega
   have h2 : 4 ≤ W - 2 * mw := by omega
   exact Nat.mul_le_mul h1 h2
-
-/--
-  Theorem 22 (Exact T=8 Normalization Equivalence for Patch P3 `_lin_slope`):
-  In `it98b.py`, the hardcoded `T = 8` linear slope computes
-    `sum_{j=0..3} (3.5 - j) * (m_{7-j} - m_j) / 10.5`,
-  whose doubled integer centered weights are `[-7, -5, -3, -1, 1, 3, 5, 7]`
-  with sum of squares `168 = 4 * 42` and zero sum! Thus our `T`-agnostic OLS
-  formula `4 * sum(tc * m) / sum(tc^2)` matches `it98b.py` identically at `T = 8`.
--/
-theorem t8_linear_slope_weights_exact :
-    let w : List Int := [-7, -5, -3, -1, 1, 3, 5, 7]
-    w.foldl (· + ·) 0 = 0 ∧
-    (w.map (fun x => x * x)).foldl (· + ·) 0 = 168 ∧
-    (168 : Int) = 4 * 42 := by
-  decide
 
 /-! ## Mandatory Kernel Axiom Audit (`0 sorry`, Standard Axioms Only) -/
 
@@ -445,12 +373,9 @@ theorem t8_linear_slope_weights_exact :
 #print axioms stencil_variance_2d_lap2_vs_grad1
 #print axioms stencil_variance_2d_128_grid_bound
 #print axioms energy_slope_const_noise_invariance
-#print axioms raw_1st_order_denominator_strict_bias
-#print axioms lag1_cross_dissipation_zero_noise_floor
-#print axioms lag1_unbiased_prandtl_exact
+#print axioms lag1_bilinear_expansion
 #print axioms safe_mask_positive_interior
 #print axioms safe_mask_exact_on_128_grid
 #print axioms two_axis_interior_area_pos
-#print axioms t8_linear_slope_weights_exact
 
 end ReadablePhysicsWM.V2.NoiseRobustBudgets

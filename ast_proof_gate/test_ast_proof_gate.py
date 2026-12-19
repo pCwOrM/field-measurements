@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import tempfile
 
 THIS_DIR = pathlib.Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
@@ -73,7 +74,8 @@ def ast_ro_lag1(u, omega, dx, dy, dt):
     assert res.passed, res.failures
     assert res.inferred_dim == (2, -1, 0)
     assert res.max_pad_detected == 4
-    res = synthesize_and_compile_ast_lean_cert(res, compile_live=True)
+    with tempfile.TemporaryDirectory() as tmpd:
+        res = synthesize_and_compile_ast_lean_cert(res, out_dir=pathlib.Path(tmpd), compile_live=True)
     assert len(res.lean_cert_sha256) == 64
     assert res.lean_dim_expr != "DimExpr.const", "Lowered DimExpr must be non-trivial"
     # Verify ALL 6 generated representative certificates prove non-trivial DimExpr trees
@@ -89,9 +91,18 @@ def ast_ro_lag1(u, omega, dx, dy, dt):
     )
 
 
+def test_05_soundness_rejects_dim_exp_and_unused_dx() -> None:
+    r_exp = audit_python_source_ast("def bad_exp(u):\n    return mean(exp(u))\n")
+    assert not r_exp.passed and any("DIM_TRANSCENDENTAL_NON_DIMLESS" in f for f in r_exp.failures), r_exp.failures
+    r_dx = audit_python_source_ast("def unused_dx(s, dx, dy):\n    return mean(grad_x(s))\n")
+    assert not r_dx.passed and any("MISSING_DX_DY_SCALING" in f for f in r_dx.failures), r_dx.failures
+    print("[PASS] test_05_soundness_rejects_dim_exp_and_unused_dx (2/2 soundness checks)")
+
+
 if __name__ == "__main__":
     test_01_120_mutation_pool_100pct_precision_recall()
     test_02_buckingham_pi_ast_catches_dim_error()
     test_03_ast_catches_line127_pad64_and_exact_eq()
     test_04_live_ast_to_lean4_certificate()
-    print("\nALL 4/4 PYTHON AST-TO-LEAN4 GATE TESTS PASSED!")
+    test_05_soundness_rejects_dim_exp_and_unused_dx()
+    print("\nALL 5/5 PYTHON AST-TO-LEAN4 GATE TESTS PASSED!")

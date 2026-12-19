@@ -19,6 +19,7 @@ inductive DimExpr where
   | sqrt      : DimExpr → DimExpr
   | cmp       : DimExpr → DimExpr → DimExpr
   | dimlessOp : DimExpr → DimExpr
+  | logOp     : DimExpr → DimExpr
 
 def evalDim : DimExpr → Option (Int × Int × Int)
   | .const => some (0, 0, 0)
@@ -56,11 +57,15 @@ def evalDim : DimExpr → Option (Int × Int × Int)
       | _, _ => none
   | .dimlessOp a =>
       match evalDim a with
+      | some (0, 0, 0) => some (0, 0, 0)
+      | _ => none
+  | .logOp a =>
+      match evalDim a with
       | some _ => some (0, 0, 0)
       | none => none
 
 def candidateExpr : DimExpr :=
-  (DimExpr.dimlessOp (DimExpr.var (0) (0) (0)))
+  (DimExpr.logOp (DimExpr.var (0) (0) (0)))
 
 theorem ast_dim_exact_match :
     evalDim candidateExpr = some (0, 0, 0) := by

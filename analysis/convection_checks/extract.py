@@ -33,6 +33,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--draws', type=int, default=5, help='Additional seeds after the original draw')
+    parser.add_argument('--include-mismatched', action='store_true',
+                        help='Also emit 5%, 10%, and 15% caches (5 draws each) consumed by mismatched_noise.py --run')
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     repo = args.repo.resolve()
@@ -44,20 +46,28 @@ def main():
     assert np.array_equal(d['ra'], np.repeat([1e6,1e8,1e10],21))
     assert np.allclose(d['pr'], np.tile(np.repeat([.1,.2,.5,1,2,5,10],3),3))
     start = time.monotonic()
+    jobs = [(0, 0, 'features_0.npz')] + [(10, s, f'features_{s}.npz') for s in range(202610, 202611 + args.draws)]
+    if args.include_mismatched:
+        jobs.append((0, 0, 'feats_0pct_seed0.npz'))
+        for lvl, seeds in [(5, [202605, 202651, 202652, 202653, 202654, 202655]),
+                           (10, [202610, 202611, 202612, 202613, 202614, 202615]),
+                           (15, [202699, 202691, 202692, 202693, 202694, 202695])]:
+            for s in seeds:
+                jobs.append((lvl, s, f'feats_{lvl}pct_seed{s}.npz'))
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init, initargs=(repo,)) as pool:
-        for seed in [0] + list(range(202610,202611+args.draws)):
-            dest = args.out / ('features_%d.npz'%seed)
+        for lvl, seed, fname in jobs:
+            dest = args.out / fname
             if dest.exists():
                 print('Reusing',dest, flush=True)
                 continue
             t = time.monotonic()
-            x = clips if seed == 0 else lib._add_channel_rms_noise(clips,10.,seed)
+            x = clips if lvl == 0 else lib._add_channel_rms_noise(clips, float(lvl), seed)
             rows = zip(x,d['dx'],d['dy'],d['dt'])
             z = np.stack(list(pool.map(one,rows,chunksize=1)))
             assert z.shape == (63,1126) and np.isfinite(z).all()
             np.savez(dest, base=z[:,:1102], extension=z[:,1102:], ra=d['ra'], pr=d['pr'],
-                     traj=d['traj_idx'], seed=seed)
-            print('seed %d in %.2fs, elapsed %.2fs'%(seed,time.monotonic()-t,time.monotonic()-start),flush=True)
+                     traj=d['traj_idx'], seed=seed, noise_pct=lvl)
+            print('%s (noise=%d%%, seed=%d) in %.2fs, elapsed %.2fs'%(fname,lvl,seed,time.monotonic()-t,time.monotonic()-start),flush=True)
 
 
 if __name__ == '__main__':

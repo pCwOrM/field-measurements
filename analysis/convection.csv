@@ -1,109 +1,73 @@
 program,outputs,training,target,noise_percent,log10_mae,se,r2
-Base,1102,Clean,Ra,0,0.0948,0.0156,0.9948
-Base,1102,Clean,Ra,5,1.6139,0.1877,-0.241
-Base,1102,Clean,Ra,10,2.3892,0.2178,-1.4964
-Base,1102,Clean,Pr,0,0.0852,0.0185,0.9687
-Base,1102,Clean,Pr,5,0.2344,0.0328,0.8306
-Base,1102,Clean,Pr,10,0.509,0.0291,0.3884
-Base,1102,Matched,Ra,0,0.0948,0.0156,0.9948
-Base,1102,Matched,Ra,5,0.1016,0.0197,0.9932
-Base,1102,Matched,Ra,10,0.1076,0.0199,0.9927
-Base,1102,Matched,Pr,0,0.0852,0.0185,0.9687
-Base,1102,Matched,Pr,5,0.0944,0.019,0.9643
-Base,1102,Matched,Pr,10,0.0911,0.0192,0.9652
-Polymer,1435,Clean,Ra,0,0.0732,0.0112,0.997
-Polymer,1435,Clean,Ra,5,1.5037,0.162,-0.0449
-Polymer,1435,Clean,Ra,10,2.2884,0.2025,-1.2714
-Polymer,1435,Clean,Pr,0,0.0933,0.0193,0.9643
-Polymer,1435,Clean,Pr,5,0.317,0.0323,0.7312
-Polymer,1435,Clean,Pr,10,0.5917,0.0263,0.1933
-Polymer,1435,Matched,Ra,0,0.0732,0.0112,0.997
-Polymer,1435,Matched,Ra,5,0.0783,0.0126,0.9965
-Polymer,1435,Matched,Ra,10,0.0795,0.0137,0.9962
-Polymer,1435,Matched,Pr,0,0.0933,0.0193,0.9643
-Polymer,1435,Matched,Pr,5,0.0974,0.02,0.9612
-Polymer,1435,Matched,Pr,10,0.0963,0.0184,0.9645
-Noise A,1339,Clean,Ra,0,0.0668,0.0086,0.9978
-Noise A,1339,Clean,Ra,5,1.4646,0.1326,0.0638
-Noise A,1339,Clean,Ra,10,2.5282,0.179,-1.6373
-Noise A,1339,Clean,Pr,0,0.0931,0.0178,0.9668
-Noise A,1339,Clean,Pr,5,0.4843,0.0282,0.4449
-Noise A,1339,Clean,Pr,10,0.7466,0.0286,-0.2716
-Noise A,1339,Matched,Ra,0,0.0668,0.0086,0.9978
-Noise A,1339,Matched,Ra,5,0.0774,0.0075,0.9973
-Noise A,1339,Matched,Ra,10,0.0826,0.0096,0.9968
-Noise A,1339,Matched,Pr,0,0.0931,0.0178,0.9668
-Noise A,1339,Matched,Pr,5,0.0983,0.0185,0.9634
-Noise A,1339,Matched,Pr,10,0.0986,0.0175,0.9649
-Noise B,1266,Clean,Ra,0,0.0756,0.0098,0.9971
-Noise B,1266,Clean,Ra,5,0.6546,0.0895,0.7792
-Noise B,1266,Clean,Ra,10,1.1516,0.1223,0.3905
-Noise B,1266,Clean,Pr,0,0.1008,0.0171,0.9646
-Noise B,1266,Clean,Pr,5,0.3595,0.0369,0.6532
-Noise B,1266,Clean,Pr,10,0.6095,0.0502,0.0651
-Noise B,1266,Matched,Ra,0,0.0756,0.0098,0.9971
-Noise B,1266,Matched,Ra,5,0.0712,0.0092,0.9975
-Noise B,1266,Matched,Ra,10,0.0786,0.0113,0.9967
-Noise B,1266,Matched,Pr,0,0.1008,0.0171,0.9646
-Noise B,1266,Matched,Pr,5,0.1018,0.0162,0.9654
-Noise B,1266,Matched,Pr,10,0.1021,0.0183,0.9621
-Reduced,20,Clean,Ra,0,0.2705,0.0389,0.9612
-Reduced,20,Clean,Ra,5,0.2607,0.0386,0.9633
-Reduced,20,Clean,Ra,10,0.3687,0.0475,0.9321
-Reduced,20,Clean,Pr,0,0.1786,0.0288,0.8925
-Reduced,20,Clean,Pr,5,0.1845,0.0254,0.8959
-Reduced,20,Clean,Pr,10,0.2173,0.0272,0.8624
-Reduced,20,Matched,Ra,0,0.2705,0.0389,0.9612
-Reduced,20,Matched,Ra,5,0.272,0.0395,0.9606
-Reduced,20,Matched,Ra,10,0.3606,0.0498,0.9326
-Reduced,20,Matched,Pr,0,0.1786,0.0288,0.8925
-Reduced,20,Matched,Pr,5,0.1908,0.0271,0.8868
-Reduced,20,Matched,Pr,10,0.2016,0.0337,0.8597
-Extension,24,Clean,Ra,0,0.1909,0.0319,0.9787
-Extension,24,Clean,Ra,5,1.1374,0.1037,0.4343
-Extension,24,Clean,Ra,10,3.8952,0.3107,-5.4139
-Extension,24,Clean,Pr,0,0.1359,0.0254,0.9305
-Extension,24,Clean,Pr,5,0.1295,0.0234,0.9385
-Extension,24,Clean,Pr,10,0.1959,0.0295,0.8765
-Extension,24,Matched,Ra,0,0.1909,0.0319,0.9787
-Extension,24,Matched,Ra,5,0.222,0.0396,0.9698
-Extension,24,Matched,Ra,10,0.245,0.0485,0.9598
-Extension,24,Matched,Pr,0,0.1359,0.0254,0.9305
-Extension,24,Matched,Pr,5,0.161,0.0322,0.8966
-Extension,24,Matched,Pr,10,0.1759,0.0289,0.8943
-Base + ext.,1126,Clean,Ra,0,0.0932,0.0167,0.9947
-Base + ext.,1126,Clean,Ra,5,1.5967,0.1862,-0.216
-Base + ext.,1126,Clean,Ra,10,2.4075,0.2189,-1.5329
-Base + ext.,1126,Clean,Pr,0,0.0864,0.0194,0.9668
-Base + ext.,1126,Clean,Pr,5,0.2488,0.0325,0.816
-Base + ext.,1126,Clean,Pr,10,0.5343,0.0296,0.3286
-Base + ext.,1126,Matched,Ra,0,0.0932,0.0167,0.9947
-Base + ext.,1126,Matched,Ra,5,0.1066,0.0203,0.9926
-Base + ext.,1126,Matched,Ra,10,0.1067,0.0206,0.9925
-Base + ext.,1126,Matched,Pr,0,0.0864,0.0194,0.9668
-Base + ext.,1126,Matched,Pr,5,0.0947,0.02,0.9625
-Base + ext.,1126,Matched,Pr,10,0.0902,0.0197,0.9648
-Polymer + ext.,1459,Clean,Ra,0,0.1119,0.017,0.9931
-Polymer + ext.,1459,Clean,Ra,5,1.3867,0.16,0.0869
-Polymer + ext.,1459,Clean,Ra,10,2.1807,0.2009,-1.0859
-Polymer + ext.,1459,Clean,Pr,0,0.095,0.0203,0.9618
-Polymer + ext.,1459,Clean,Pr,5,0.3171,0.0322,0.7312
-Polymer + ext.,1459,Clean,Pr,10,0.6175,0.0278,0.1205
-Polymer + ext.,1459,Matched,Ra,0,0.1119,0.017,0.9931
-Polymer + ext.,1459,Matched,Ra,5,0.0815,0.013,0.9962
-Polymer + ext.,1459,Matched,Ra,10,0.0775,0.0146,0.9961
-Polymer + ext.,1459,Matched,Pr,0,0.095,0.0203,0.9618
-Polymer + ext.,1459,Matched,Pr,5,0.0986,0.0208,0.9593
-Polymer + ext.,1459,Matched,Pr,10,0.0934,0.0193,0.9642
-Noise B + ext.,1290,Clean,Ra,0,0.0733,0.0086,0.9974
-Noise B + ext.,1290,Clean,Ra,5,0.6632,0.0894,0.7752
-Noise B + ext.,1290,Clean,Ra,10,1.2167,0.1252,0.3274
-Noise B + ext.,1290,Clean,Pr,0,0.0963,0.0164,0.9675
-Noise B + ext.,1290,Clean,Pr,5,0.3574,0.0353,0.6618
-Noise B + ext.,1290,Clean,Pr,10,0.6339,0.049,0.003
-Noise B + ext.,1290,Matched,Ra,0,0.0733,0.0086,0.9974
-Noise B + ext.,1290,Matched,Ra,5,0.0722,0.0082,0.9975
-Noise B + ext.,1290,Matched,Ra,10,0.0786,0.0102,0.9969
-Noise B + ext.,1290,Matched,Pr,0,0.0963,0.0164,0.9675
-Noise B + ext.,1290,Matched,Pr,5,0.0998,0.0159,0.9668
-Noise B + ext.,1290,Matched,Pr,10,0.099,0.018,0.964
+Base,1102,Clean,Ra,0,0.0764,,
+Base,1102,Clean,Ra,5,1.8853,,
+Base,1102,Clean,Ra,10,2.5921,0.1387,
+Base,1102,Matched,Ra,10,0.0981,0.0136,0.992
+Base,1102,Clean,Pr,0,0.0718,,
+Base,1102,Clean,Pr,5,0.3021,,
+Base,1102,Clean,Pr,10,0.654,0.0255,
+Base,1102,Matched,Pr,10,0.0677,0.0097,0.9827
+Polymer,1435,Clean,Ra,0,0.0726,,
+Polymer,1435,Clean,Ra,5,1.7298,,
+Polymer,1435,Clean,Ra,10,2.266,0.1204,
+Polymer,1435,Matched,Ra,10,0.0865,0.0139,0.993
+Polymer,1435,Clean,Pr,0,0.0733,,
+Polymer,1435,Clean,Pr,5,0.4007,,
+Polymer,1435,Clean,Pr,10,0.8081,0.0236,
+Polymer,1435,Matched,Pr,10,0.0795,0.0129,0.9734
+Noise A,1339,Clean,Ra,0,0.0832,,
+Noise A,1339,Clean,Ra,5,1.489,,
+Noise A,1339,Clean,Ra,10,2.3321,0.1023,
+Noise A,1339,Matched,Ra,10,0.094,0.0141,0.9922
+Noise A,1339,Clean,Pr,0,0.0675,,
+Noise A,1339,Clean,Pr,5,0.6242,,
+Noise A,1339,Clean,Pr,10,0.7423,0.0327,
+Noise A,1339,Matched,Pr,10,0.083,0.0121,0.9738
+Noise B,1266,Clean,Ra,0,0.0703,,
+Noise B,1266,Clean,Ra,5,0.8603,,
+Noise B,1266,Clean,Ra,10,1.4103,0.0809,
+Noise B,1266,Matched,Ra,10,0.074,0.0089,0.9959
+Noise B,1266,Clean,Pr,0,0.0781,,
+Noise B,1266,Clean,Pr,5,0.4366,,
+Noise B,1266,Clean,Pr,10,0.7717,0.0357,
+Noise B,1266,Matched,Pr,10,0.08,0.0119,0.9752
+Reduced,20,Clean,Ra,0,0.2644,,
+Reduced,20,Clean,Ra,5,0.2896,,
+Reduced,20,Clean,Ra,10,0.3668,0.0386,
+Reduced,20,Matched,Ra,10,0.2571,0.0367,0.944
+Reduced,20,Clean,Pr,0,0.1773,,
+Reduced,20,Clean,Pr,5,0.1728,,
+Reduced,20,Clean,Pr,10,0.1707,0.0232,
+Reduced,20,Matched,Pr,10,0.1624,0.0201,0.9112
+Extension,24,Clean,Ra,0,0.27,,
+Extension,24,Clean,Ra,5,0.6887,,
+Extension,24,Clean,Ra,10,1.7248,0.1015,
+Extension,24,Matched,Ra,10,0.2319,0.0398,0.9462
+Extension,24,Clean,Pr,0,0.1308,,
+Extension,24,Clean,Pr,5,0.3841,,
+Extension,24,Clean,Pr,10,0.8461,0.0804,
+Extension,24,Matched,Pr,10,0.1478,0.0181,0.9268
+Base + ext.,1126,Clean,Ra,0,0.0778,,
+Base + ext.,1126,Clean,Ra,5,1.8848,,
+Base + ext.,1126,Clean,Ra,10,2.6099,0.1387,
+Base + ext.,1126,Matched,Ra,10,0.0975,0.0141,0.9918
+Base + ext.,1126,Clean,Pr,0,0.073,,
+Base + ext.,1126,Clean,Pr,5,0.3043,,
+Base + ext.,1126,Clean,Pr,10,0.6718,0.0263,
+Base + ext.,1126,Matched,Pr,10,0.0692,0.0099,0.982
+Polymer + ext.,1459,Clean,Ra,0,0.0725,,
+Polymer + ext.,1459,Clean,Ra,5,1.7448,,
+Polymer + ext.,1459,Clean,Ra,10,2.2798,0.12,
+Polymer + ext.,1459,Matched,Ra,10,0.0838,0.0147,0.9928
+Polymer + ext.,1459,Clean,Pr,0,0.0743,,
+Polymer + ext.,1459,Clean,Pr,5,0.4,,
+Polymer + ext.,1459,Clean,Pr,10,0.8267,0.0244,
+Polymer + ext.,1459,Matched,Pr,10,0.0854,0.0134,0.9703
+Noise B + ext.,1290,Clean,Ra,0,0.0677,,
+Noise B + ext.,1290,Clean,Ra,5,0.8314,,
+Noise B + ext.,1290,Clean,Ra,10,1.4014,0.0829,
+Noise B + ext.,1290,Matched,Ra,10,0.071,0.009,0.9961
+Noise B + ext.,1290,Clean,Pr,0,0.0771,,
+Noise B + ext.,1290,Clean,Pr,5,0.4555,,
+Noise B + ext.,1290,Clean,Pr,10,0.8279,0.0362,
+Noise B + ext.,1290,Matched,Pr,10,0.0853,0.0123,0.9724

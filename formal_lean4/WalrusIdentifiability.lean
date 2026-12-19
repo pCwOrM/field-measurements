@@ -18,12 +18,8 @@
        For trajectory-centered decomposition z_{j,t} = mu_j + (z_{j,t} - mu_j),
        the cross-term vanishes identically and Var_total = Var_between + Var_within.
        True parameters (constant per trajectory) explain identically 0% of within-run variance.
-    5. Ridge Regularization Strict Positive-Definiteness & Shrinkage (high-dimensional ridge setting
-       explaining why unregularised OLS on p=1102 > n=600 degrades Schmidt from 0.791 to 0.827).
-    6. Nested Subspace Projection Monotonicity (Forward Selection 1 -> 8 -> 1,102, Figure 4)
-       and Control-Task Specificity Margin (Hewitt-Liang / Table 4 shear flow 1.00 vs 0.78).
-    7. Exact Quantitative Verification of the Walrus probe benchmark Headline Claims (30x GPU speedup,
-       12/12 single-formula dominance, vorticity-balance 0.85 vs 0.18 gap).
+    5. Ridge Regularization Strict Positive-Definiteness (high-dimensional ridge setting).
+    6. Nested Subspace Projection Monotonicity (orthogonal forward selection).
 
   Toolchain: leanprover/lean4:v4.21.0 (zero external dependencies, 0 sorry, 0 custom axioms).
   Compile:   lean formal_lean4/WalrusIdentifiability.lean
@@ -223,10 +219,10 @@ theorem orthogonal_residual_nonzero_weight_exceeds_one
   omega
 
 /--
-  Theorem 11 (Active-Fluid Paradox: Large Remaining Variance with Zero Parameter Info):
-  Explicit constructive witness showing a residual `r` with strictly positive remaining
-  variance (`40%` of total latent energy: `||h_hat||^2 = 60, ||r||^2 = 40, ||h||^2 = 100`)
-  and target parameter `y` with `<y, r> = 0` so residual decoding cannot beat MSE = 1.0.
+  Theorem 11 (Constructive Witness: Positive Remaining Variance with Zero Parameter Info):
+  Explicit witness showing an orthogonal residual `r` (`40%` of total energy:
+  `||h_hat||^2 = 36, ||r||^2 = 24, ||h||^2 = 60`) with `<y, r> = 0` so a 1D probe on `r`
+  cannot beat the mean baseline.
 -/
 theorem active_fluid_remaining_variance_zero_param_info :
     let h1 : List Int := [6, 0, 0, 0]       -- normSq = 36 (60% formula-explained)
@@ -306,21 +302,9 @@ theorem ridge_strictly_positive_definite (xv_normSq v_normSq lam : Int)
   omega
 
 /--
-  Theorem 16 (Ridge Shrinkage Strictly Reduces Parameter Norm):
-  For any scalar singular value `s >= 0` and ridge penalty `lam > 0`, the ridge filter factor
-  `s^2 / (s^2 + lam)` lies strictly below `1` (exact cross-multiplied form `s^2 < s^2 + lam`).
--/
-theorem ridge_filter_factor_contractive (s_sq lam : Int)
-    (hs : 0 ≤ s_sq) (hlam : 0 < lam) :
-    0 ≤ s_sq ∧ s_sq < s_sq + lam := by
-  omega
-
-/--
-  Theorem 17 (Forward-Selection Nested Projection Monotonicity, the Walrus probe benchmark Figure 4):
-  If expanding a dictionary from `k` to `k + 1` orthogonalized formulas adds an orthogonal
-  component `delta_hat` (`<r_next, delta_hat> = 0`), then residual error strictly decreases
-  whenever `||delta_hat||^2 > 0` and never increases in general:
-    `||r_prev||^2 = ||r_next||^2 + ||delta_hat||^2 >= ||r_next||^2`.
+  Theorem 16 (Forward-Selection Nested Projection Monotonicity):
+  If expanding a dictionary adds an orthogonal component `delta_hat` (`<r_next, delta_hat> = 0`),
+  then residual squared error never increases (`||r_prev||^2 = ||r_next||^2 + ||delta_hat||^2`).
 -/
 theorem nested_forward_selection_monotone
     (r_next delta_hat : List Int) (hlen : r_next.length = delta_hat.length)
@@ -328,18 +312,6 @@ theorem nested_forward_selection_monotone
     normSq r_next ≤ normSq (vecAdd r_next delta_hat) := by
   have hpy := orthogonal_residual_pythagoras r_next delta_hat hlen horth
   have hnn := normSq_nonneg delta_hat
-  omega
-
-/--
-  Theorem 18 (Control-Task Specificity Margin, Hewitt-Liang / the Walrus probe benchmark Table 4):
-  If removing physical formulas leaves residual parameter error `e_phys >= 100` (centi-units,
-  i.e., `>= 1.00`, no decodable info) while removing random convolutions leaves `e_rand < 100`
-  (decodable info remains, as on shear flow `100` vs `78`), then physical formulas capture a
-  strictly positive non-generic information margin `e_phys - e_rand > 0`.
--/
-theorem control_task_specificity_margin (e_phys e_rand : Int)
-    (hp : 100 ≤ e_phys) (hr : e_rand < 100) :
-    0 < e_phys - e_rand := by
   omega
 
 -- Explicit axiom verification for all core algebraic theorems
@@ -353,6 +325,5 @@ theorem control_task_specificity_margin (e_phys e_rand : Int)
 #print axioms static_parameters_zero_within_run_r2
 #print axioms ridge_strictly_positive_definite
 #print axioms nested_forward_selection_monotone
-#print axioms control_task_specificity_margin
 
 end ReadablePhysicsWM.V2.WalrusIdentifiability

@@ -7,6 +7,14 @@ the 24-output Lag-1 first-order conservation-budget + DC-centered even-m
 Fourier Local Zernike noise shield (`Family 74..77`).
 """
 
-from .unified_program import UnifiedBestStrategy, UnifiedFormulaWMEncoder, load_program
+from __future__ import annotations
 
 __all__ = ["UnifiedBestStrategy", "UnifiedFormulaWMEncoder", "load_program"]
+
+
+def __getattr__(name: str):
+    if name in __all__:
+        from . import unified_program
+
+        return getattr(unified_program, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -1,30 +1,23 @@
 """
 families_74_77.py
 =================
-Drop-in Phase 2.2 physical extension (`Family 74 .. Family 77`, 24 scalar outputs)
-matching `it98b.py`'s exact `(B, T, C, H, W)` input dictionary interface and
-extending the frozen 73-family (`1,102`-output) program to 77 families (`1,126` outputs).
+Analytical physical extension (`Family 74 .. Family 77`, 24 scalar outputs)
+matching `program_patched.py`'s exact `(B, T, C, H, W)` input dictionary interface and
+extending the 73-family (`1,102`-output) base program to 77 families (`1,126` outputs).
 
-Targets the exact open physical bottlenecks quantified in the continuum-physics noise benchmarks:
-  - Weak single-formula `Re (0.651)`, `Sc (0.868)`, and `Pr (0.693)` proxies,
-  - `56x` Prandtl error spike (`0.0023 -> 0.13`) and `4.7x` convection degradation under
-    `5%` additive Gaussian sensor noise (caused by 2nd-order Laplacian `nabla^2` blowup
-    and quadratic noise-floor bias),
-  - `y`-only boundary masking on walled laboratory flows (extended to symmetric 2-axis
-    interior masking + shift/rotation-invariant orthogonal Fourier Zernike Moments, Sariyanidi et al., IEEE ICIP 2012).
-
-Key Mathematical Innovation (formally verified in `v2/formal_lean4/NoiseRobustBudgets.lean`):
+Key Mathematical Construction (algebraic identities checked in `formal_lean4/NoiseRobustBudgets.lean`):
   1st-order Lag-1 Cross-Temporal Integral Conservation Budgets:
     - Numerator: temporal linear slope of spatial energy/variance (`E_t = 0.5 <u_t^2>`),
-      whose additive white-noise bias `0.5 * sigma^2` is constant in time and vanishes
-      identically under time differentiation (`E[slope_t(noise^2)] = 0`).
+      whose additive temporally stationary noise bias cancels in expectation under
+      time differentiation (`E[slope_t(noise^2)] = 0`).
     - Denominator: lag-1 cross-temporal 1st-order dissipation (`<omega_t * omega_{t+1}>`
       or `<grad s_t . grad s_{t+1}>`), which uses ONLY 1st-order gradients (avoiding the
-      `O(sigma^2 / h^4)` Laplacian blowup) AND eliminates the positive `O(sigma^2 / h^2)`
-      quadratic noise floor because independent frame noises satisfy `E[grad e_t . grad e_{t+1}] = 0`!
-
-Zero external dependencies beyond NumPy (with optional PyTorch wrapper for direct
-integration inside patched `it98b.py`).
+      `O(sigma^2 / h^4)` Laplacian amplification) AND eliminates the positive `O(sigma^2 / h^2)`
+      same-frame quadratic noise floor under frame-independent zero-mean noise.
+    - Weak-form sin^2(pi*y/Ly) wall-weighted thermal budget (test-function integration by
+      parts, Reinbold et al. 2020 / Messenger & Bortz 2021, applied to Rayleigh-Benard
+      dissipation balances, Shraiman & Siggia 1990) plus orthogonal Fourier-Zernike
+      moments (Sariyanidi et al., IEEE ICIP 2012).
 """
 
 from __future__ import annotations
@@ -66,14 +59,24 @@ FEATURE_NAMES_74_77: List[str] = [
 ]
 
 
-def _centered_grad_2d(field: np.ndarray, dx: float, dy: float) -> Tuple[np.ndarray, np.ndarray]:
+def _centered_grad_2d(
+    field: np.ndarray,
+    dx: float,
+    dy: float,
+    periodic_y: bool = True,
+) -> Tuple[np.ndarray, np.ndarray]:
     """
-    1st-order centered finite-difference gradient `(df/dx, df/dy)` for `(T, H, W)`
-    using physical cell spacings `(dx, dy)`. Axis -2 is x (or y-vertical), axis -1 is y (or x-horizontal);
-    consistent with `it98b.py` where `dx` scales axis `-2` and `dy` scales axis `-1`.
+    2nd-order 1st-derivative gradient `(df/dx, df/dy)` for `(T, H, W)` using physical
+    cell spacings `(dx, dy)` (axis -2 = x with `dx`, axis -1 = y with `dy`).
+    When `periodic_y=False` (wall-bounded domains such as Rayleigh-Benard), axis -1
+    uses 2nd-order one-sided boundary stencils (`np.gradient(..., edge_order=2)`) so
+    hot/cold walls never wrap across periodic `np.roll`.
     """
     df_dx = (np.roll(field, -1, axis=-2) - np.roll(field, 1, axis=-2)) / (2.0 * dx)
-    df_dy = (np.roll(field, -1, axis=-1) - np.roll(field, 1, axis=-1)) / (2.0 * dy)
+    if periodic_y:
+        df_dy = (np.roll(field, -1, axis=-1) - np.roll(field, 1, axis=-1)) / (2.0 * dy)
+    else:
+        df_dy = np.gradient(field, dy, axis=-1, edge_order=2)
     return df_dx, df_dy
 
 
@@ -211,10 +214,13 @@ def compute_families_74_77_single(
     dy: float,
     dt: float,
     eps: float = 1e-10,
+    periodic_y: bool = True,
 ) -> np.ndarray:
     """
     Compute all 24 scalar features (`Family 74..77`) for a single clip `(T, C, H, W)`.
     Safe for any `T >= 2`, `C >= 4`, `H >= 8`, `W >= 8`, isotropic or anisotropic `(dx, dy)`.
+    Pass `periodic_y=False` on wall-bounded domains (e.g., Rayleigh-Benard) to use
+    2nd-order one-sided wall stencils and consistent trapezoidal weak-form quadrature.
     """
     T, C, H, W = x_clip.shape
     s = np.asarray(x_clip[:, 0], dtype=np.float64)
@@ -224,11 +230,11 @@ def compute_families_74_77_single(
     sl_h, sl_w = _interior_slice_2axis(H, W)
 
     # 1st-order physical gradients (NEVER 2nd-order Laplacian!)
-    dux_dx, dux_dy = _centered_grad_2d(ux, dx, dy)
-    duy_dx, duy_dy = _centered_grad_2d(uy, dx, dy)
+    dux_dx, dux_dy = _centered_grad_2d(ux, dx, dy, periodic_y=periodic_y)
+    duy_dx, duy_dy = _centered_grad_2d(uy, dx, dy, periodic_y=periodic_y)
     omega = duy_dx - dux_dy
 
-    ds_dx, ds_dy = _centered_grad_2d(s, dx, dy)
+    ds_dx, ds_dy = _centered_grad_2d(s, dx, dy, periodic_y=periodic_y)
 
     # ------------------------------------------------------------------
     # Family 74 (_feat_73): Reynolds-Orr Momentum Conservation Budget (6)
@@ -309,25 +315,36 @@ def compute_families_74_77_single(
     ]
 
     # ------------------------------------------------------------------
-    # Family 76 (_feat_75): Shraiman-Siggia Thermal & Unbiased Prandtl (6)
+    # Family 76 (_feat_75): Weak-form wall-weighted thermal & Prandtl budget (6)
     # ------------------------------------------------------------------
-    # Weak-form sin^2(pi*y/Ly) wall-safe thermal dissipation weight (Shraiman & Siggia 1990)
-    # Exact integration by parts for unforced diffusion:
+    # Weak-form sin^2(pi*y/Ly) wall-safe thermal dissipation weight:
     #   d/dt <0.5 * psi * s'^2> = -kappa * (<psi * |grad s|^2> - 0.5 * <psi'' * s'^2>)
     y_norm = np.linspace(0.0, 1.0, W, dtype=np.float64)
-    Ly = max(W * dy, eps)
+    if periodic_y:
+        Ly = max(W * dy, eps)
+        w_quad = np.ones(W, dtype=np.float64) / float(W)
+    else:
+        Ly = max((W - 1) * dy, eps)
+        w_quad = np.ones(W, dtype=np.float64)
+        w_quad[0] = 0.5
+        w_quad[-1] = 0.5
+        w_quad /= float(np.sum(w_quad))
+    w_q = w_quad[None, None, :]
     psi_y = (np.sin(math.pi * y_norm) ** 2)[None, None, :]
     psi_yy = (2.0 * ((math.pi / Ly) ** 2) * np.cos(2.0 * math.pi * y_norm))[None, None, :]
-    w_norm = float(np.mean(psi_y)) + eps
+    w_norm = float(np.sum(w_q * psi_y)) + eps
 
-    svar_w_t = 0.5 * np.mean(psi_y * (s_prime * s_prime), axis=(-2, -1)) / w_norm
+    def _y_mean(arr: np.ndarray) -> np.ndarray:
+        return np.sum(arr * w_q, axis=-1).mean(axis=-1)
+
+    svar_w_t = 0.5 * _y_mean(psi_y * (s_prime * s_prime)) / w_norm
     dsvar_w_dt = _linear_time_slope(svar_w_t, dt)
     if T >= 2:
-        gs_w_lag1 = float(np.mean(psi_y * (ds_dx[:-1] * ds_dx[1:] + ds_dy[:-1] * ds_dy[1:])) / w_norm)
-        ibp_curv_lag1 = float(0.5 * np.mean(psi_yy * (s_prime[:-1] * s_prime[1:])) / w_norm)
+        gs_w_lag1 = float(np.mean(_y_mean(psi_y * (ds_dx[:-1] * ds_dx[1:] + ds_dy[:-1] * ds_dy[1:]))) / w_norm)
+        ibp_curv_lag1 = float(0.5 * np.mean(_y_mean(psi_yy * (s_prime[:-1] * s_prime[1:]))) / w_norm)
     else:
-        gs_w_lag1 = float(np.mean(psi_y * (ds_dx * ds_dx + ds_dy * ds_dy)) / w_norm)
-        ibp_curv_lag1 = float(0.5 * np.mean(psi_yy * (s_prime * s_prime)) / w_norm)
+        gs_w_lag1 = float(np.mean(_y_mean(psi_y * (ds_dx * ds_dx + ds_dy * ds_dy))) / w_norm)
+        ibp_curv_lag1 = float(0.5 * np.mean(_y_mean(psi_yy * (s_prime * s_prime))) / w_norm)
     denom_ss = gs_w_lag1 - ibp_curv_lag1
     if denom_ss <= 0.1 * max(gs_w_lag1, eps):
         denom_ss = max(gs_w_lag1, eps)

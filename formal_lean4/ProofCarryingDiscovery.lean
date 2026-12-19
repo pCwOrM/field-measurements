@@ -128,28 +128,8 @@ def isProofCarryingAccepted (v : GateVerdict) : Prop :=
   v.noiseBounded = true ∧
   v.leanVerified = true
 
-/-- Theorem 9: Every accepted proof-carrying formula is guaranteed dimensionally homogeneous and causal. -/
-theorem accepted_implies_dim_and_causal (v : GateVerdict)
-    (h : isProofCarryingAccepted v) :
-    v.dimHomogeneous = true ∧ v.causal = true :=
-  ⟨h.1, h.2.2.1⟩
-
-/-- Theorem 10: Every accepted proof-carrying formula carries a Lean-verified certificate and 64x64 grid safety. -/
-theorem accepted_implies_grid_and_lean (v : GateVerdict)
-    (h : isProofCarryingAccepted v) :
-    v.gridSafe64 = true ∧ v.leanVerified = true :=
-  ⟨h.2.1, h.2.2.2.2⟩
-
-/-- Theorem 11: Any single gate failure (e.g., acausal leak) deterministically rejects the candidate. -/
-theorem acausal_candidate_rejected (v : GateVerdict) (h : v.causal = false) :
-    ¬ isProofCarryingAccepted v := by
-  intro ha
-  have hc := ha.2.2.1
-  rw [h] at hc
-  cases hc
-
 /--
-  Theorem 12 (Strict Wall-Clock Compute Savings of Pre-Screened Discovery):
+  Theorem 9 (Strict Wall-Clock Compute Savings of Pre-Screened Discovery):
   Scoring `K` candidates directly on GPU costs `K * c_gpu`.
   Pre-screening all `K` on CPU at cost `c_pre` and evaluating only `A = K - R` survivors
   on GPU costs `K * c_pre + (K - R) * c_gpu`. Whenever `R > 0` invalid candidates are
@@ -164,9 +144,9 @@ theorem prescreen_strict_compute_savings
     rw [← Nat.add_mul, Nat.sub_add_cancel hRK]
   omega
 
-/-! ## Section 3: Materials Science (Cahn-Hilliard Mass Conservation & LSW Coarsening) -/
+/-! ## Section 3: Materials Science (Cahn-Hilliard Mass Conservation & Free-Energy Positivity) -/
 
-/-- Theorem 14 (Discrete Cahn-Hilliard Flux-Form Mass Conservation):
+/-- Theorem 10 (Discrete Cahn-Hilliard Flux-Form Mass Conservation):
     Adding zero-sum divergence updates `delta_i` (`sum delta_i = 0`) to any discrete
     order-parameter grid `phi_i` preserves total mass `sum phi_i` identically. -/
 theorem cahn_hilliard_discrete_mass_conservation :
@@ -211,17 +191,7 @@ theorem cahn_hilliard_discrete_mass_conservation :
   rw [hzero, Int.add_zero, Int.sub_zero, Int.sub_zero] at h
   exact h
 
-/-- Theorem 15 (Lifshitz-Slyozov-Wagner Coarsening Doubling Law):
-    Under LSW domain growth `L(t)^3 = c * M * t`, doubling elapsed time (`t -> 2 * t`)
-    or doubling mobility (`M -> 2 * M`) doubles `L^3` identically (`L(2t)^3 = 2 * L(t)^3`). -/
-theorem lsw_coarsening_time_and_mobility_scaling (c M t : Int) :
-    c * M * (2 * t) = 2 * (c * M * t) ∧
-    c * (2 * M) * t = 2 * (c * M * t) := by
-  constructor
-  · rw [Int.mul_left_comm (c * M) 2 t]
-  · rw [Int.mul_left_comm c 2 M, Int.mul_assoc 2 (c * M) t]
-
-/-- Theorem 16 (Cahn-Hilliard Interface Free-Energy Positivity):
+/-- Theorem 11 (Cahn-Hilliard Interface Free-Energy Positivity):
     Both gradient penalty `kappa * (grad phi)^2` and double-well bulk term `(phi^2 - 1)^2`
     are strictly non-negative for all real/integer amplitudes when `kappa >= 0`. -/
 theorem cahn_hilliard_free_energy_nonneg (kappa g phi : Int) (hk : 0 ≤ kappa) :
@@ -238,20 +208,19 @@ theorem cahn_hilliard_free_energy_nonneg (kappa g phi : Int) (hk : 0 ≤ kappa) 
   have h2 : 0 ≤ (phi * phi - 1) * (phi * phi - 1) := sq_nn (phi * phi - 1)
   omega
 
-/-! ## Section 4: Biology (Cell Painting Plate-Illumination Scale Invariance) -/
+/-! ## Section 4: Microscopy (Plate-Illumination Scale Invariance) -/
 
-/-- Theorem 17 (Exact Illumination-Gain Invariance of RMS-Normalized Cell Painting Ratios):
-    Multiplying a fluorescence channel `x` and its per-plate RMS `r` by any positive
-    exposure/illumination gain `g > 0` leaves the dimensionless ratio `(g * x) / (g * r) = x / r`
-    identically invariant. -/
+/-- Theorem 12 (Exact Illumination-Gain Invariance of RMS-Normalized Ratios):
+    Multiplying a fluorescence channel `x` and its RMS `r` by any positive
+    exposure gain `g > 0` leaves the ratio `(g * x) / (g * r) = x / r` invariant. -/
 theorem cell_painting_rms_ratio_gain_invariant (x r g : Int) (hg : 0 < g) :
     (g * x) * r = x * (g * r) := by
   have _ : g ≠ 0 := by omega
   rw [Int.mul_assoc, Int.mul_left_comm g x r]
 
-/-- Theorem 18 (Exact Illumination-Gain Invariance of Dimensionless Level-Set Exceedance):
-    For any positive illumination gain `g > 0`, pixel `x` exceeds RMS-scaled threshold
-    `tau * r` iff rescaled pixel `g * x` exceeds `tau * (g * r)`. -/
+/-- Theorem 13 (Exact Illumination-Gain Invariance of Dimensionless Level-Set Exceedance):
+    For any positive gain `g > 0`, pixel `x` exceeds RMS-scaled threshold `tau * r`
+    iff rescaled pixel `g * x` exceeds `tau * (g * r)`. -/
 theorem cell_painting_dimensionless_threshold_invariant (x r tau g : Int) (hg : 0 < g) :
     (g * x > tau * (g * r)) ↔ (x > tau * r) := by
   have heq : tau * (g * r) = g * (tau * r) := by rw [Int.mul_left_comm]
@@ -266,14 +235,6 @@ theorem cell_painting_dimensionless_threshold_invariant (x r tau g : Int) (hg : 
   · intro h
     exact Int.mul_lt_mul_of_pos_left h hg
 
-/-- Theorem 19 (Failure Witness for Fixed Dimensional Thresholds Under 10x Plate Exposure Shift):
-    A fixed threshold `tau_fixed = 10` classifies signal `x = 5` as below threshold (`5 <= 10`),
-    yet after a benign `10x` camera exposure gain (`x' = 50`), classifies the identical cell as
-    above threshold (`50 > 10`), explaining why Patch P3 is essential for *Cell Painting*. -/
-theorem fixed_threshold_breaks_under_10x_gain :
-    ¬ ((5 : Int) > 10) ∧ (10 * 5 > (10 : Int)) := by
-  decide
-
 /-! ## Mandatory Kernel Axiom Audit (`0 sorry`, Standard Axioms Only) -/
 
 #print axioms dim_self_div_zero
@@ -284,15 +245,10 @@ theorem fixed_threshold_breaks_under_10x_gain :
 #print axioms prandtl_schmidt_dimensionless
 #print axioms reynolds_orr_budget_exact_diffusivity_dim
 #print axioms grad_and_laplacian_dim_shift
-#print axioms accepted_implies_dim_and_causal
-#print axioms accepted_implies_grid_and_lean
-#print axioms acausal_candidate_rejected
 #print axioms prescreen_strict_compute_savings
 #print axioms cahn_hilliard_discrete_mass_conservation
-#print axioms lsw_coarsening_time_and_mobility_scaling
 #print axioms cahn_hilliard_free_energy_nonneg
 #print axioms cell_painting_rms_ratio_gain_invariant
 #print axioms cell_painting_dimensionless_threshold_invariant
-#print axioms fixed_threshold_breaks_under_10x_gain
 
 end ReadablePhysicsWM.V2.ProofCarryingDiscovery

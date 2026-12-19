@@ -29,6 +29,7 @@ def main():
     verify_api_smoke()
     run([sys.executable, "analysis/check_decay.py"])
     run([sys.executable, "analysis/motion.py", "--check"])
+    run([sys.executable, "physics_extension/run_spacing_check.py", "--check"])
     run([sys.executable, "analysis/convection_checks/mismatched_noise.py", "--verify-csv"])
     run([sys.executable, "analysis/figures.py"])
     expected_figs = ["convection.pdf", "motion.pdf", "decay.pdf", "parameters.pdf", "walrus.pdf", "fields.pdf"]
@@ -39,8 +40,9 @@ def main():
             sys.exit(1)
     run([sys.executable, "ast_proof_gate/test_ast_proof_gate.py"])
     run([sys.executable, "physics_extension/test_families_74_77.py"])
-    run([sys.executable, "hardware_asic/sim/test_rtl_open.py"])
-    print("\nALL OFFLINE VERIFICATION CHECKS PASSED (API + 6/6 figures + decay + motion + AST 120-mutation gate + 5/5 open-hardware RTL tests).")
+    run([sys.executable, "cross_domain_benchmarks/test_cross_domain_benchmarks.py"])
+    run([sys.executable, "real_wetlab_cell_painting/test_jump_cp_wetlab.py"])
+    print("\nALL OFFLINE VERIFICATION CHECKS PASSED (API + 6/6 figures + decay + motion + spacing + AST gate + physics + Cahn-Hilliard + JUMP-CP).")
 
 if __name__ == "__main__":
     main()
