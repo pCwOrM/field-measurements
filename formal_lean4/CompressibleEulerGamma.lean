@@ -1,7 +1,7 @@
 /-
   CompressibleEulerGamma.lean
   ===========================
-  Machine-Checked Core Lean 4 Formalization of Cycle v2 Crown-Jewel Physics
+  Machine-Checked Core Lean 4 Formalization of Analytical Conservation-Law Physics
   (compressible Euler unseen-gas benchmark & `gam`, `_feat_59..66`):
 
     1. Exact Isentropic Polytropic Index Recovery:

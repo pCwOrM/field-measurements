@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""End-to-end verification suite for `v2/unified_formula_wm/` (6/6 checks).
+"""End-to-end verification suite for `unified_formula_wm/` (6/6 checks).
 
-Runs static AST, JSON parity, and before-vs-after Phase 3.1 AST-gate audits
+Runs static AST, JSON parity, and before-vs-after AST-gate audits
 in any Python environment, AND executes live PyTorch end-to-end tensor tests
 across upstream `program.py` (1,102), patched core (64x64 / T=6 / anisotropic),
 `UnifiedBestStrategy` (77 families / 1,126 outputs), and `UnifiedFormulaWMEncoder`

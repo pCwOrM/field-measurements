@@ -3,7 +3,7 @@
   ===================================
   NEGATIVE CONTROL (MUST BE REJECTED BY CORE LEAN 4.21.0 KERNEL).
 
-  Target: Phase 3.1 AST-to-Lean4 `DimExpr` evaluator (`v2/ast_proof_gate/`).
+  Target: AST-to-Lean4 `DimExpr` evaluator (`ast_proof_gate/`).
   Defective claim: Adding velocity `u` (L^1 T^-1) to vorticity `omega` (T^-1)
   yields a dimensionally valid velocity (`some (1, -1, 0)`).
   Expected kernel failure: `evalDim` returns `none` on mismatched `DimExpr.add`,

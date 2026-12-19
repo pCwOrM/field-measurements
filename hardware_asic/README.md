@@ -9,7 +9,6 @@ Hardware implementation of the two noise-immune, weight-free operators from this
 ## Silicon Sign-Off Summary (GF180MCU 180 nm Open-PDK)
 
 - **Standard cells / macros:** Verified 19/19 clean physical sign-off (`0` DRC, `0` LVS, `0` antenna, `0` setup/hold violations; see `signoff/gf180mcu_metrics.json`).
-- **Interactive 3D Die Viewer:** [https://pcworm.github.io/readable-physics-wm-bridge/chip3d.html](https://pcworm.github.io/readable-physics-wm-bridge/chip3d.html)
 
 ## Run Hardware Verification Locally
 

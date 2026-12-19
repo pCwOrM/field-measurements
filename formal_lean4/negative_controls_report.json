@@ -5,7 +5,7 @@
   "all_semantic_rejections": true,
   "multiline_sorry_gate_verified": true,
   "live_sorry_probe_caught": true,
-  "mean_compile_ms": 912.7,
+  "mean_compile_ms": 950.3,
   "controls": [
     {
       "id": "NC01",
@@ -16,7 +16,7 @@
         "not definitionally equal",
         "rfl"
       ],
-      "compile_ms": 934.6,
+      "compile_ms": 968.0,
       "diagnostic": "formal_lean4/negative_controls/NC01_dimexpr_inhomogeneous_add.lean:34:2: error: tactic 'rfl' failed, the left-hand side"
     },
     {
@@ -28,7 +28,7 @@
         "not definitionally equal",
         "rfl"
       ],
-      "compile_ms": 1014.5,
+      "compile_ms": 1266.8,
       "diagnostic": "formal_lean4/negative_controls/NC02_dimexpr_wrong_target_dim.lean:31:2: error: tactic 'rfl' failed, the left-hand side"
     },
     {
@@ -40,7 +40,7 @@
         "rfl",
         "omega could not prove"
       ],
-      "compile_ms": 896.5,
+      "compile_ms": 999.5,
       "diagnostic": "formal_lean4/negative_controls/NC03_grid64_pad36_underflow.lean:17:2: error: omega could not prove the goal:"
     },
     {
@@ -51,7 +51,7 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 871.8,
+      "compile_ms": 897.3,
       "diagnostic": "formal_lean4/negative_controls/NC04_same_frame_noise_unbiased_false.lean:19:2: error: omega could not prove the goal:"
     },
     {
@@ -62,7 +62,7 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 980.2,
+      "compile_ms": 1144.8,
       "diagnostic": "formal_lean4/negative_controls/NC05_reynolds_orr_missing_nonzero_enstrophy.lean:21:39: error: omega could not prove the goal:"
     },
     {
@@ -73,7 +73,7 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 836.3,
+      "compile_ms": 882.3,
       "diagnostic": "formal_lean4/negative_controls/NC06_euler_gamma_missing_nonzero_grad_rho.lean:21:39: error: omega could not prove the goal:"
     },
     {
@@ -84,7 +84,7 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 946.9,
+      "compile_ms": 730.3,
       "diagnostic": "formal_lean4/negative_controls/NC07_fixed_threshold_exposure_invariance_false.lean:23:2: error: omega could not prove the goal:"
     },
     {
@@ -95,7 +95,7 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 820.5,
+      "compile_ms": 713.2,
       "diagnostic": "formal_lean4/negative_controls/NC08_causal_lookahead_leakage_false.lean:16:2: error: omega could not prove the goal:"
     }
   ]

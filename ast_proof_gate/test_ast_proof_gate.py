@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for Phase 3.1 Python AST -> Buckingham-Pi & Core Lean 4.21.0 Gate."""
+"""Unit tests for the Python AST -> Buckingham-Pi & Core Lean 4.21.0 Gate."""
 from __future__ import annotations
 
 import pathlib
@@ -11,6 +11,7 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from ast_proof_gate import (
+    audit_four_evolved_programs,
     audit_python_source_ast,
     build_120_mutation_ast_pool,
     synthesize_and_compile_ast_lean_cert,
@@ -99,10 +100,23 @@ def test_05_soundness_rejects_dim_exp_and_unused_dx() -> None:
     print("[PASS] test_05_soundness_rejects_dim_exp_and_unused_dx (2/2 soundness checks)")
 
 
+def test_06_four_evolved_programs_real_ast_counts() -> None:
+    counts = audit_four_evolved_programs()
+    expected = {
+        "base": {"laplacian_references": 10, "fixed_pow10_comparisons": 14},
+        "polymer": {"laplacian_references": 10, "fixed_pow10_comparisons": 23},
+        "noise_a": {"laplacian_references": 10, "fixed_pow10_comparisons": 21},
+        "noise_b": {"laplacian_references": 7, "fixed_pow10_comparisons": 19},
+    }
+    assert counts == expected, f"Real-program AST mismatch: {counts} != {expected}"
+    print(f"[PASS] test_06_four_evolved_programs_real_ast_counts ({counts})")
+
+
 if __name__ == "__main__":
     test_01_120_mutation_pool_100pct_precision_recall()
     test_02_buckingham_pi_ast_catches_dim_error()
     test_03_ast_catches_line127_pad64_and_exact_eq()
     test_04_live_ast_to_lean4_certificate()
     test_05_soundness_rejects_dim_exp_and_unused_dx()
-    print("\nALL 5/5 PYTHON AST-TO-LEAN4 GATE TESTS PASSED!")
+    test_06_four_evolved_programs_real_ast_counts()
+    print("\nALL 6/6 PYTHON AST-TO-LEAN4 GATE TESTS PASSED!")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-v2/formal_lean4/verify_negative_controls.py
+formal_lean4/verify_negative_controls.py
 ===========================================
 Adversarial Kernel-Rejection & Axiom-Gate Verification Suite for Core Lean 4.21.0.
 

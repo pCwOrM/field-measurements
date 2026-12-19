@@ -7,7 +7,7 @@ Direct, drop-in integration of:
   2. Canonical hardening patches `P1-P6` (`program_patched.py`: safe small-grid
      masks `>= 32x32`, dynamic `T`-agnostic trends, anisotropic `dx/dy` Euler
      scaling, deduplicated `gam` reuse, noise-tolerant static/change gates),
-  3. `Family 74..77` (`+24` outputs from `v2/physics_extension/families_74_77.py`:
+  3. `Family 74..77` (`+24` outputs from `physics_extension/families_74_77.py`:
      Lag-1 Reynolds-Orr, Batchelor-Yaglom, exact IBP Shraiman-Siggia thermal
      budgets, and DC-centered even-m Fourier Local Zernike moments).
 

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 
-DEFAULT_ALPHAS = np.logspace(-2, 5, 15)
+DEFAULT_ALPHAS = np.logspace(-2, 6, 17)
 
 
 def fit_grouped_nested_ridge(
@@ -38,9 +38,9 @@ def fit_grouped_nested_ridge(
     rng = np.random.default_rng(12345)
     g_folds = np.array_split(rng.permutation(uniq_g), 5)
 
-    best_a, best_mae = float(alphas[0]), float("inf")
+    best_a, best_mse = float(alphas[0]), float("inf")
     for a in alphas:
-        errs = []
+        sq_errs = []
         for f in range(5):
             va_mask = np.isin(groups_tr, g_folds[f])
             tr_mask = ~va_mask
@@ -52,10 +52,10 @@ def fit_grouped_nested_ridge(
             ym_f = float(np.mean(y_tr[tr_mask]))
             K = Z_tr @ Z_tr.T + float(a) * np.eye(Z_tr.shape[0])
             w = Z_tr.T @ np.linalg.solve(K, y_tr[tr_mask] - ym_f)
-            errs.extend(np.abs(ym_f + Z_va @ w - y_tr[va_mask]).tolist())
-        mae = float(np.mean(errs))
-        if mae < best_mae:
-            best_mae, best_a = mae, float(a)
+            sq_errs.extend(((ym_f + Z_va @ w - y_tr[va_mask]) ** 2).tolist())
+        mse = float(np.mean(sq_errs))
+        if mse < best_mse:
+            best_mse, best_a = mse, float(a)
 
     mu = np.mean(X_tr, axis=0)
     sd = np.std(X_tr, axis=0)

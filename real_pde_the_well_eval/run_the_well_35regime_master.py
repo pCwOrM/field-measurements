@@ -605,13 +605,37 @@ def main():
             results["readout_ablation"][f"{tgt}_{pkey}"] = ab
             print(f"  {tgt} {pkey:7s}: " + " | ".join(f"{k}=({v['clean_to_10']:.3f}->{v['matched_10']:.3f})" for k, v in ab.items()), flush=True)
 
-    # Save complete JSON report + CSVs
+    # Save complete JSON report + all 3 canonical convection CSV tables
     (OUT / "the_well_later_programs_ablation.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     with (REPO / "analysis" / "mismatched_noise.csv").open("w", newline="", encoding="utf-8") as f:
         all_t3 = results["table3_5draw_mismatch"]["21_settings"] + results["table3_5draw_mismatch"]["35_settings"]
         w = csv.DictWriter(f, fieldnames=list(all_t3[0].keys()))
         w.writeheader()
         w.writerows(all_t3)
+    with (REPO / "analysis" / "convection.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["program", "outputs", "training", "target", "noise_percent", "log10_mae", "se", "r2"])
+        w.writeheader()
+        for r in results["table1_35reg"]:
+            for tgt in ("Ra", "Pr"):
+                w.writerow({"program": r["program"], "outputs": r["outputs"], "training": "Clean", "target": tgt, "noise_percent": 0, "log10_mae": r[f"{tgt}_clean_0"], "se": "", "r2": ""})
+                w.writerow({"program": r["program"], "outputs": r["outputs"], "training": "Clean", "target": tgt, "noise_percent": 5, "log10_mae": r[f"{tgt}_clean_5"], "se": "", "r2": ""})
+                w.writerow({"program": r["program"], "outputs": r["outputs"], "training": "Clean", "target": tgt, "noise_percent": 10, "log10_mae": r[f"{tgt}_clean_10"], "se": r[f"{tgt}_clean_10_se"], "r2": ""})
+                w.writerow({"program": r["program"], "outputs": r["outputs"], "training": "Matched", "target": tgt, "noise_percent": 10, "log10_mae": r[f"{tgt}_match_10"], "se": r[f"{tgt}_match_10_se"], "r2": r[f"{tgt}_match_10_r2"]})
+    with (REPO / "analysis" / "convection_checks" / "summary.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["scope", "split", "target", "calibration", "measurements", "n_draws", "mean_mae", "min_mae", "max_mae"])
+        w.writeheader()
+        for scope in ("35_settings", "21_settings"):
+            for r in results["table2_5draw_loo"][scope]:
+                for tgt in ("Ra", "Pr"):
+                    for cal_k, cal_lbl in (("clean", "clean"), ("match", "matched")):
+                        for pkey, n_meas in (("Base", 1102), ("20", 20)):
+                            w.writerow({
+                                "scope": scope, "split": r["split"], "target": tgt, "calibration": cal_lbl,
+                                "measurements": n_meas, "n_draws": 5,
+                                "mean_mae": r[f"{tgt}_{cal_k}_{pkey}_mean"],
+                                "min_mae": r[f"{tgt}_{cal_k}_{pkey}_min"],
+                                "max_mae": r[f"{tgt}_{cal_k}_{pkey}_max"],
+                            })
     print(f"\n[DONE] RB Master completed in {time.monotonic()-t_all:.1f}s -> {OUT / 'the_well_later_programs_ablation.json'}", flush=True)
 
 

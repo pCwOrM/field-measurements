@@ -5,7 +5,7 @@ ast_proof_gate.py
 Phase 3.1: Real Python AST -> Buckingham-Pi Dimensional Inference, Defect Detection,
 and Live Core Lean 4.21.0 Certificate Compiler (`ast_proof_gate/`).
 
-Closes Section 8 Limitation #4 ("AST-Level Program Extraction"): instead of reading
+Formalises dimensional and noise-robustness invariants
 hand-structured candidate metadata, this gate parses RAW Python source code via
 `ast.parse`, infers physical dimensions `(L, T, M)`, derivative order, `(dx, dy)`
 scaling, `64x64` crop padding bounds, temporal `T=8` / causality hazards, brittle
@@ -616,7 +616,7 @@ theorem ast_first_order_noise_bound :
 
 end {ns}
 """
-    cert_path.write_text(code, encoding="utf-8")
+    cert_path.write_text(code, encoding="utf-8", newline="\n")
     sha = hashlib.sha256(code.encode("utf-8")).hexdigest()
     res.lean_cert_sha256 = sha
     try:
@@ -988,6 +988,47 @@ def audit_local_it98b_aggregate(it98b_path: pathlib.Path) -> Optional[Dict[str, 
             )
         ),
     }
+
+
+def audit_four_evolved_programs(repo_root: pathlib.Path = REPO_ROOT) -> Dict[str, Dict[str, int]]:
+    """Exact AST count of second-order Laplacian (`lap`) references and
+    unit-dependent power-of-10 (`10**`) threshold comparisons across all four
+    evolved measurement programs reported in the manuscript.
+    """
+    program_map = {
+        "base": repo_root / "unified_formula_wm" / "program_upstream_base.py",
+        "polymer": repo_root / "real_pde_the_well_eval" / "later_programs" / "it111b.py",
+        "noise_a": repo_root / "real_pde_the_well_eval" / "later_programs" / "it121a.py",
+        "noise_b": repo_root / "real_pde_the_well_eval" / "later_programs" / "it125a.py",
+    }
+
+    def _has_pow10(node: ast.AST) -> bool:
+        for sub in ast.walk(node):
+            if (
+                isinstance(sub, ast.BinOp)
+                and isinstance(sub.op, ast.Pow)
+                and isinstance(sub.left, ast.Constant)
+                and sub.left.value == 10
+            ):
+                return True
+        return False
+
+    summary: Dict[str, Dict[str, int]] = {}
+    for label, path in program_map.items():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        lap_refs = sum(
+            1
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id == "lap"
+        )
+        pow10_cmps = sum(
+            1 for n in ast.walk(tree) if isinstance(n, ast.Compare) and _has_pow10(n)
+        )
+        summary[label] = {
+            "laplacian_references": lap_refs,
+            "fixed_pow10_comparisons": pow10_cmps,
+        }
+    return summary
 
 
 def run_120_mutation_benchmark(compile_sample_n: int = 6) -> Dict[str, Any]:

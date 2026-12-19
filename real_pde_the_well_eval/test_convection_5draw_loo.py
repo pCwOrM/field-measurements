@@ -2,7 +2,7 @@
 """
 test_convection_5draw_loo.py
 ============================
-Deterministic verification suite (4/4 tests) for:
+Deterministic verification suite (3/3 tests) for:
   1. Axis-corrected 5-noise-draw (seeds 202611..202615) & Leave-One-Out (`same settings`,
      `pair`, `Prandtl`, `Rayleigh`) across ALL 35 Rayleigh-Benard regimes (5 Ra decades).
   2. Contrast with the 21-setting 3-Ra subset showing the 2-level Leave-One-Rayleigh-Out

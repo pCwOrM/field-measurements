@@ -453,8 +453,10 @@ def main():
         "n_test_treated_wells": 20,
         "methods": methods,
     }
-    (OUT / "jump_cp_dl_baselines_results.json").write_text(json.dumps(out_obj, indent=2) + "\n", encoding="utf-8")
-    print(f"\n[DONE] JUMP-CP Master finished in {time.monotonic()-t0:.1f}s -> {OUT / 'jump_master_results.json'}", flush=True)
+    payload = json.dumps(out_obj, indent=2) + "\n"
+    (OUT / "jump_cp_dl_baselines_results.json").write_text(payload, encoding="utf-8")
+    (OUT / "jump_cp_wetlab_results.json").write_text(payload, encoding="utf-8")
+    print(f"\n[DONE] JUMP-CP Master finished in {time.monotonic()-t0:.1f}s -> {OUT / 'jump_cp_dl_baselines_results.json'}", flush=True)
 
 
 if __name__ == "__main__":

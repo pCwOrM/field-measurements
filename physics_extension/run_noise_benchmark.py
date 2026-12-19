@@ -2,7 +2,7 @@
 """
 run_noise_benchmark.py
 ======================
-Reproducible Phase 2.2 multi-PDE stress benchmark quantifying the exact noise immunity,
+Reproducible multi-PDE stress benchmark quantifying the exact noise immunity,
 partial-observation stability, and anisotropic grid accuracy of:
   1. Pointwise 2nd-order Laplacian OLS baseline (mirroring `it98b.py` `_feat_4`),
   2. Raw 1st-order integral conservation budgets (Reynolds-Orr / Batchelor-Yaglom / Shraiman-Siggia),
@@ -399,7 +399,7 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
 
-    print("=== Phase 2.2 Multi-PDE Noise Stress Benchmark Summary ===")
+    print("=== Multi-PDE Noise Stress Benchmark Summary ===")
     for r in rows:
         print(
             f"  {r['condition']:26s} | {r['parameter']:2s} | "

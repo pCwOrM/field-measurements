@@ -3,7 +3,7 @@
 test_families_74_77.py
 ======================
 Analytical, invariance, and noise-suppression unit tests for Phase 2.2
-`v2/physics_extension/families_74_77.py` (`Family 74..77`, 24 scalar outputs).
+`physics_extension/families_74_77.py` (`Family 74..77`, 24 scalar outputs).
 """
 
 from __future__ import annotations

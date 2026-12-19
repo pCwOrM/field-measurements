@@ -13,7 +13,7 @@ across the 21 balanced `(Ra, Pr)` validation files (`Ra in {1e6, 1e8, 1e10}`, `P
 3 independent trajectories per file (`63` real clips: `42` train trajectories /
 `21` strictly unseen held-out test trajectories).
   - Applies our confidentiality-preserving local patcher (`apply_it98b_patches.py`) to
-    the in-repo merged `v2/unified_formula_wm/program_patched.py` (falling back to local patcher if needed).
+    the in-repo merged `unified_formula_wm/program_patched.py` (falling back to local patcher if needed).
   - Evaluates BOTH:
       (A) Zero-shot clean-trained transfer (`0%` train -> `0%`, `5%`, `10%` test, matching
           the clean-calibration noise-stress protocol where no noise retraining is allowed),

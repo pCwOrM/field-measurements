@@ -3,7 +3,7 @@
   ==================================
   NEGATIVE CONTROL (MUST BE REJECTED BY CORE LEAN 4.21.0 KERNEL).
 
-  Target: Phase 3.1 AST-to-Lean4 `DimExpr` target-dimension gate.
+  Target: AST-to-Lean4 `DimExpr` target-dimension gate.
   Defective claim: A velocity gradient `grad_x(u)` (dimension T^-1, `some (0, -1, 0)`)
   matches kinematic viscosity / diffusivity target `L^2 T^-1` (`some (2, -1, 0)`).
   Expected kernel failure: `rfl` rejects `some (0, -1, 0) = some (2, -1, 0)`.

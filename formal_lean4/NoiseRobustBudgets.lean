@@ -1,7 +1,7 @@
 /-
   NoiseRobustBudgets.lean
   =======================
-  Machine-Checked Core Lean 4.21.0 Formalization of Phase 2.2 Noise-Resistant
+  Machine-Checked Core Lean 4.21.0 Formalization of Noise-Resistant
   1st-Order Integral Conservation Budgets (`Family 74..77`) & Patch Guarantees:
 
     1. Exact 1st-Order Conservation Budget Recovery (`Family 74..76`):

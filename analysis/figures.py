@@ -206,7 +206,7 @@ def build_fig1_convection() -> None:
         for ri in range(len(row_specs)):
             for ci in range(4):
                 v = mat[ri, ci]
-                dark = (v < 0.14) or (v > (0.95 if j == 0 else 0.55))
+                dark = (v < (0.14 if j == 0 else 0.095)) or (v > (0.95 if j == 0 else 0.55))
                 ax.text(
                     ci,
                     ri,
@@ -374,8 +374,8 @@ def build_fig4_parameters() -> None:
     combos = [
         ("False", "False", VERMILION, "o", "--", 2.0, "Pixel units, y-mask (MAE 0.337)"),
         ("False", "True", PLUM, "s", "-", 1.15, "Pixel units, both masks (0.334)"),
-        ("True", "False", BLUE, "^", "--", 2.0, "Physical dx, dy, y-mask (0.120)"),
-        ("True", "True", TEAL, "D", "-", 1.15, "Physical dx, dy, both (0.115)"),
+        ("True", "False", BLUE, "^", "--", 2.0, r"Physical $\Delta x,\Delta y$, y-mask (0.120)"),
+        ("True", "True", TEAL, "D", "-", 1.15, r"Physical $\Delta x,\Delta y$, both (0.115)"),
     ]
     for ci, (ps, mb, col, mk, ls, lw, lab) in enumerate(combos):
         est = np.array([float(r["estimate"]) for r in sp_rows if r["physical_spacing"] == ps and r["mask_both_axes"] == mb])
@@ -383,11 +383,12 @@ def build_fig4_parameters() -> None:
         sl = slice(ci % 2, None, 4)
         ax2.plot(g_true[sl], est[sl], mk, color=col, ms=3.9, mec="white", mew=0.45, label=lab, zorder=6 + ci)
     ax2.set_xlim(1.08, 2.08)
-    ax2.set_ylim(1.08, 2.48)
+    ax2.set_ylim(1.08, 2.74)
     ax2.set_xlabel(r"True polytropic exponent $\gamma$")
     ax2.set_ylabel(r"Estimated $\hat\gamma$ ($128\times 128$, $L_x/L_y = 4$)")
     ax2.grid(color=GRID, lw=0.55)
-    ax2.legend(loc="upper left", fontsize=6.45, handlelength=1.4, handletextpad=0.35, labelspacing=0.28)
+    leg = ax2.legend(loc="upper left", fontsize=6.4, handlelength=1.4, handletextpad=0.35, labelspacing=0.25)
+    leg.set_zorder(20)
 
     save(fig, "parameters")
 
@@ -433,7 +434,7 @@ def build_fig5_walrus() -> None:
                 ha="center",
                 va="center",
                 fontsize=7.6,
-                color="white" if mat[i, j] > 0.68 else INK,
+                color="white" if mat[i, j] > 0.72 else INK,
                 fontweight="bold" if is_best else "normal",
             )
     ax1.axhline(0.5, color="white", lw=1.6)

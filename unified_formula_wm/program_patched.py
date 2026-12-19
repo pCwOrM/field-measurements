@@ -54,7 +54,7 @@ class BestStrategy(nn.Module):
         pvel = lambda f, u, r: (lambda fd, box, m, fn: (lambda fx, fy, ft, um: (lambda P: (lambda g, Bx, U: (lambda lg, lam: (lambda dg, a, c, b: (lambda vxg, vyg, det: (lambda vx, vy, w: (lambda v2, u2, sm: torch.stack([torch.asinh(2 * vxg), torch.asinh(2 * vyg), -(vxg * g[:, 3] + vyg * g[:, 4]) / (g[:, 5] + 1e-30), sm(-(vx * Bx[:, :, 3] + vy * Bx[:, :, 4]) * m) / (sm(Bx[:, :, 5] * m) + 1e-30), 0.5 * torch.log(sm(w * v2) / (sm(w) + 1e-30) + 0.0001), torch.log((sm(w * ((vx - U[:, :, 0]) ** 2 + (vy - U[:, :, 1]) ** 2)) + 1e-30) / (sm(w * (v2 + u2)) + 1e-30)).clamp(min=-10.0), sm(w * (vx * U[:, :, 0] + vy * U[:, :, 1])) / ((sm(w * v2) * sm(w * u2)).sqrt() + 1e-30)], 1))(vx * vx + vy * vy, U[:, :, 0] ** 2 + U[:, :, 1] ** 2, lambda q: q.sum((1, 2, 3))))(-(c * Bx[:, :, 3] - b * Bx[:, :, 4]) / det, -(a * Bx[:, :, 4] - b * Bx[:, :, 3]) / det, (Bx[:, :, 0] + Bx[:, :, 2]) * m))(-((g[:, 2] + lg) * g[:, 3] - g[:, 1] * g[:, 4]) / dg, -((g[:, 0] + lg) * g[:, 4] - g[:, 1] * g[:, 3]) / dg, a * c - b * b + 1e-30))((g[:, 0] + lg) * (g[:, 2] + lg) - g[:, 1] ** 2 + 1e-30, Bx[:, :, 0] + lam, Bx[:, :, 2] + lam, Bx[:, :, 1]))(0.0001 * (g[:, 0] + g[:, 2]), 0.01 * (Bx[:, :, 0] + Bx[:, :, 2]).mean((1, 2, 3), keepdim=True)))((P * m).sum((1, 3, 4)), box(P), box(um)))(torch.stack([fx * fx, fx * fy, fy * fy, fx * ft, fy * ft, ft * ft], 2)))(0.5 * (fd(fn, -2)[:, 1:] + fd(fn, -2)[:, :-1]), 0.5 * (fd(fn, -1)[:, 1:] + fd(fn, -1)[:, :-1]), fn[:, 1:] - fn[:, :-1], 0.5 * (u[:, 1:] + u[:, :-1])))(lambda a, d: 0.5 * (torch.roll(a, -1, d) - torch.roll(a, 1, d)), lambda s: (lambda a: sum((torch.roll(a, k, -1) for k in range(r))) / r)(sum((torch.roll(s, k, -2) for k in range(r))) / r), _safe_mask(f.shape[-1], r + 2, f.device), f / (f.std((1, 2, 3), keepdim=True) + 1e-12))
         qten = lambda a, j: torch.stack([0.5 * (a[:, :, j] - a[:, :, j + 3]), 0.5 * (a[:, :, j + 1] + a[:, :, j + 2])], 2)
         x = input['x']
-        # --- [WERR Phase 2.1 Patched Helpers: P2, P3, P4, P5] ---
+        # --- [WERR Patched Helpers: P2, P3, P4, P5] ---
         _static_tol = getattr(self, 'static_rel_tol', 1e-5)
         _gamma_lo, _gamma_hi = getattr(self, 'gamma_range', (1.0, 2.0))
         _gamma_nbins = 200
@@ -120,7 +120,7 @@ class BestStrategy(nn.Module):
                 scale = arr[:, :, 0].abs().amax((1, 2, 3), keepdim=True) + 1e-12
                 e = ((arr[:, 1:, 0] - arr[:, :-1, 0]).abs() <= (_static_tol * scale)).all(1)
             return e & e.flatten(1).all(1).view(-1, 1, 1)
-        # --- [End WERR Phase 2.1 Patched Helpers] ---
+        # --- [End WERR Patched Helpers] ---
         kx = (2 * math.pi * torch.fft.fftfreq(x.shape[-2], device=x.device)[None, :] / input['dx'][:, None])[:, None, None, :, None]
         xh = torch.fft.rfft2(x)
         gx = torch.fft.irfft2(xh * (1j * kx), s=x.shape[-2:])
