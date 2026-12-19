@@ -42,7 +42,10 @@ def main():
     run([sys.executable, "physics_extension/test_families_74_77.py"])
     run([sys.executable, "cross_domain_benchmarks/test_cross_domain_benchmarks.py"])
     run([sys.executable, "real_wetlab_cell_painting/test_jump_cp_wetlab.py"])
-    print("\nALL OFFLINE VERIFICATION CHECKS PASSED (API + 6/6 figures + decay + motion + spacing + AST gate + physics + Cahn-Hilliard + JUMP-CP).")
+    run([sys.executable, "real_wetlab_cell_painting/test_jump_cp_dl_baselines.py"])
+    run([sys.executable, "real_pde_the_well_eval/test_convection_5draw_loo.py"])
+    run([sys.executable, "real_pde_the_well_eval/test_the_well_later_ablation.py"])
+    print("\nALL 13 OFFLINE VERIFICATION CHECKS PASSED (API + 6/6 figures + decay + motion + spacing + mismatched CSV + AST gate + physics + Cahn-Hilliard + JUMP-CP + 35-regime RB).")
 
 if __name__ == "__main__":
     main()

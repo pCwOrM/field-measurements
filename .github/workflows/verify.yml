@@ -18,12 +18,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run full offline verification suite (API, decay, motion, spacing, figures, AST gate & unit tests)
+      - name: Run full 13-check offline verification suite (API, decay, motion, spacing, figures, AST gate & unit tests)
         run: |
           python verify_offline.py
-          python real_pde_the_well_eval/test_convection_5draw_loo.py
-          python real_pde_the_well_eval/test_the_well_later_ablation.py
-          python real_wetlab_cell_painting/test_jump_cp_dl_baselines.py
 
   verify-lean4:
     runs-on: ubuntu-latest

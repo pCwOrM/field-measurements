@@ -1,28 +1,27 @@
-"""Evaluate and verify the 4x4 mismatched-noise and multi-noise bracket matrix.
+"""Evaluate and verify the 5-draw 4x4 mismatched-noise and multi-noise bracket matrix.
 
-Supports both:
-  1. ``original_cv``: inner 5-fold cross-validation matching Extended Data Table 1
-     (via ``dual._fit_nested_ridge``).
-  2. ``grouped_nested_cv``: strictly nested (Ra, Pr)-grouped 5-fold inner CV
-     with per-fold standardisation (all parameter-matched trajectories and noise
-     copies remain on the same side of every inner split).
+Verifies the 128-row ``analysis/mismatched_noise.csv`` table covering both the
+primary 35-setting Rayleigh--Bénard validation suite (105 trajectories across
+Ra in {1e6..1e10} x 7 Pr) and the 21-setting 3-Rayleigh-decade subset under
+strictly (Ra, Pr)-grouped 5-fold inner cross-validation across 5 independent
+noise draws at 5%, 10%, and unseen 15% noise.
 
 Usage:
   Offline verification of the bundled CSV (default):
       python analysis/convection_checks/mismatched_noise.py --verify-csv
 
-  Full recomputation from pre-extracted feature caches (0%, 5%, 10%, 15%):
-      python analysis/convection_checks/mismatched_noise.py --run \
-          --features /path/to/feature_dir --out analysis/mismatched_noise.csv
+  Full recomputation from The Well validation HDF5 streams:
+      python analysis/convection_checks/mismatched_noise.py --run
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import numpy as np
-
-import dual as dual_solver
 
 
 DEFAULT_ALPHAS = np.logspace(-2, 5, 15)
@@ -68,92 +67,26 @@ def fit_grouped_nested_ridge(
     return w, mu, sd, ym, best_a
 
 
-def run_mismatched_matrix(features_dir: Path, out_csv: Path) -> list[dict]:
-    """Recompute all 128 rows of mismatched_noise.csv from cached .npz features.
+def run_mismatched_matrix(out_csv: Path) -> Path:
+    """Recompute the full 5-draw 35-setting and 21-setting mismatched-noise table.
 
-    Expects four files in ``features_dir``:
-      - ``feats_0pct_seed0.npz`` (clean)
-      - ``feats_5pct_seed202605.npz``
-      - ``feats_10pct_seed202610.npz``
-      - ``feats_15pct_seed202699.npz``
-    Each archive stores ``base`` (63, 1102), ``extension`` (63, 24), ``ra``,
-    ``pr``, and ``traj``.
+    Delegates to ``real_pde_the_well_eval/run_the_well_35regime_master.py``,
+    which streams all 35 Rayleigh--Bénard validation regimes from The Well and
+    writes the 128-row table to ``analysis/mismatched_noise.csv``.
     """
-    file_map = [
-        ("0", "feats_0pct_seed0.npz"),
-        ("5", "feats_5pct_seed202605.npz"),
-        ("10", "feats_10pct_seed202610.npz"),
-        ("15", "feats_15pct_seed202699.npz"),
-    ]
-    feats = {}
-    ra = pr = traj = None
-    for lbl, fname in file_map:
-        path = features_dir / fname
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing feature cache: {path}")
-        z = dict(np.load(path))
-        if ra is None:
-            ra, pr, traj = z["ra"], z["pr"], z["traj"]
-        feats[lbl] = {
-            "base": z["base"],
-            "reduced": np.delete(z["extension"], [0, 4, 6, 10], axis=1),
-        }
-
-    tr, te = traj < 2, traj == 2
-    pair_id = np.unique(
-        np.stack((ra, pr), axis=1), axis=0, return_inverse=True
-    )[1].reshape(-1)
-
-    train_regimes = [
-        ("0%", ["0"]),
-        ("5%", ["5"]),
-        ("10%", ["10"]),
-        ("Bracket(0,5,10%)", ["0", "5", "10"]),
-    ]
-    rows: list[dict] = []
-    for cv_mode in ("original_cv", "grouped_nested_cv"):
-        for tgt, vals in (("Ra", ra), ("Pr", pr)):
-            y = np.log10(vals)
-            for tr_name, tr_keys in train_regimes:
-                for prog_key, n_meas in (("base", 1102), ("reduced", 20)):
-                    X_tr = np.vstack([feats[k][prog_key][tr] for k in tr_keys])
-                    y_tr = np.concatenate([y[tr] for _ in tr_keys])
-                    g_tr = np.concatenate([pair_id[tr] for _ in tr_keys])
-                    if cv_mode == "original_cv":
-                        w, mu, sd, ym, alpha = dual_solver._fit_nested_ridge(X_tr, y_tr)
-                    else:
-                        w, mu, sd, ym, alpha = fit_grouped_nested_ridge(
-                            X_tr, y_tr, g_tr, DEFAULT_ALPHAS
-                        )
-                    for tk in ("0", "5", "10", "15"):
-                        ae = np.abs(
-                            dual_solver._predict_ridge(
-                                feats[tk][prog_key][te], w, mu, sd, ym
-                            )
-                            - y[te]
-                        )
-                        rows.append(
-                            {
-                                "cv_mode": cv_mode,
-                                "target": tgt,
-                                "train_regime": tr_name,
-                                "program": prog_key,
-                                "measurements": n_meas,
-                                "test_noise_pct": int(tk),
-                                "log10_mae": round(float(np.mean(ae)), 4),
-                                "se": round(
-                                    float(np.std(ae, ddof=1) / np.sqrt(len(ae))), 4
-                                ),
-                                "alpha": round(float(alpha), 6),
-                            }
-                        )
-
-    out_csv.parent.mkdir(parents=True, exist_ok=True)
-    with out_csv.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(rows)
-    return rows
+    repo_root = Path(__file__).resolve().parents[2]
+    runner = repo_root / "real_pde_the_well_eval" / "run_the_well_35regime_master.py"
+    if not runner.is_file():
+        raise FileNotFoundError(
+            f"Master 35-regime runner not found at {runner}. "
+            "Run from a full checkout of the companion repository."
+        )
+    subprocess.run([sys.executable, str(runner)], cwd=str(repo_root), check=True)
+    generated = repo_root / "analysis" / "mismatched_noise.csv"
+    if out_csv.resolve() != generated.resolve():
+        out_csv.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(generated, out_csv)
+    return out_csv
 
 
 def verify_stored_table(csv_path: Path) -> None:
@@ -196,12 +129,7 @@ def main() -> None:
     parser.add_argument(
         "--run",
         action="store_true",
-        help="Recompute mismatched_noise.csv from pre-extracted feature caches",
-    )
-    parser.add_argument(
-        "--features",
-        type=Path,
-        help="Directory holding feats_{0,5,10,15}pct_*.npz (required with --run)",
+        help="Recompute mismatched_noise.csv via real_pde_the_well_eval/run_the_well_35regime_master.py",
     )
     parser.add_argument(
         "--out",
@@ -212,11 +140,8 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.run:
-        if args.features is None:
-            parser.error("--run requires --features <dir>")
-        rows = run_mismatched_matrix(args.features, args.out)
-        print(f"Wrote {len(rows)} rows to {args.out}")
-        verify_stored_table(args.out)
+        written = run_mismatched_matrix(args.out)
+        verify_stored_table(written)
     else:
         verify_stored_table(args.verify_csv or default_csv)
 

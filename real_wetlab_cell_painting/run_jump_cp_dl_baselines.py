@@ -1,17 +1,16 @@
-"""Job 3: 40-Core De-Confounded Broad JUMP-CP Microscopy Master Benchmark.
+"""De-Confounded Interior-DMSO Broad JUMP-CP Microscopy Benchmark.
 
-Fixes:
-  - P0-5: Replaces Row-A edge DMSO wells (A02, A09) with 8 strictly INTERIOR DMSO wells
-    (D14, E07, G09, H13, I10, K06, L15, M17; 48 test interior control FOVs across 16 wells
-    vs 60 test treated FOVs across 20 wells — zero edge-well confounding!).
-  - P0-4: Strictly well-grouped inner CV (zero sibling-FOV leakage!), explicit centered
-    intercept, wide scaled alpha grid logspace(-2, 7, 19) chosen by continuous MSE
-    (zero grid-boundary collapse on DINOv2 / ResNet50!), exact integer TP/TN/FP/FN,
-    well-level aggregated accuracy, and threshold-free binary AUROC/AUPRC.
-  - P1-7 & P1-1: Eliminates 1080->128->224 double resampling (direct 1080->224 for DL!),
-    gives Channel z-scores the EXACT SAME [0.05..8] dense threshold grid, and tests
-    3 optical regimes: (1) Natural cross-plate, (2) Common gain g in [0.2, 5],
-    (3) Independent per-channel gains + 150-ADU dark-current offset (raw vs bg-subtracted).
+Protocol:
+  - 8 strictly interior DMSO control wells (D14, E07, G09, H13, I10, K06, L15, M17;
+    48 held-out interior control fields across 16 wells vs. 60 treated fields across
+    20 wells; zero Row-A/edge-well confounding) across 4 physical plates (1,080 raw
+    16-bit TIFFs).
+  - Strictly well-grouped stratified 4-fold inner CV, explicit centred intercepts,
+    scaled penalty grid logspace(-2, 7, 19) chosen by continuous MSE, direct
+    1080->224 bicubic resizing for frozen ResNet50 / DINOv2, identical [0.05..8]
+    threshold grid for per-channel z-scores, and 3 optical regimes: natural
+    cross-plate, 0.2-5x common gain, and independent per-channel gains + 150-ADU
+    dark-current offset.
 """
 from __future__ import annotations
 

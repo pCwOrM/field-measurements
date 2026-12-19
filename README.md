@@ -39,7 +39,7 @@ Run the end-to-end offline verification suite on a standard desktop CPU (typical
 python verify_offline.py
 ```
 
-**Expected output:** All 11 checks exit with status `0` and print `ALL OFFLINE VERIFICATION CHECKS PASSED!`:
+**Expected output:** All 13 checks exit with status `0` and print `ALL 13 OFFLINE VERIFICATION CHECKS PASSED`:
 1. Plug-and-play API smoke check verifying common `5x` gain invariance (`max drift < 1e-12`).
 2. `analysis/check_decay.py`: reproduces all 45 synthetic decay means across 375 evaluations (`max diff < 5e-6`).
 3. `analysis/motion.py --check`: verifies the 256-pair translating-sinusoid crossover (`d = 2.33 px` at `r = 0`, `0.034%` cancellation at `r = 0.75, d = 2 px`).
@@ -68,7 +68,7 @@ assert np.allclose(desc_1x, desc_5x, atol=1e-9)
 | Manuscript Section / Artifact | Reproduction Command | Scope & Notes |
 | :--- | :--- | :--- |
 | **Figures 1--6 (Vector PDFs)** | `python analysis/figures.py` | Regenerates all 6 figures deterministically from `analysis/*.csv` (`< 5 s`). |
-| **Rayleigh--Bénard 35-Regime Noise & LOO** | `python real_pde_the_well_eval/run_the_well_later_ablation.py` & `analysis/convection_checks/extract.py --include-mismatched` | Streams The Well HDF5 validation trajectories by HTTP byte-range (`~840 MiB` for all 35 regimes) and evaluates native `(x, y)` features with strictly `(Ra, Pr)`-grouped nested CV. |
+| **Rayleigh--Bénard 35-Regime Noise & LOO** | `python real_pde_the_well_eval/run_the_well_35regime_master.py` | Streams all 35 validation HDF5 regimes of The Well (`105` trajectories, `~840 MiB`) by HTTP byte-range, evaluates native `(x, y)` features with non-periodic vertical wall stencils and strictly `(Ra, Pr)`-grouped nested CV across 5 draws, LOO, prospective `{1e7, 1e9}` split, and 6 read-out families. |
 | **Cahn--Hilliard Phase Separation ($N=96$)** | `python cross_domain_benchmarks/run_cross_domain_benchmarks.py` | Runs 100 genuinely phase-separated Shen & Yang (2010) spectral trajectories across 5 noise seeds (`robust_28`, `with_raw_31`, `fft_24`, `joint_mu_30`). |
 | **Broad JUMP-CP Interior-DMSO Microscopy** | `python real_wetlab_cell_painting/run_jump_cp_dl_baselines.py` | Downloads 1,080 raw 16-bit TIFFs (216 fields, 8 strictly interior DMSO wells `D14..M17`) from Broad S3 and benchmarks algebraic descriptors vs. frozen ResNet50 and DINOv2 under 3 optical regimes. |
 | **Lean 4.21.0 Algebraic Checks** | `for f in formal_lean4/*.lean; do lean "$f"; done && python formal_lean4/verify_negative_controls.py` | Verifies 4 zero-`sorry` Lean 4.21.0 modules, 6 lowered `DimExpr` certificates (`ast_proof_gate/generated_ast_certificates/`), and 8 kernel-rejected negative controls. |
