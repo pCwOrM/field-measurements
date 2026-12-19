@@ -132,7 +132,7 @@ CHANNEL_MAP = [5, 4, 3, 2, 1]
 DOWNSAMPLE_SIZE = 128
 
 DEFAULT_CACHE = (
-    pathlib.REPO_ROOT / "data" / "jump_cp_cache"
+    REPO_ROOT / "data" / "jump_cp_cache"
     / "jump_cp_4plates_144fields_128x128.npz"
 )
 

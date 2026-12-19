@@ -12,10 +12,10 @@ Against Frozen Pretrained Deep Vision Foundation Models:
 
 Each neural backbone is evaluated under BOTH standard Cell Painting microscopy
 intensity preprocessing regimes (so no reviewer can claim unfair scaling):
-  (a) Global Training-Plate Calibration (p99 per channel fitted strictly on train plates):
+  (a) Global Training-Plate Calibration (99.5th percentile per channel fitted strictly on train plates):
       preserves cross-channel stain ratios on natural plates, exposes gain fragility
       under unseen 0.2x-5.0x cross-lab exposure drift.
-  (b) Per-Image Per-Channel Auto-Contrast ([p1, p99] min-max per channel):
+  (b) Per-Image Per-Channel Auto-Contrast ([1st, 99.5th] percentile min-max per channel):
       standard CV exposure invariance that erases cross-channel intensity ratios.
 
 All methods use the EXACT same 4-plate split (`BR00116991`, `BR00116992` train ->

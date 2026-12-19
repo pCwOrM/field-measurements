@@ -52,9 +52,9 @@ if str(PHYS_EXT_DIR) not in sys.path:
 
 from families_74_77 import compute_families_74_77_single
 
-SCRATCH_DIR = pathlib.REPO_ROOT / "data" / "the_well_cache"
+SCRATCH_DIR = REPO_ROOT / "data" / "the_well_cache"
 DEFAULT_CACHE = SCRATCH_DIR / "the_well_rb_35files_105clips_128x128.npz"
-LOCAL_IT98B = pathlib.REPO_ROOT / "unified_formula_wm" / "program_upstream_base.py"
+LOCAL_IT98B = REPO_ROOT / "unified_formula_wm" / "program_upstream_base.py"
 PATCHED_IT98B_SCRATCH = SCRATCH_DIR / "it98b_patched_local_only.py"
 
 

@@ -29,6 +29,7 @@ def main():
     verify_api_smoke()
     run([sys.executable, "analysis/check_decay.py"])
     run([sys.executable, "analysis/motion.py"])
+    run([sys.executable, "analysis/convection_checks/mismatched_noise.py"])
     run([sys.executable, "analysis/figures.py"])
     expected_figs = ["convection.pdf", "motion.pdf", "decay.pdf", "parameters.pdf", "walrus.pdf", "fields.pdf"]
     for name in expected_figs:

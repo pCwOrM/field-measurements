@@ -15,11 +15,11 @@
 
 ## Key Results Verified in This Repository
 
-- **Calibration Noise-Matching Reversal (The Well Rayleigh-Benard, 21 settings, 63 trajectories):** Under clean calibration at 10% test noise, 20 noise-robust observables beat the 1,102-output evolved base program (`0.369` vs. `2.389` MAE in `log10 Ra`). Under noise-matched calibration on the same 21 test trajectories, the ranking reverses (`0.108` vs. `0.361`), holding across 5 repeated draws and leave-one-pair / leave-one-Prandtl splits while breaking when an entire Rayleigh level is withheld.
+- **Calibration Noise-Matching Reversal & Multi-Noise Bracket Protocol (The Well Rayleigh-Benard, 21 settings, 63 trajectories):** Under clean calibration at 10% test noise, 20 noise-robust observables beat the 1,102-output evolved base program (`0.369` vs. `2.389` MAE in `log10 Ra`). Under noise-matched calibration on the same 21 test trajectories, the ranking reverses (`0.108` vs. `0.361`), holding across 5 repeated draws, leave-one-pair / leave-one-Prandtl splits, and strictly parameter-grouped nested inner CV (`2.496 -> 0.097` vs. `0.362 -> 0.361`). Single-level noise calibration of the base program is brittle in both directions (e.g., 10%-to-clean error rises to `2.766`), whereas pooling `0%, 5%, 10%` training clips into a multi-noise calibration bracket keeps base errors low from clean fields to unseen 15% noise (`0.082-0.161` in `log10 Ra`, `0.073-0.112` in `log10 Pr`; `analysis/mismatched_noise.csv`).
 - **Exact Motion vs. Correlated-Noise Crossover (`bias = C - D`):** Analytical and Monte Carlo verification over 256 noise pairs showing when pairing adjacent frames reduces gradient-energy bias (`d < 2.33 px` for independent noise; `d < 3.09 px` at correlation `r = 0.75`) and how motion can cancel correlated noise at a single exposure interval.
-- **Mechanistic Probing of Frozen Walrus 1.3B (`31x-33x` Faster on GPU):** Explaining `61%`, `93%`, and `98%` of leading block-40 variance (12/12 single-formula wins over random convolutions) while running in `16 ms` vs. `493-533 ms` per clip on one NVIDIA RTX 3090 GPU.
-- **Pre-Execution Static AST Gate & Lean 4.21.0 Proofs:** `120/120` defect classification (`100%` precision/recall in `1.25 ms/function`), 4 standalone zero-`sorry` Lean 4.21.0 modules (86 public theorems), 6 AST-lowered certificates, and 8 kernel-rejected negative controls.
-- **Cross-Domain Transfer:** Cahn-Hilliard phase separation (`R² = 0.958 / 0.968` at 5% noise) and Broad Institute JUMP-CP fluorescence microscopy (720 raw 16-bit TIFFs under `0.2x-5x` gain shifts: `95.8%-96.7%` balanced binary accuracy in `21.23 ms/field` on CPU, `65.5x` faster than frozen DINOv2 ViT-S/14 and `118.9x` faster than frozen ResNet50).
+- **Named-Dictionary Probing of Frozen Walrus 1.3B (`31x-33x` Faster GPU Feature Extraction):** Explaining `61%`, `93%`, and `98%` of leading block-40 variance (12/12 single-formula wins over random convolutions) while running in `16 ms` vs. `493-533 ms` per clip on one NVIDIA RTX 3090 GPU (representation extraction only, without reproducing Walrus forecasts).
+- **Pre-Execution Static AST Gate & Lean 4.21.0 Algebraic Checks:** Constructed 120-function unit-test suite (60 valid, 60 defective across 8 defect classes; separated in `1.25 ms/function`), 4 standalone zero-`sorry` Lean 4.21.0 algebraic modules, 6 lowered dimension expressions, and 8 kernel-rejected negative controls.
+- **Cross-Domain Transfer:** Cahn-Hilliard phase separation (mobility `R²` dropping from `0.979` clean to `0.692` under clean-to-5% transfer and recovering to `0.958` under noise-matched calibration; interface width `0.958 -> 0.913 -> 0.968`) and Broad Institute JUMP-CP fluorescence microscopy (720 raw 16-bit TIFFs under `0.2x-5x` gain shifts: `60/72` six-class accuracy vs. `62-63/72` for locally scaled ResNet50 / DINOv2, and `95.8%-96.7%` balanced binary accuracy vs. `84.2%-92.5%` using 65 weight-free scalars in `21.23 ms/field` on CPU).
 
 ---
 
@@ -56,11 +56,11 @@ assert np.allclose(desc_1x, desc_5x, atol=1e-9)
 | Directory | Contents |
 | :--- | :--- |
 | `field_measurements/` | Plug-and-play Python entry points (`pyproject.toml` installable) |
-| `analysis/` | 13 source CSV tables, `figures.py`, `motion.py`, `check_decay.py`, and 5-draw / LOO `convection_checks/` |
+| `analysis/` | 14 source CSV tables (including `mismatched_noise.csv`), `figures.py`, `motion.py`, `check_decay.py`, and 5-draw / LOO `convection_checks/` |
 | `unified_formula_wm/` | 73-family (1,102-output) and 77-family (1,126-output) readable continuum encoders |
 | `physics_extension/` | Lag-1 conservation budgets, synthetic decay sweeps, and anisotropic grid-spacing checks |
 | `ast_proof_gate/` | Pre-execution Python AST dimensional/defect screener (120-mutation benchmark) and 6 Lean 4 certificates |
-| `formal_lean4/` | 4 standalone zero-`sorry` Lean 4.21.0 modules (86 public theorems) and 8 negative controls (`NC01`--`NC08`) |
+| `formal_lean4/` | 4 standalone zero-`sorry` Lean 4.21.0 algebraic modules and 8 kernel-rejected negative controls (`NC01`--`NC08`) |
 | `cross_domain_benchmarks/` | Cahn-Hilliard alloy phase separation benchmark and unit tests |
 | `real_wetlab_cell_painting/` | Broad JUMP-CP (`cpg0000-jump-pilot`) cross-plate wet-lab benchmark vs. frozen ResNet50 and DINOv2 |
 | `real_pde_the_well_eval/` | The Well Rayleigh-Benard 21-regime noise evaluation, evolved programs (`it111b`, `it121a`, `it125a`), and 5-draw LOO |
