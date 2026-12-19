@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """
 v2/formal_lean4/verify_negative_controls.py
@@ -121,6 +120,10 @@ def run_negative_controls(lean_exe: str) -> Dict[str, object]:
         )
 
         first_err = next((ln.strip() for ln in combined.splitlines() if "error:" in ln.lower()), combined.splitlines()[0])
+        # Normalise absolute checkout paths to repo-relative paths for portable reports
+        first_err = first_err.replace(str(NC_DIR) + "/", "formal_lean4/negative_controls/").replace(
+            str(NC_DIR) + "\\", "formal_lean4/negative_controls/"
+        )
         results.append(
             {
                 "id": nc_path.name.split("_", 1)[0],
