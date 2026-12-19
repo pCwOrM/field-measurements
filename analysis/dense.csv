@@ -1,0 +1,16 @@
+system,method,total,within,dim
+active_matter,true parameters (one indicator per setting),0.27291067252257184,-8.645378413163485e-09,45
+active_matter,final program,0.61352189698665,0.492169426836381,1102
+active_matter,starting program,0.6502082923083494,0.5400271425150409,128
+active_matter,untrained random convolutions,0.5371478850615896,0.40499414990089755,512
+active_matter,raw pixels (256 PCA components),0.14939762104122223,0.12103521551023555,256
+shear_flow,true parameters (one indicator per setting),0.011521515133041782,-1.9917538507385757e-08,28
+shear_flow,final program,0.9267884390979684,0.8963229923779112,1102
+shear_flow,starting program,0.8098300235439622,0.7429049120135423,128
+shear_flow,untrained random convolutions,0.7464422165850443,0.6758628169171395,512
+shear_flow,raw pixels (256 PCA components),0.6327913065410388,0.5925642063300484,256
+rayleigh_benard,true parameters (one indicator per setting),0.10877903656270604,1.3505862095364307e-08,30
+rayleigh_benard,final program,0.9812928056008623,0.982777694311564,1102
+rayleigh_benard,starting program,0.9468454281393979,0.9507244708084192,128
+rayleigh_benard,untrained random convolutions,0.8537786771728719,0.8639362153042733,512
+rayleigh_benard,raw pixels (256 PCA components),0.6803640779134823,0.7153937309803793,256

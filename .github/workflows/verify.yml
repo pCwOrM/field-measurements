@@ -1,0 +1,52 @@
+name: Verify Science, Figures, Lean 4 & Open RTL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-python-and-rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run full offline verification suite (API, decay, motion, 6 figures, AST 120-mutation gate, unit tests & RTL)
+        run: |
+          python verify_offline.py
+          python cross_domain_benchmarks/test_cross_domain_benchmarks.py
+          python real_pde_the_well_eval/test_convection_5draw_loo.py
+          python real_pde_the_well_eval/test_the_well_later_ablation.py
+          python real_wetlab_cell_painting/test_jump_cp_dl_baselines.py
+
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.21.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile all 4 standalone Lean 4.21.0 modules (86 public theorems, 0 sorry)
+        run: |
+          lean --version
+          for f in formal_lean4/*.lean; do
+            echo "Checking $f"
+            lean "$f"
+          done
+      - name: Compile all 6 AST-lowered Lean 4 certificates
+        run: |
+          for f in ast_proof_gate/generated_ast_certificates/ASTCert_cand_*.lean; do
+            echo "Checking $f"
+            lean "$f"
+          done
+      - name: Verify all 8 kernel-rejected negative controls (NC01..NC08)
+        run: |
+          python3 formal_lean4/verify_negative_controls.py

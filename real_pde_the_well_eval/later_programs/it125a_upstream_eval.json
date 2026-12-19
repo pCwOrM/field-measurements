@@ -1,0 +1,936 @@
+{
+ "name": "it125a",
+ "systems": {
+  "active_matter": 16.631285237064453,
+  "shear_flow": 23.822291004837517,
+  "rayleigh_benard": 23.144603777770328,
+  "acoustic_scattering_discontinuous": 20.063135862508034,
+  "acoustic_scattering_maze": 13.787170664635278,
+  "acoustic_scattering_inclusions": 18.03884990711958,
+  "helmholtz_staircase": 19.40469107108768,
+  "euler_multi_quadrants_openBC": 17.612210481452603,
+  "viscoelastic_instability": 12.23690048845229
+ },
+ "folds": {
+  "active_matter": [
+   16.472160924987662,
+   16.45841389238965,
+   17.07605404893353,
+   16.40411611441978,
+   17.301833616168516,
+   17.75631780112583,
+   16.21650344415123,
+   16.82662080161127,
+   15.647497371437947,
+   16.153334355419158
+  ],
+  "shear_flow": [
+   24.48948402458855,
+   23.34011688727187,
+   24.087412272737154,
+   24.010859352396988,
+   23.1095463395858,
+   24.773321097623963,
+   23.943145437918755,
+   23.871043955575445,
+   23.753820722657572,
+   22.84415995801907
+  ],
+  "rayleigh_benard": [
+   23.404892199952748,
+   23.034496511488644,
+   23.457410028651864,
+   23.743893633868005,
+   21.9351627763749,
+   23.115022356680882,
+   23.478630960100155,
+   23.406291706710185,
+   22.658128795885307,
+   23.21210880799059
+  ],
+  "acoustic_scattering_discontinuous": [
+   19.208887668375027,
+   20.00930672025176,
+   20.023338226505903,
+   20.5309654753238,
+   20.117040383248902,
+   19.095083538868966,
+   19.729608612113157,
+   21.405307730347293,
+   20.455034758417575,
+   20.05678551162795
+  ],
+  "acoustic_scattering_maze": [
+   14.031506756571783,
+   13.7412091931426,
+   14.589168339041063,
+   13.21303518367276,
+   13.391228447287988,
+   13.246437725762329,
+   14.947263953825551,
+   13.14553958462173,
+   13.131866229329997,
+   14.434451233096988
+  ],
+  "acoustic_scattering_inclusions": [
+   18.664396942781273,
+   18.204391896394295,
+   17.485444424040196,
+   17.640150883716736,
+   18.162238986524706,
+   18.435200628300226,
+   18.68546999354032,
+   17.536649902698045,
+   18.181212778754603,
+   17.39334263444538
+  ],
+  "helmholtz_staircase": [
+   19.55987516662412,
+   18.709302171878218,
+   20.01182940991874,
+   18.883243245720884,
+   19.394603419787856,
+   18.65684829815376,
+   19.80984668394288,
+   19.031723162232833,
+   19.67793640030385,
+   20.31170275231366
+  ],
+  "euler_multi_quadrants_openBC": [
+   17.478620422722923,
+   17.897533336470104,
+   17.987866558741082,
+   17.89309459142877,
+   18.406697632589122,
+   18.16182943463727,
+   16.19673541255349,
+   17.56783464729463,
+   16.54079073055098,
+   17.991102047537666
+  ],
+  "viscoelastic_instability": [
+   12.963221286806112,
+   10.878281514784751,
+   13.667966594651901,
+   11.525755470110909,
+   12.767505170064311,
+   10.938102290323002,
+   13.257540947211925,
+   11.711939905514743,
+   10.964878088466044,
+   13.693813616589225
+  ]
+ },
+ "engine_warnings": [
+  "- gy[0]: CUDA out of memory. Tried to allocate 2.57 GiB. GPU 0 has a total capacity of 23.55 GiB of which 2.26 GiB is free. Including non-PyTorch memory, this process has 20.75 GiB memory in use. Of the allocated memory 20.37 GiB is allocated by PyTorch, and 90.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). {'xh': torch.Size([432, 8, 12, 128, 65]), 'ky': torch.Size([432, 1, 1, 1, 65]), 'x': torch.Size([432, 8, 12, 128, 128]), 'gk': torch.Size([128, 65])}",
+  "2026-12-15 14:51:51.443 | ERROR    | __main__:eval_node:937 - gy[0]: CUDA out of memory. Tried to allocate 2.57 GiB. GPU 0 has a total capacity of 23.55 GiB of which 2.26 GiB is free. Including non-PyTorch memory, this process has 20.75 GiB memory in use. Of the allocated memory 20.37 GiB is allocated by PyTorch, and 90.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables). {'xh': torch.Size([432, 8, 12, 128, 65]), 'ky': torch.Size([432, 1, 1, 1, 65]), 'x': torch.Size([432, 8, 12, 128, 128]), 'gk': torch.Size([128, 65])}"
+ ],
+ "folds_clean": {
+  "active_matter": [
+   22.191429764285076,
+   22.34326627309305,
+   23.391393792319885,
+   23.286311518419424,
+   23.179492803201093,
+   24.262435563245447,
+   21.952653019363833,
+   22.70292942581672,
+   21.49931040464439,
+   22.329519664927112
+  ],
+  "shear_flow": [
+   30.808288444216544,
+   30.856573040753403,
+   31.162626242439917,
+   31.088111449109412,
+   31.007239235938265,
+   31.077400111366142,
+   30.79529508538954,
+   31.103184524867586,
+   31.152546397824054,
+   30.591760863298052
+  ],
+  "rayleigh_benard": [
+   30.15701850389435,
+   30.265882106570327,
+   30.229761193180302,
+   29.546841298693572,
+   27.89456054787732,
+   30.114875401284948,
+   30.143384593768786,
+   30.042796548020036,
+   29.95048823495129,
+   30.235491322380028
+  ],
+  "acoustic_scattering_discontinuous": [
+   28.807210404010394,
+   29.23436207484274,
+   29.022017384915845,
+   29.641162091662004,
+   29.955031863030612,
+   27.861907688545795,
+   28.509642409613097,
+   29.940433600676183,
+   29.57055085027625,
+   29.715872441373953
+  ],
+  "acoustic_scattering_maze": [
+   22.43983366313625,
+   22.059362161620854,
+   23.375718219267746,
+   21.848453271135348,
+   20.93512192998779,
+   21.925829526759994,
+   24.219570018156972,
+   21.503045963731047,
+   21.07998017190558,
+   23.18749385726587
+  ],
+  "acoustic_scattering_inclusions": [
+   30.45823192373611,
+   29.7931006119308,
+   29.350133614345687,
+   28.669554931989584,
+   28.427849364053284,
+   29.835579948636283,
+   29.774867597493042,
+   27.573141524506543,
+   29.35268084477651,
+   29.297675936402896
+  ],
+  "helmholtz_staircase": [
+   31.511491018209306,
+   31.02334873416235,
+   31.472573737190345,
+   31.07475030810629,
+   31.104289623482835,
+   30.970193070386422,
+   31.491650955175217,
+   31.36802522356937,
+   31.60180662334448,
+   31.6552260067072
+  ],
+  "euler_multi_quadrants_openBC": [
+   21.382597761729876,
+   21.6504997336476,
+   21.877222277178745,
+   22.183100939151686,
+   22.880287866725965,
+   21.926325497212304,
+   18.93860449378566,
+   20.47322842294001,
+   21.421378604215313,
+   23.080928822252268
+  ],
+  "viscoelastic_instability": [
+   20.728180039206684,
+   17.52197004273513,
+   22.711508405317787,
+   18.254832716634354,
+   20.942939250212504,
+   17.95241851522301,
+   21.387774912243056,
+   18.60544465538289,
+   17.702897123981998,
+   21.905356584192752
+  ]
+ },
+ "systems_clean": {
+  "active_matter": 22.713874222931608,
+  "shear_flow": 30.964302539520293,
+  "rayleigh_benard": 29.8581099750621,
+  "acoustic_scattering_discontinuous": 29.225819080894688,
+  "acoustic_scattering_maze": 22.257440878296748,
+  "acoustic_scattering_inclusions": 29.25328162978708,
+  "helmholtz_staircase": 31.327335530033384,
+  "euler_multi_quadrants_openBC": 21.581417441883943,
+  "viscoelastic_instability": 19.771332224513014
+ },
+ "folds_gen": {
+  "active_matter": [
+   10.752892085690249,
+   10.573561511686247,
+   10.760714305547173,
+   9.52192071042013,
+   11.424174429135935,
+   11.250200039006216,
+   10.480353868938625,
+   10.950312177405822,
+   9.795684338231501,
+   9.977149045911206
+  ],
+  "shear_flow": [
+   18.170679604960554,
+   15.823660733790332,
+   17.012198303034396,
+   16.933607255684564,
+   15.21185344323334,
+   18.469242083881788,
+   17.09099579044797,
+   16.638903386283303,
+   16.355095047491094,
+   15.096559052740085
+  ],
+  "rayleigh_benard": [
+   16.652765896011147,
+   15.803110916406963,
+   16.68505886412343,
+   17.94094596904244,
+   15.975765004872478,
+   16.115169312076812,
+   16.813877326431527,
+   16.769786865400338,
+   15.365769356819323,
+   16.18872629360115
+  ],
+  "acoustic_scattering_discontinuous": [
+   9.610564932739663,
+   10.784251365660783,
+   11.02465906809596,
+   11.420768858985596,
+   10.279048903467194,
+   10.328259389192135,
+   10.94957481461322,
+   12.870181860018404,
+   11.339518666558906,
+   10.397698581881949
+  ],
+  "acoustic_scattering_maze": [
+   5.623179850007318,
+   5.423056224664347,
+   5.802618458814378,
+   4.577617096210171,
+   5.847334964588186,
+   4.567045924764663,
+   5.674957889494129,
+   4.788033205512413,
+   5.183752286754414,
+   5.6814086089281055
+  ],
+  "acoustic_scattering_inclusions": [
+   6.8705619618264375,
+   6.615683180857789,
+   5.620755233734707,
+   6.610746835443887,
+   7.8966286089961315,
+   7.034821307964166,
+   7.596072389587599,
+   7.50015828088955,
+   7.009744712732696,
+   5.489009332487863
+  ],
+  "helmholtz_staircase": [
+   7.608259315038935,
+   6.395255609594086,
+   8.551085082647132,
+   6.691736183335475,
+   7.684917216092874,
+   6.343503525921097,
+   8.128042412710546,
+   6.6954211008963,
+   7.754066177263223,
+   8.968179497920122
+  ],
+  "euler_multi_quadrants_openBC": [
+   13.57464308371597,
+   14.144566939292606,
+   14.098510840303415,
+   13.603088243705859,
+   13.933107398452282,
+   14.397333372062233,
+   13.45486633132132,
+   14.662440871649249,
+   11.660202856886647,
+   12.901275272823066
+  ],
+  "viscoelastic_instability": [
+   5.198262534405541,
+   4.234592986834372,
+   4.624424783986014,
+   4.796678223587464,
+   4.592071089916118,
+   3.9237860654229952,
+   5.127306982180794,
+   4.818435155646596,
+   4.226859052950091,
+   5.482270648985696
+  ]
+ },
+ "systems_gen": {
+  "active_matter": 10.54869625119731,
+  "shear_flow": 16.68027947015474,
+  "rayleigh_benard": 16.43109758047856,
+  "acoustic_scattering_discontinuous": 10.900452644121382,
+  "acoustic_scattering_maze": 5.316900450973813,
+  "acoustic_scattering_inclusions": 6.824418184452083,
+  "helmholtz_staircase": 7.482046612141978,
+  "euler_multi_quadrants_openBC": 13.643003521021262,
+  "viscoelastic_instability": 4.702468752391568
+ },
+ "fitness": 18.5926239341075,
+ "families": [
+  {
+   "i": 0,
+   "n": 24,
+   "alone": 4.86,
+   "lost_without": -0.0,
+   "alone_gen": 3.145,
+   "lost_without_gen": -0.003
+  },
+  {
+   "i": 1,
+   "n": 12,
+   "alone": 2.413,
+   "lost_without": -0.012,
+   "alone_gen": 1.1,
+   "lost_without_gen": -0.019
+  },
+  {
+   "i": 2,
+   "n": 33,
+   "alone": 9.845,
+   "lost_without": 0.044,
+   "alone_gen": 2.301,
+   "lost_without_gen": -0.038
+  },
+  {
+   "i": 3,
+   "n": 6,
+   "alone": 0.66,
+   "lost_without": -0.011,
+   "alone_gen": 0.302,
+   "lost_without_gen": -0.03
+  },
+  {
+   "i": 4,
+   "n": 4,
+   "alone": 1.284,
+   "lost_without": -0.022,
+   "alone_gen": 0.673,
+   "lost_without_gen": -0.055
+  },
+  {
+   "i": 5,
+   "n": 3,
+   "alone": 1.428,
+   "lost_without": -0.014,
+   "alone_gen": 0.206,
+   "lost_without_gen": -0.028
+  },
+  {
+   "i": 6,
+   "n": 8,
+   "alone": 0.565,
+   "lost_without": -0.007,
+   "alone_gen": 0.241,
+   "lost_without_gen": -0.027
+  },
+  {
+   "i": 7,
+   "n": 6,
+   "alone": 3.676,
+   "lost_without": -0.005,
+   "alone_gen": 2.129,
+   "lost_without_gen": -0.032
+  },
+  {
+   "i": 8,
+   "n": 18,
+   "alone": 6.625,
+   "lost_without": 0.07,
+   "alone_gen": 2.042,
+   "lost_without_gen": -0.008
+  },
+  {
+   "i": 9,
+   "n": 6,
+   "alone": 0.525,
+   "lost_without": -0.009,
+   "alone_gen": 0.241,
+   "lost_without_gen": -0.031
+  },
+  {
+   "i": 10,
+   "n": 12,
+   "alone": 5.193,
+   "lost_without": 0.003,
+   "alone_gen": 2.97,
+   "lost_without_gen": 0.001
+  },
+  {
+   "i": 11,
+   "n": 15,
+   "alone": 5.807,
+   "lost_without": -0.005,
+   "alone_gen": 3.081,
+   "lost_without_gen": 0.005
+  },
+  {
+   "i": 12,
+   "n": 12,
+   "alone": 5.474,
+   "lost_without": 0.0,
+   "alone_gen": 2.803,
+   "lost_without_gen": -0.009
+  },
+  {
+   "i": 13,
+   "n": 15,
+   "alone": 6.74,
+   "lost_without": 0.014,
+   "alone_gen": 2.797,
+   "lost_without_gen": -0.028
+  },
+  {
+   "i": 14,
+   "n": 15,
+   "alone": 2.422,
+   "lost_without": 0.012,
+   "alone_gen": 1.188,
+   "lost_without_gen": 0.004
+  },
+  {
+   "i": 15,
+   "n": 15,
+   "alone": 5.833,
+   "lost_without": 0.055,
+   "alone_gen": 3.38,
+   "lost_without_gen": 0.009
+  },
+  {
+   "i": 16,
+   "n": 6,
+   "alone": 2.789,
+   "lost_without": 0.025,
+   "alone_gen": 0.972,
+   "lost_without_gen": 0.003
+  },
+  {
+   "i": 17,
+   "n": 28,
+   "alone": 4.013,
+   "lost_without": 0.129,
+   "alone_gen": 1.276,
+   "lost_without_gen": -0.015
+  },
+  {
+   "i": 18,
+   "n": 6,
+   "alone": 0.594,
+   "lost_without": -0.006,
+   "alone_gen": 0.285,
+   "lost_without_gen": -0.019
+  },
+  {
+   "i": 19,
+   "n": 9,
+   "alone": 4.635,
+   "lost_without": -0.017,
+   "alone_gen": 0.982,
+   "lost_without_gen": -0.063
+  },
+  {
+   "i": 20,
+   "n": 9,
+   "alone": 2.97,
+   "lost_without": -0.0,
+   "alone_gen": 1.392,
+   "lost_without_gen": 0.009
+  },
+  {
+   "i": 21,
+   "n": 9,
+   "alone": 2.644,
+   "lost_without": -0.027,
+   "alone_gen": 0.576,
+   "lost_without_gen": -0.068
+  },
+  {
+   "i": 22,
+   "n": 2,
+   "alone": 0.368,
+   "lost_without": -0.01,
+   "alone_gen": 0.101,
+   "lost_without_gen": -0.016
+  },
+  {
+   "i": 23,
+   "n": 19,
+   "alone": 6.396,
+   "lost_without": 0.013,
+   "alone_gen": 2.307,
+   "lost_without_gen": -0.01
+  },
+  {
+   "i": 24,
+   "n": 30,
+   "alone": 8.024,
+   "lost_without": -0.029,
+   "alone_gen": 2.587,
+   "lost_without_gen": -0.039
+  },
+  {
+   "i": 25,
+   "n": 8,
+   "alone": 1.895,
+   "lost_without": -0.013,
+   "alone_gen": 0.886,
+   "lost_without_gen": -0.016
+  },
+  {
+   "i": 26,
+   "n": 8,
+   "alone": 1.528,
+   "lost_without": 0.059,
+   "alone_gen": 0.569,
+   "lost_without_gen": -0.01
+  },
+  {
+   "i": 27,
+   "n": 7,
+   "alone": 2.634,
+   "lost_without": -0.008,
+   "alone_gen": 1.24,
+   "lost_without_gen": -0.037
+  },
+  {
+   "i": 28,
+   "n": 27,
+   "alone": 6.793,
+   "lost_without": 0.031,
+   "alone_gen": 2.064,
+   "lost_without_gen": 0.034
+  },
+  {
+   "i": 29,
+   "n": 5,
+   "alone": 1.662,
+   "lost_without": 0.007,
+   "alone_gen": 1.078,
+   "lost_without_gen": 0.025
+  },
+  {
+   "i": 30,
+   "n": 4,
+   "alone": 1.643,
+   "lost_without": 0.0,
+   "alone_gen": 0.757,
+   "lost_without_gen": -0.019
+  },
+  {
+   "i": 31,
+   "n": 15,
+   "alone": 6.19,
+   "lost_without": -0.009,
+   "alone_gen": 1.673,
+   "lost_without_gen": -0.046
+  },
+  {
+   "i": 32,
+   "n": 5,
+   "alone": 1.274,
+   "lost_without": -0.009,
+   "alone_gen": 0.739,
+   "lost_without_gen": -0.015
+  },
+  {
+   "i": 33,
+   "n": 10,
+   "alone": 0.832,
+   "lost_without": -0.001,
+   "alone_gen": 0.303,
+   "lost_without_gen": -0.029
+  },
+  {
+   "i": 34,
+   "n": 3,
+   "alone": 0.519,
+   "lost_without": 0.02,
+   "alone_gen": 0.255,
+   "lost_without_gen": -0.015
+  },
+  {
+   "i": 35,
+   "n": 16,
+   "alone": 5.943,
+   "lost_without": 0.1,
+   "alone_gen": 3.433,
+   "lost_without_gen": 0.106
+  },
+  {
+   "i": 36,
+   "n": 16,
+   "alone": 4.678,
+   "lost_without": 0.063,
+   "alone_gen": 2.557,
+   "lost_without_gen": 0.058
+  },
+  {
+   "i": 37,
+   "n": 12,
+   "alone": 4.125,
+   "lost_without": -0.014,
+   "alone_gen": 2.041,
+   "lost_without_gen": -0.028
+  },
+  {
+   "i": 38,
+   "n": 16,
+   "alone": 6.659,
+   "lost_without": 0.039,
+   "alone_gen": 2.455,
+   "lost_without_gen": 0.027
+  },
+  {
+   "i": 39,
+   "n": 30,
+   "alone": 8.763,
+   "lost_without": 0.014,
+   "alone_gen": 4.792,
+   "lost_without_gen": 0.052
+  },
+  {
+   "i": 40,
+   "n": 21,
+   "alone": 3.32,
+   "lost_without": -0.023,
+   "alone_gen": 1.478,
+   "lost_without_gen": -0.056
+  },
+  {
+   "i": 41,
+   "n": 23,
+   "alone": 5.227,
+   "lost_without": 0.02,
+   "alone_gen": 2.638,
+   "lost_without_gen": 0.034
+  },
+  {
+   "i": 42,
+   "n": 3,
+   "alone": 1.579,
+   "lost_without": -0.005,
+   "alone_gen": 1.299,
+   "lost_without_gen": -0.016
+  },
+  {
+   "i": 43,
+   "n": 26,
+   "alone": 4.653,
+   "lost_without": -0.002,
+   "alone_gen": 1.852,
+   "lost_without_gen": -0.001
+  },
+  {
+   "i": 44,
+   "n": 39,
+   "alone": 1.162,
+   "lost_without": -0.006,
+   "alone_gen": 0.0,
+   "lost_without_gen": -0.032
+  },
+  {
+   "i": 45,
+   "n": 36,
+   "alone": 2.989,
+   "lost_without": 0.008,
+   "alone_gen": 0.0,
+   "lost_without_gen": -0.032
+  },
+  {
+   "i": 46,
+   "n": 16,
+   "alone": 0.964,
+   "lost_without": -0.009,
+   "alone_gen": 0.343,
+   "lost_without_gen": -0.038
+  },
+  {
+   "i": 47,
+   "n": 38,
+   "alone": 1.485,
+   "lost_without": 0.015,
+   "alone_gen": 0.313,
+   "lost_without_gen": -0.035
+  },
+  {
+   "i": 48,
+   "n": 36,
+   "alone": 1.314,
+   "lost_without": -0.003,
+   "alone_gen": 0.336,
+   "lost_without_gen": -0.025
+  },
+  {
+   "i": 49,
+   "n": 36,
+   "alone": 0.882,
+   "lost_without": -0.003,
+   "alone_gen": 0.335,
+   "lost_without_gen": -0.02
+  },
+  {
+   "i": 50,
+   "n": 11,
+   "alone": 0.83,
+   "lost_without": -0.007,
+   "alone_gen": 0.167,
+   "lost_without_gen": -0.034
+  },
+  {
+   "i": 51,
+   "n": 26,
+   "alone": 0.68,
+   "lost_without": -0.025,
+   "alone_gen": 0.336,
+   "lost_without_gen": -0.044
+  },
+  {
+   "i": 52,
+   "n": 39,
+   "alone": 9.142,
+   "lost_without": 0.054,
+   "alone_gen": 3.503,
+   "lost_without_gen": 0.029
+  },
+  {
+   "i": 53,
+   "n": 39,
+   "alone": 8.572,
+   "lost_without": 0.011,
+   "alone_gen": 4.112,
+   "lost_without_gen": 0.04
+  },
+  {
+   "i": 54,
+   "n": 15,
+   "alone": 3.641,
+   "lost_without": -0.001,
+   "alone_gen": 2.384,
+   "lost_without_gen": -0.005
+  },
+  {
+   "i": 55,
+   "n": 15,
+   "alone": 4.081,
+   "lost_without": 0.026,
+   "alone_gen": 1.597,
+   "lost_without_gen": 0.03
+  },
+  {
+   "i": 56,
+   "n": 35,
+   "alone": 6.952,
+   "lost_without": 0.047,
+   "alone_gen": 2.947,
+   "lost_without_gen": 0.026
+  },
+  {
+   "i": 57,
+   "n": 35,
+   "alone": 7.11,
+   "lost_without": 0.033,
+   "alone_gen": 3.105,
+   "lost_without_gen": 0.022
+  },
+  {
+   "i": 58,
+   "n": 25,
+   "alone": 0.699,
+   "lost_without": 0.009,
+   "alone_gen": 0.162,
+   "lost_without_gen": -0.037
+  },
+  {
+   "i": 59,
+   "n": 25,
+   "alone": 0.967,
+   "lost_without": -0.014,
+   "alone_gen": 0.22,
+   "lost_without_gen": -0.042
+  },
+  {
+   "i": 60,
+   "n": 19,
+   "alone": 6.694,
+   "lost_without": 0.017,
+   "alone_gen": 1.349,
+   "lost_without_gen": -0.019
+  },
+  {
+   "i": 61,
+   "n": 19,
+   "alone": 0.567,
+   "lost_without": -0.016,
+   "alone_gen": 0.181,
+   "lost_without_gen": -0.037
+  },
+  {
+   "i": 62,
+   "n": 38,
+   "alone": 7.956,
+   "lost_without": 0.016,
+   "alone_gen": 4.298,
+   "lost_without_gen": 0.023
+  },
+  {
+   "i": 63,
+   "n": 39,
+   "alone": 9.718,
+   "lost_without": 0.086,
+   "alone_gen": 3.889,
+   "lost_without_gen": 0.098
+  },
+  {
+   "i": 64,
+   "n": 39,
+   "alone": 7.165,
+   "lost_without": 0.055,
+   "alone_gen": 3.296,
+   "lost_without_gen": 0.088
+  },
+  {
+   "i": 65,
+   "n": 18,
+   "alone": 7.566,
+   "lost_without": 0.026,
+   "alone_gen": 2.978,
+   "lost_without_gen": 0.047
+  },
+  {
+   "i": 66,
+   "n": 39,
+   "alone": 10.407,
+   "lost_without": 0.034,
+   "alone_gen": 4.024,
+   "lost_without_gen": 0.013
+  },
+  {
+   "i": 67,
+   "n": 12,
+   "alone": 4.645,
+   "lost_without": 0.026,
+   "alone_gen": 2.548,
+   "lost_without_gen": 0.035
+  }
+ ],
+ "K": 1266,
+ "gate": {
+  "accept": true,
+  "gain": 0.13539667782632575,
+  "boot_lo": 0.08170788229549526,
+  "reasons": [],
+  "per_system": {
+   "active_matter": -0.25,
+   "shear_flow": 0.485,
+   "rayleigh_benard": 0.097,
+   "acoustic_scattering_discontinuous": 0.232,
+   "acoustic_scattering_maze": 0.158,
+   "acoustic_scattering_inclusions": 0.258,
+   "helmholtz_staircase": -0.003,
+   "euler_multi_quadrants_openBC": -0.153,
+   "viscoelastic_instability": 0.556
+  }
+ },
+ "secs": 971.1
+}

@@ -1,0 +1,17 @@
+method,condition,six_correct,binary_correct,controls_correct,treated_correct,balanced_accuracy
+fixed_unpatched,natural,63,66,6,60,0.75
+fixed_unpatched,gain_shift,12,48,4,44,0.5333333333333333
+per_image_zscore,natural,39,55,3,52,0.5583333333333333
+per_image_zscore,gain_shift,39,55,3,52,0.5583333333333333
+patched_rms_only,natural,60,71,11,60,0.9583333333333333
+patched_rms_only,gain_shift,60,71,11,60,0.9583333333333333
+patched_rms_zernike,natural,60,68,12,56,0.9666666666666667
+patched_rms_zernike,gain_shift,60,68,12,56,0.9666666666666667
+resnet50_global,natural,61,65,11,54,0.9083333333333333
+resnet50_global,gain_shift,57,63,11,52,0.8916666666666666
+resnet50_autocontrast,natural,62,66,11,55,0.9166666666666666
+resnet50_autocontrast,gain_shift,62,66,11,55,0.9166666666666666
+dinov2_vits14_global,natural,63,67,11,56,0.925
+dinov2_vits14_global,gain_shift,63,65,9,56,0.8416666666666667
+dinov2_vits14_autocontrast,natural,62,67,11,56,0.925
+dinov2_vits14_autocontrast,gain_shift,62,67,11,56,0.925

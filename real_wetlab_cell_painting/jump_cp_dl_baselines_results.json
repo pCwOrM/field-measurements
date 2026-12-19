@@ -1,0 +1,281 @@
+{
+  "benchmark": "Real Broad JUMP-CP Cross-Plate Benchmark: Zero-Weight Patch P6 vs. Frozen ResNet50 & DINOv2 ViT-S/14",
+  "dataset": "Broad Institute Cell Painting Gallery cpg0000-jump-pilot (CPJUMP1, 4 plates, 144 fields, 720 raw 16-bit TIFFs)",
+  "split": {
+    "train_plates": [
+      "BR00116991",
+      "BR00116992"
+    ],
+    "test_plates": [
+      "BR00116993",
+      "BR00116994"
+    ],
+    "n_train_fields": 72,
+    "n_test_fields": 72
+  },
+  "exposure_shift_seed": 20261214,
+  "exposure_shift_range": [
+    0.2,
+    5.0
+  ],
+  "speedup_vs_resnet50": 118.9,
+  "speedup_vs_dinov2": 65.5,
+  "methods": {
+    "fixed_unpatched": {
+      "n_features": 70,
+      "best_alpha": 0.01,
+      "train_cv5_acc": 0.875,
+      "natural_6class_acc": 0.875,
+      "natural_macro_f1": 0.8692,
+      "natural_pert_vs_dmso_acc": 0.9167,
+      "gain_shift_6class_acc": 0.1667,
+      "gain_shift_macro_f1": 0.1141,
+      "gain_shift_pert_vs_dmso_acc": 0.6667,
+      "per_class_natural_acc": {
+        "DMSO": 0.5,
+        "CYT-997": 1.0,
+        "BI-2536": 0.9167,
+        "danusertib": 1.0,
+        "PF-03758309": 1.0,
+        "ganetespib": 0.8333
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.3333,
+        "CYT-997": 0.0,
+        "BI-2536": 0.0,
+        "danusertib": 0.0833,
+        "PF-03758309": 0.5833,
+        "ganetespib": 0.0
+      },
+      "label": "Fixed 10^(0.5k) Unpatched",
+      "backbone_params": 0,
+      "cpu_ms_per_field": 19.84,
+      "gain_7p5x_drift_l2": 43.146979159441635,
+      "gain_7p5x_drift_rel": 4.116447689394902
+    },
+    "per_image_zscore": {
+      "n_features": 70,
+      "best_alpha": 1.0,
+      "train_cv5_acc": 0.625,
+      "natural_6class_acc": 0.5417,
+      "natural_macro_f1": 0.5467,
+      "natural_pert_vs_dmso_acc": 0.7639,
+      "gain_shift_6class_acc": 0.5417,
+      "gain_shift_macro_f1": 0.5467,
+      "gain_shift_pert_vs_dmso_acc": 0.7639,
+      "per_class_natural_acc": {
+        "DMSO": 0.25,
+        "CYT-997": 0.5833,
+        "BI-2536": 0.8333,
+        "danusertib": 0.5833,
+        "PF-03758309": 0.4167,
+        "ganetespib": 0.5833
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.25,
+        "CYT-997": 0.5833,
+        "BI-2536": 0.8333,
+        "danusertib": 0.5833,
+        "PF-03758309": 0.4167,
+        "ganetespib": 0.5833
+      },
+      "label": "Per-Image Per-Channel Z-Score",
+      "backbone_params": 0,
+      "cpu_ms_per_field": 53.07,
+      "gain_7p5x_drift_l2": 3.332701118795976e-08,
+      "gain_7p5x_drift_rel": 3.955654442119769e-09
+    },
+    "patched_rms_only": {
+      "n_features": 65,
+      "best_alpha": 5.0,
+      "train_cv5_acc": 0.75,
+      "natural_6class_acc": 0.8333,
+      "natural_macro_f1": 0.8343,
+      "natural_pert_vs_dmso_acc": 0.9861,
+      "gain_shift_6class_acc": 0.8333,
+      "gain_shift_macro_f1": 0.8343,
+      "gain_shift_pert_vs_dmso_acc": 0.9861,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 0.75,
+        "BI-2536": 0.9167,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.9167,
+        "ganetespib": 0.8333
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 0.75,
+        "BI-2536": 0.9167,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.9167,
+        "ganetespib": 0.8333
+      },
+      "label": "Patch P6 RMS + Cross-Channel Log-RMS",
+      "backbone_params": 0,
+      "cpu_ms_per_field": 21.23,
+      "gain_7p5x_drift_l2": 8.151119890872378e-10,
+      "gain_7p5x_drift_rel": 2.2037475960453823e-10
+    },
+    "patched_rms_zernike": {
+      "n_features": 90,
+      "best_alpha": 50.0,
+      "train_cv5_acc": 0.7778,
+      "natural_6class_acc": 0.8333,
+      "natural_macro_f1": 0.8172,
+      "natural_pert_vs_dmso_acc": 0.9444,
+      "gain_shift_6class_acc": 0.8333,
+      "gain_shift_macro_f1": 0.8172,
+      "gain_shift_pert_vs_dmso_acc": 0.9444,
+      "per_class_natural_acc": {
+        "DMSO": 1.0,
+        "CYT-997": 0.9167,
+        "BI-2536": 1.0,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 1.0,
+        "CYT-997": 0.9167,
+        "BI-2536": 1.0,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      },
+      "label": "Patch P6 + Family 77 Fourier Zernike",
+      "backbone_params": 0,
+      "cpu_ms_per_field": 153.6,
+      "gain_7p5x_drift_l2": 1.5563680423184868e-07,
+      "gain_7p5x_drift_rel": 9.48371070477578e-09
+    },
+    "resnet50_global": {
+      "n_features": 10240,
+      "best_alpha": 5000.0,
+      "train_cv5_acc": 0.8056,
+      "natural_6class_acc": 0.8472,
+      "natural_macro_f1": 0.8208,
+      "natural_pert_vs_dmso_acc": 0.9028,
+      "gain_shift_6class_acc": 0.7917,
+      "gain_shift_macro_f1": 0.7713,
+      "gain_shift_pert_vs_dmso_acc": 0.875,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 1.0,
+        "danusertib": 1.0,
+        "PF-03758309": 0.25,
+        "ganetespib": 0.9167
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 0.75,
+        "danusertib": 0.9167,
+        "PF-03758309": 0.25,
+        "ganetespib": 0.9167
+      },
+      "label": "Frozen ResNet50 (ImageNet-V2, Global Plate Cal)",
+      "backbone_params": 23508032,
+      "cpu_ms_per_field": 2523.52,
+      "gain_7p5x_drift_l2": 37.873451,
+      "gain_7p5x_drift_rel": 1.154877
+    },
+    "resnet50_autocontrast": {
+      "n_features": 10240,
+      "best_alpha": 0.01,
+      "train_cv5_acc": 0.7639,
+      "natural_6class_acc": 0.8611,
+      "natural_macro_f1": 0.8427,
+      "natural_pert_vs_dmso_acc": 0.9167,
+      "gain_shift_6class_acc": 0.8611,
+      "gain_shift_macro_f1": 0.8427,
+      "gain_shift_pert_vs_dmso_acc": 0.9167,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 0.9167,
+        "danusertib": 1.0,
+        "PF-03758309": 0.3333,
+        "ganetespib": 1.0
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 0.9167,
+        "danusertib": 1.0,
+        "PF-03758309": 0.3333,
+        "ganetespib": 1.0
+      },
+      "label": "Frozen ResNet50 (ImageNet-V2, Per-Ch Auto-Contrast)",
+      "backbone_params": 23508032,
+      "cpu_ms_per_field": 2442.16,
+      "gain_7p5x_drift_l2": 3.2e-05,
+      "gain_7p5x_drift_rel": 1e-06
+    },
+    "dinov2_vits14_global": {
+      "n_features": 1920,
+      "best_alpha": 0.01,
+      "train_cv5_acc": 0.9306,
+      "natural_6class_acc": 0.875,
+      "natural_macro_f1": 0.8628,
+      "natural_pert_vs_dmso_acc": 0.9306,
+      "gain_shift_6class_acc": 0.875,
+      "gain_shift_macro_f1": 0.871,
+      "gain_shift_pert_vs_dmso_acc": 0.9028,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 1.0,
+        "danusertib": 0.9167,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.75,
+        "CYT-997": 1.0,
+        "BI-2536": 0.9167,
+        "danusertib": 1.0,
+        "PF-03758309": 0.5833,
+        "ganetespib": 1.0
+      },
+      "label": "Frozen DINOv2 ViT-S/14 (LVD-142M, Global Plate Cal)",
+      "backbone_params": 22056192,
+      "cpu_ms_per_field": 1390.29,
+      "gain_7p5x_drift_l2": 88.39604,
+      "gain_7p5x_drift_rel": 0.82818
+    },
+    "dinov2_vits14_autocontrast": {
+      "n_features": 1920,
+      "best_alpha": 0.01,
+      "train_cv5_acc": 0.9444,
+      "natural_6class_acc": 0.8611,
+      "natural_macro_f1": 0.8502,
+      "natural_pert_vs_dmso_acc": 0.9306,
+      "gain_shift_6class_acc": 0.8611,
+      "gain_shift_macro_f1": 0.8502,
+      "gain_shift_pert_vs_dmso_acc": 0.9306,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 1.0,
+        "danusertib": 0.8333,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      },
+      "per_class_gain_shift_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 1.0,
+        "BI-2536": 1.0,
+        "danusertib": 0.8333,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      },
+      "label": "Frozen DINOv2 ViT-S/14 (LVD-142M, Per-Ch Auto-Contrast)",
+      "backbone_params": 22056192,
+      "cpu_ms_per_field": 1409.58,
+      "gain_7p5x_drift_l2": 0.000223,
+      "gain_7p5x_drift_rel": 2e-06
+    }
+  }
+}

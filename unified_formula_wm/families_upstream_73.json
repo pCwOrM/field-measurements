@@ -1,0 +1,879 @@
+{
+ "program": "it98b",
+ "families": [
+  {
+   "index": 0,
+   "name": "levels and variances",
+   "numbers": [
+    "mean of scalar",
+    "mean of pressure",
+    "mean of u_x",
+    "mean of u_y",
+    "mean of D_xx",
+    "mean of D_xy",
+    "mean of D_yx",
+    "mean of D_yy",
+    "mean of E_xx",
+    "mean of E_xy",
+    "mean of E_yx",
+    "mean of E_yy",
+    "log variance of scalar",
+    "log variance of pressure",
+    "log variance of u_x",
+    "log variance of u_y",
+    "log variance of D_xx",
+    "log variance of D_xy",
+    "log variance of D_yx",
+    "log variance of D_yy",
+    "log variance of E_xx",
+    "log variance of E_xy",
+    "log variance of E_yx",
+    "log variance of E_yy"
+   ]
+  },
+  {
+   "index": 1,
+   "name": "length scales",
+   "numbers": [
+    "inverse length scale of scalar",
+    "inverse length scale of pressure",
+    "inverse length scale of u_x",
+    "inverse length scale of u_y",
+    "inverse length scale of D_xx",
+    "inverse length scale of D_xy",
+    "inverse length scale of D_yx",
+    "inverse length scale of D_yy",
+    "inverse length scale of E_xx",
+    "inverse length scale of E_xy",
+    "inverse length scale of E_yx",
+    "inverse length scale of E_yy"
+   ]
+  },
+  {
+   "index": 2,
+   "name": "energy spectra",
+   "numbers": [
+    "share of velocity energy at k=1",
+    "share of velocity energy at k=2",
+    "share of velocity energy at k=3",
+    "share of velocity energy at k=4",
+    "share of velocity energy at k=5-6",
+    "share of velocity energy at k=7-9",
+    "share of velocity energy at k=10-13",
+    "share of velocity energy at k=14-19",
+    "share of velocity energy at k=20-27",
+    "share of velocity energy at k=28-39",
+    "share of velocity energy at k=40-63",
+    "share of scalar energy at k=1",
+    "share of scalar energy at k=2",
+    "share of scalar energy at k=3",
+    "share of scalar energy at k=4",
+    "share of scalar energy at k=5-6",
+    "share of scalar energy at k=7-9",
+    "share of scalar energy at k=10-13",
+    "share of scalar energy at k=14-19",
+    "share of scalar energy at k=20-27",
+    "share of scalar energy at k=28-39",
+    "share of scalar energy at k=40-63",
+    "share of orientation energy at k=1",
+    "share of orientation energy at k=2",
+    "share of orientation energy at k=3",
+    "share of orientation energy at k=4",
+    "share of orientation energy at k=5-6",
+    "share of orientation energy at k=7-9",
+    "share of orientation energy at k=10-13",
+    "share of orientation energy at k=14-19",
+    "share of orientation energy at k=20-27",
+    "share of orientation energy at k=28-39",
+    "share of orientation energy at k=40-63"
+   ]
+  },
+  {
+   "index": 3,
+   "name": "orientation order",
+   "numbers": [
+    "mean orientation order",
+    "log variance of orientation order",
+    "mean trace of D",
+    "sharpness of orientation texture",
+    "correlation of order with enstrophy",
+    "alignment of D with strain E"
+   ]
+  },
+  {
+   "index": 4,
+   "name": "scalar transport fit",
+   "numbers": [
+    "fitted diffusivity: coefficient of lap(s) in ds/dt",
+    "fitted advection coefficient u.grad(s)",
+    "fitted relaxation coefficient of s",
+    "fit quality of scalar equation"
+   ]
+  },
+  {
+   "index": 5,
+   "name": "vorticity balance fit",
+   "numbers": [
+    "fitted activity: coefficient of curl(div D) in lap(vorticity)",
+    "coefficient of vorticity in the vorticity balance",
+    "fit quality of vorticity balance"
+   ]
+  },
+  {
+   "index": 6,
+   "name": "orientation equation fit",
+   "numbers": [
+    "orientation equation: diffusion coefficient",
+    "orientation equation: advection coefficient",
+    "orientation equation: relaxation coefficient",
+    "orientation equation: strain coefficient",
+    "orientation equation: saturation coefficient",
+    "orientation equation: co-rotation coefficient",
+    "orientation equation: strain-order coefficient",
+    "fit quality of orientation equation"
+   ]
+  },
+  {
+   "index": 7,
+   "name": "value distributions",
+   "numbers": [
+    "log variance of scalar",
+    "skewness of scalar",
+    "log kurtosis of scalar",
+    "log variance of pressure",
+    "skewness of pressure",
+    "log kurtosis of pressure"
+   ]
+  },
+  {
+   "index": 8,
+   "name": "change rate per scale",
+   "numbers": [
+    "how fast velocity changes at k=1-2",
+    "how fast velocity changes at k=3-4",
+    "how fast velocity changes at k=5-9",
+    "how fast velocity changes at k=10-19",
+    "how fast velocity changes at k=20-39",
+    "how fast velocity changes at k=40-63",
+    "how fast scalar changes at k=1-2",
+    "how fast scalar changes at k=3-4",
+    "how fast scalar changes at k=5-9",
+    "how fast scalar changes at k=10-19",
+    "how fast scalar changes at k=20-39",
+    "how fast scalar changes at k=40-63",
+    "how fast pressure changes at k=1-2",
+    "how fast pressure changes at k=3-4",
+    "how fast pressure changes at k=5-9",
+    "how fast pressure changes at k=10-19",
+    "how fast pressure changes at k=20-39",
+    "how fast pressure changes at k=40-63"
+   ]
+  },
+  {
+   "index": 9,
+   "name": "orientation change rate per scale",
+   "numbers": [
+    "how fast orientation changes at k=1-2",
+    "how fast orientation changes at k=3-4",
+    "how fast orientation changes at k=5-9",
+    "how fast orientation changes at k=10-19",
+    "how fast orientation changes at k=20-39",
+    "how fast orientation changes at k=40-63"
+   ]
+  },
+  {
+   "index": 10,
+   "name": "magnitude quantiles",
+   "numbers": [
+    "log |scalar| (2nd pct)",
+    "log |scalar| (median)",
+    "log |scalar| (98th pct)",
+    "log |pressure| (2nd pct)",
+    "log |pressure| (median)",
+    "log |pressure| (98th pct)",
+    "mean log |scalar|",
+    "mean log |pressure|",
+    "correlation of log pressure and log density",
+    "slope of log pressure against log density",
+    "kinetic/pressure ratio (median)",
+    "kinetic/pressure ratio (95th pct)"
+   ]
+  },
+  {
+   "index": 11,
+   "name": "rate/gradient ratios",
+   "numbers": [
+    "|dp/dt| / |div u| (20th pct)",
+    "|dp/dt| / |div u| (median)",
+    "|dp/dt| / |div u| (80th pct)",
+    "|du/dt| / |grad p| (20th pct)",
+    "|du/dt| / |grad p| (median)",
+    "|du/dt| / |grad p| (80th pct)",
+    "|ds/dt| / |grad s| (20th pct)",
+    "|ds/dt| / |grad s| (median)",
+    "|ds/dt| / |grad s| (80th pct)",
+    "|dp/dt| / |grad p| (20th pct)",
+    "|dp/dt| / |grad p| (median)",
+    "|dp/dt| / |grad p| (80th pct)",
+    "|du/dt| / |grad u| (20th pct)",
+    "|du/dt| / |grad u| (median)",
+    "|du/dt| / |grad u| (80th pct)"
+   ]
+  },
+  {
+   "index": 12,
+   "name": "front sharpness",
+   "numbers": [
+    "|grad s| (median)",
+    "|grad s| (90th pct)",
+    "|grad s| (99th pct)",
+    "|grad p| (median)",
+    "|grad p| (90th pct)",
+    "|grad p| (99th pct)",
+    "|vorticity| (median)",
+    "|vorticity| (90th pct)",
+    "|vorticity| (99th pct)",
+    "|div u| (median)",
+    "|div u| (90th pct)",
+    "|div u| (99th pct)"
+   ]
+  },
+  {
+   "index": 13,
+   "name": "force balances",
+   "numbers": [
+    "|ds/dt| / |advection of s| (20th pct)",
+    "|ds/dt| / |advection of s| (median)",
+    "|ds/dt| / |advection of s| (80th pct)",
+    "inertia / pressure force (20th pct)",
+    "inertia / pressure force (median)",
+    "inertia / pressure force (80th pct)",
+    "|lap s| / |grad s| (20th pct)",
+    "|lap s| / |grad s| (median)",
+    "|lap s| / |grad s| (80th pct)",
+    "scalar anomaly / kinetic energy (20th pct)",
+    "scalar anomaly / kinetic energy (median)",
+    "scalar anomaly / kinetic energy (80th pct)",
+    "viscous force / inertia (20th pct)",
+    "viscous force / inertia (median)",
+    "viscous force / inertia (80th pct)"
+   ]
+  },
+  {
+   "index": 14,
+   "name": "orientation force balances",
+   "numbers": [
+    "order / isotropic part of D (10th pct)",
+    "order / isotropic part of D (median)",
+    "order / isotropic part of D (90th pct)",
+    "|grad D| / |D| (inverse defect spacing) (10th pct)",
+    "|grad D| / |D| (inverse defect spacing) (median)",
+    "|grad D| / |D| (inverse defect spacing) (90th pct)",
+    "|dD/dt| / |D| (reorientation rate) (10th pct)",
+    "|dD/dt| / |D| (reorientation rate) (median)",
+    "|dD/dt| / |D| (reorientation rate) (90th pct)",
+    "viscous force |lap u| / active force |div D| (10th pct)",
+    "viscous force |lap u| / active force |div D| (median)",
+    "viscous force |lap u| / active force |div D| (90th pct)",
+    "strain |E| / order |D| (10th pct)",
+    "strain |E| / order |D| (median)",
+    "strain |E| / order |D| (90th pct)"
+   ]
+  },
+  {
+   "index": 15,
+   "name": "slow invariants",
+   "numbers": [
+    "kinetic + 0.03 pressure energy",
+    "kinetic + 0.25 pressure energy",
+    "kinetic + 2 pressure energy",
+    "density-weighted over typical kinetic energy",
+    "density-weighted x momentum",
+    "density-weighted y momentum",
+    "pressure energy: dense vs light regions",
+    "kinetic energy: dense vs light regions",
+    "dense area fraction",
+    "log pressure/density (10th pct)",
+    "log pressure/density (median)",
+    "log pressure/density (90th pct)",
+    "entropy-like log p/rho^1.4 (10th pct)",
+    "entropy-like log p/rho^1.4 (median)",
+    "entropy-like log p/rho^1.4 (90th pct)"
+   ]
+  },
+  {
+   "index": 16,
+   "name": "wave vs diffusion",
+   "numbers": [
+    "d2p/dt2 / lap p (squared wave speed) (20th pct)",
+    "d2p/dt2 / lap p (squared wave speed) (median)",
+    "d2p/dt2 / lap p (squared wave speed) (80th pct)",
+    "d2p/dt2 / dp/dt (20th pct)",
+    "d2p/dt2 / dp/dt (median)",
+    "d2p/dt2 / dp/dt (80th pct)",
+    "d2s/dt2 / ds/dt (20th pct)",
+    "d2s/dt2 / ds/dt (median)",
+    "d2s/dt2 / ds/dt (80th pct)",
+    "d2u/dt2 / du/dt (20th pct)",
+    "d2u/dt2 / du/dt (median)",
+    "d2u/dt2 / du/dt (80th pct)",
+    "d2u/dt2 / lap u (20th pct)",
+    "d2u/dt2 / lap u (median)",
+    "d2u/dt2 / lap u (80th pct)"
+   ]
+  },
+  {
+   "index": 17,
+   "name": "spectral anisotropy",
+   "numbers": [
+    "x-y anisotropy of scalar at large scales",
+    "x-y anisotropy of scalar at medium scales",
+    "x-y anisotropy of scalar at small scales",
+    "diagonal anisotropy of scalar at large scales",
+    "diagonal anisotropy of scalar at medium scales",
+    "diagonal anisotropy of scalar at small scales"
+   ]
+  },
+  {
+   "index": 18,
+   "name": "trends within the clip",
+   "numbers": [
+    "growth of kinetic energy",
+    "growth of scalar variance",
+    "growth of pressure variance",
+    "growth of orientation energy",
+    "growth of enstrophy",
+    "growth of scalar gradients",
+    "growth of pressure gradients",
+    "growth of compression",
+    "drift of mean scalar",
+    "drift of mean pressure",
+    "growth of velocity energy at large scales",
+    "growth of velocity energy at medium scales",
+    "growth of velocity energy at small scales",
+    "growth of scalar energy at k=1-2",
+    "growth of scalar energy at k=3-4",
+    "growth of scalar energy at k=5-9",
+    "growth of scalar energy at k=10-19",
+    "growth of scalar energy at k=20-39",
+    "growth of scalar energy at k=40-63",
+    "growth of pressure energy at large scales",
+    "growth of pressure energy at medium scales",
+    "growth of pressure energy at small scales",
+    "growth of orientation energy at k=1-2",
+    "growth of orientation energy at k=3-4",
+    "growth of orientation energy at k=5-9",
+    "growth of orientation energy at k=10-19",
+    "growth of orientation energy at k=20-39",
+    "growth of orientation energy at k=40-63"
+   ]
+  },
+  {
+   "index": 19,
+   "name": "trend curvature and defects",
+   "numbers": [
+    "acceleration of scalar variance",
+    "acceleration of scalar gradients",
+    "acceleration of orientation energy",
+    "acceleration of mean scalar",
+    "density of orientation defects",
+    "change in defect density"
+   ]
+  },
+  {
+   "index": 20,
+   "name": "cross-stream profile",
+   "numbers": [
+    "sharpness of the cross-stream scalar profile",
+    "peakedness of the profile gradient",
+    "thickening rate of the profile"
+   ]
+  },
+  {
+   "index": 21,
+   "name": "jaggedness of scalar and pressure",
+   "numbers": [
+    "share of scalar variation at extrema",
+    "share of scalar variation at jumps",
+    "share of scalar variation on smooth ramps",
+    "share of pressure variation at extrema",
+    "share of pressure variation at jumps",
+    "share of pressure variation on smooth ramps"
+   ]
+  },
+  {
+   "index": 22,
+   "name": "coarse-grained jaggedness",
+   "numbers": [
+    "share of coarse scalar variation at extrema",
+    "share of coarse scalar variation at jumps",
+    "share of coarse scalar variation on smooth ramps",
+    "share of coarse pressure variation at extrema",
+    "share of coarse pressure variation at jumps",
+    "share of coarse pressure variation on smooth ramps",
+    "share of velocity variation at extrema",
+    "share of velocity variation at jumps",
+    "share of velocity variation on smooth ramps"
+   ]
+  },
+  {
+   "index": 23,
+   "name": "jaggedness in time",
+   "numbers": [
+    "share of scalar change in time at extrema",
+    "share of scalar change in time at jumps",
+    "share of scalar change in time on smooth ramps",
+    "share of pressure change in time at extrema",
+    "share of pressure change in time at jumps",
+    "share of pressure change in time on smooth ramps",
+    "share of velocity change in time at extrema",
+    "share of velocity change in time at jumps",
+    "share of velocity change in time on smooth ramps"
+   ]
+  },
+  {
+   "index": 24,
+   "name": "surface shapes",
+   "numbers": [
+    "share of scalar curvature at saddles",
+    "share of scalar curvature at ridges and valleys",
+    "share of scalar curvature at peaks and pits",
+    "share of pressure curvature at saddles",
+    "share of pressure curvature at ridges and valleys",
+    "share of pressure curvature at peaks and pits",
+    "share of vorticity curvature at saddles",
+    "share of vorticity curvature at ridges and valleys",
+    "share of vorticity curvature at peaks and pits"
+   ]
+  },
+  {
+   "index": 25,
+   "name": "Hessian shapes of divergence, speed and order",
+   "numbers": []
+  },
+  {
+   "index": 26,
+   "name": "bend versus splay of the director",
+   "numbers": []
+  },
+  {
+   "index": 27,
+   "name": "spatial sparsity of gradients and changes",
+   "numbers": []
+  },
+  {
+   "index": 28,
+   "name": "sparsity across scales",
+   "numbers": []
+  },
+  {
+   "index": 29,
+   "name": "blob detectors (Mexican-hat filters) on derived fields",
+   "numbers": []
+  },
+  {
+   "index": 30,
+   "name": "change rate per scale of derived fields",
+   "numbers": []
+  },
+  {
+   "index": 31,
+   "name": "iso-line curvature",
+   "numbers": []
+  },
+  {
+   "index": 32,
+   "name": "co-variation of changes",
+   "numbers": []
+  },
+  {
+   "index": 33,
+   "name": "jaggedness of change",
+   "numbers": []
+  },
+  {
+   "index": 34,
+   "name": "discreteness of value distributions",
+   "numbers": []
+  },
+  {
+   "index": 35,
+   "name": "where activity sits in the scalar range",
+   "numbers": []
+  },
+  {
+   "index": 36,
+   "name": "trends of scalar statistics",
+   "numbers": []
+  },
+  {
+   "index": 37,
+   "name": "trends of scalar structure: gradient sparsity, band power, profiles",
+   "numbers": []
+  },
+  {
+   "index": 38,
+   "name": "pattern velocity of the scalar (optical flow): drift, translation share, slip against the fluid",
+   "numbers": []
+  },
+  {
+   "index": 39,
+   "name": "windowed means and spreads in raw units",
+   "numbers": []
+  },
+  {
+   "index": 40,
+   "name": "spectral moments and spectral entropy per field",
+   "numbers": []
+  },
+  {
+   "index": 41,
+   "name": "shape classes (bowls, saddles, ridges) of scalar, vorticity and order at three scales",
+   "numbers": []
+  },
+  {
+   "index": 42,
+   "name": "where pressure sits relative to its gradient, rotation, strain and speed",
+   "numbers": []
+  },
+  {
+   "index": 43,
+   "name": "straightness of change in time: net change over total variation per pixel",
+   "numbers": [
+    "straightness in time of scalar",
+    "straightness in time of pressure",
+    "straightness in time of velocity",
+    "straightness in time of scalar, large scales",
+    "straightness in time of pressure, large scales",
+    "straightness in time of velocity, large scales"
+   ]
+  },
+  {
+   "index": 44,
+   "name": "couplings of large-scale fields with small-scale gradients and speed",
+   "numbers": []
+  },
+  {
+   "index": 45,
+   "name": "structure functions: roughness of scalar, pressure and velocity by distance",
+   "numbers": [
+    "roughness of scalar, 1->2 px",
+    "roughness of scalar, 2->4 px",
+    "roughness of scalar, 4->8 px",
+    "roughness of scalar, 8->16 px",
+    "roughness of scalar, 16->32 px",
+    "roughness of pressure, 1->2 px",
+    "roughness of pressure, 2->4 px",
+    "roughness of pressure, 4->8 px",
+    "roughness of pressure, 8->16 px",
+    "roughness of pressure, 16->32 px",
+    "roughness of velocity, 1->2 px",
+    "roughness of velocity, 2->4 px",
+    "roughness of velocity, 4->8 px",
+    "roughness of velocity, 8->16 px",
+    "roughness of velocity, 16->32 px"
+   ]
+  },
+  {
+   "index": 46,
+   "name": "straightness of change of gradients, rotation and compression",
+   "numbers": [
+    "straightness in time of |grad scalar|",
+    "straightness in time of |grad pressure|",
+    "straightness in time of |vorticity|",
+    "straightness in time of |divergence|",
+    "straightness in time of |grad order|"
+   ]
+  },
+  {
+   "index": 47,
+   "name": "structure functions of the order and strain tensors",
+   "numbers": [
+    "roughness of order tensor, 1->2 px",
+    "roughness of order tensor, 2->4 px",
+    "roughness of order tensor, 4->8 px",
+    "roughness of order tensor, 8->16 px",
+    "roughness of order tensor, 16->32 px",
+    "roughness of strain tensor, 1->2 px",
+    "roughness of strain tensor, 2->4 px",
+    "roughness of strain tensor, 4->8 px",
+    "roughness of strain tensor, 8->16 px",
+    "roughness of strain tensor, 16->32 px"
+   ]
+  },
+  {
+   "index": 48,
+   "name": "trends of conserved totals: scalar flux and total energy",
+   "numbers": [
+    "trend of mean scalar flux (x)",
+    "trend of mean scalar flux (y)",
+    "trend of log total energy"
+   ]
+  },
+  {
+   "index": 49,
+   "name": "value levels in raw units (scalar, pressure, velocity)",
+   "numbers": [
+    "log |scalar| (1/8 level)",
+    "log |scalar| (3/8 level)",
+    "log |scalar| (5/8 level)",
+    "log |scalar| (7/8 level)",
+    "log |pressure| (1/8 level)",
+    "log |pressure| (3/8 level)",
+    "log |pressure| (5/8 level)",
+    "log |pressure| (7/8 level)",
+    "x-velocity / sound speed (1/8 level)",
+    "x-velocity / sound speed (3/8 level)",
+    "x-velocity / sound speed (5/8 level)",
+    "x-velocity / sound speed (7/8 level)",
+    "y-velocity / sound speed (1/8 level)",
+    "y-velocity / sound speed (3/8 level)",
+    "y-velocity / sound speed (5/8 level)",
+    "y-velocity / sound speed (7/8 level)"
+   ]
+  },
+  {
+   "index": 50,
+   "name": "levels of rotation, compression and change",
+   "numbers": [
+    "vorticity (1/8 level)",
+    "vorticity (3/8 level)",
+    "vorticity (5/8 level)",
+    "vorticity (7/8 level)",
+    "divergence (1/8 level)",
+    "divergence (3/8 level)",
+    "divergence (5/8 level)",
+    "divergence (7/8 level)",
+    "change of scalar (1/8 level)",
+    "change of scalar (3/8 level)",
+    "change of scalar (5/8 level)",
+    "change of scalar (7/8 level)",
+    "change of pressure (1/8 level)",
+    "change of pressure (3/8 level)",
+    "change of pressure (5/8 level)",
+    "change of pressure (7/8 level)"
+   ]
+  },
+  {
+   "index": 51,
+   "name": "levels of per-pixel path length in time",
+   "numbers": [
+    "path length in time of scalar (1/8 level)",
+    "path length in time of scalar (3/8 level)",
+    "path length in time of scalar (5/8 level)",
+    "path length in time of scalar (7/8 level)",
+    "path length in time of pressure (1/8 level)",
+    "path length in time of pressure (3/8 level)",
+    "path length in time of pressure (5/8 level)",
+    "path length in time of pressure (7/8 level)",
+    "path length in time of velocity (1/8 level)",
+    "path length in time of velocity (3/8 level)",
+    "path length in time of velocity (5/8 level)",
+    "path length in time of velocity (7/8 level)"
+   ]
+  },
+  {
+   "index": 52,
+   "name": "levels of equation terms: diffusion, advection, strain",
+   "numbers": [
+    "lap scalar (1/8 level)",
+    "lap scalar (3/8 level)",
+    "lap scalar (5/8 level)",
+    "lap scalar (7/8 level)",
+    "lap pressure (1/8 level)",
+    "lap pressure (3/8 level)",
+    "lap pressure (5/8 level)",
+    "lap pressure (7/8 level)",
+    "advection u.grad scalar (1/8 level)",
+    "advection u.grad scalar (3/8 level)",
+    "advection u.grad scalar (5/8 level)",
+    "advection u.grad scalar (7/8 level)",
+    "log strain^2 (1/8 level)",
+    "log strain^2 (3/8 level)",
+    "log strain^2 (5/8 level)",
+    "log strain^2 (7/8 level)"
+   ]
+  },
+  {
+   "index": 53,
+   "name": "share of the domain whose path length in time exceeds fixed thresholds",
+   "numbers": [
+    "area share with path length of scalar > 10^-4.5",
+    "area share with path length of scalar > 10^-4",
+    "area share with path length of scalar > 10^-3.5",
+    "area share with path length of scalar > 10^-3",
+    "area share with path length of scalar > 10^-2.5",
+    "area share with path length of scalar > 10^-2",
+    "area share with path length of scalar > 10^-1.5",
+    "area share with path length of scalar > 10^-1",
+    "area share with path length of scalar > 10^-0.5",
+    "area share with path length of scalar > 10^0",
+    "area share with path length of scalar > 10^0.5",
+    "area share with path length of scalar > 10^1",
+    "area share with path length of pressure > 10^-4.5",
+    "area share with path length of pressure > 10^-4",
+    "area share with path length of pressure > 10^-3.5",
+    "area share with path length of pressure > 10^-3",
+    "area share with path length of pressure > 10^-2.5",
+    "area share with path length of pressure > 10^-2",
+    "area share with path length of pressure > 10^-1.5",
+    "area share with path length of pressure > 10^-1",
+    "area share with path length of pressure > 10^-0.5",
+    "area share with path length of pressure > 10^0",
+    "area share with path length of pressure > 10^0.5",
+    "area share with path length of pressure > 10^1",
+    "area share with path length of velocity > 10^-4.5",
+    "area share with path length of velocity > 10^-4",
+    "area share with path length of velocity > 10^-3.5",
+    "area share with path length of velocity > 10^-3",
+    "area share with path length of velocity > 10^-2.5",
+    "area share with path length of velocity > 10^-2",
+    "area share with path length of velocity > 10^-1.5",
+    "area share with path length of velocity > 10^-1",
+    "area share with path length of velocity > 10^-0.5",
+    "area share with path length of velocity > 10^0",
+    "area share with path length of velocity > 10^0.5",
+    "area share with path length of velocity > 10^1"
+   ]
+  },
+  {
+   "index": 54,
+   "name": "share of the domain where scalar, pressure or speed exceed fixed thresholds",
+   "numbers": [
+    "area share with |scalar| > 10^-4",
+    "area share with |scalar| > 10^-3.5",
+    "area share with |scalar| > 10^-3",
+    "area share with |scalar| > 10^-2.5",
+    "area share with |scalar| > 10^-2",
+    "area share with |scalar| > 10^-1.5",
+    "area share with |scalar| > 10^-1",
+    "area share with |scalar| > 10^-0.5",
+    "area share with |scalar| > 10^0",
+    "area share with |scalar| > 10^0.5",
+    "area share with |scalar| > 10^1",
+    "area share with |scalar| > 10^1.5",
+    "area share with |pressure| > 10^-4",
+    "area share with |pressure| > 10^-3.5",
+    "area share with |pressure| > 10^-3",
+    "area share with |pressure| > 10^-2.5",
+    "area share with |pressure| > 10^-2",
+    "area share with |pressure| > 10^-1.5",
+    "area share with |pressure| > 10^-1",
+    "area share with |pressure| > 10^-0.5",
+    "area share with |pressure| > 10^0",
+    "area share with |pressure| > 10^0.5",
+    "area share with |pressure| > 10^1",
+    "area share with |pressure| > 10^1.5",
+    "area share with speed > 10^-4",
+    "area share with speed > 10^-3.5",
+    "area share with speed > 10^-3",
+    "area share with speed > 10^-2.5",
+    "area share with speed > 10^-2",
+    "area share with speed > 10^-1.5",
+    "area share with speed > 10^-1",
+    "area share with speed > 10^-0.5",
+    "area share with speed > 10^0",
+    "area share with speed > 10^0.5",
+    "area share with speed > 10^1",
+    "area share with speed > 10^1.5"
+   ]
+  },
+  {
+   "index": 55,
+   "name": "share of the domain where the gradients of scalar and pressure and the vorticity exceed fixed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 56,
+   "name": "share of the domain where compression and the orientation gradient exceed fixed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 57,
+   "name": "share of the domain where scalar and pressure exceed finely spaced thresholds",
+   "numbers": []
+  },
+  {
+   "index": 58,
+   "name": "contour length of the level sets of scalar, pressure and speed at fixed levels",
+   "numbers": []
+  },
+  {
+   "index": 59,
+   "name": "distribution of the local polytropic exponent grad log p . grad log rho / |grad log rho|^2",
+   "numbers": []
+  },
+  {
+   "index": 60,
+   "name": "the local polytropic exponent of the gas (quartiles; from spatial gradients and from changes in time)",
+   "numbers": [
+    "polytropic exponent, space (25th pct)",
+    "polytropic exponent, space (median)",
+    "polytropic exponent, space (75th pct)",
+    "polytropic exponent, time (25th pct)",
+    "polytropic exponent, time (median)",
+    "polytropic exponent, time (75th pct)"
+   ]
+  },
+  {
+   "index": 61,
+   "name": "share of mass with entropy log p - gamma log rho above fixed levels, gamma measured from the clip",
+   "numbers": []
+  },
+  {
+   "index": 62,
+   "name": "levels of the entropy log p - gamma log rho, gamma measured from the clip",
+   "numbers": []
+  },
+  {
+   "index": 63,
+   "name": "share of the domain where the dynamic-to-static pressure ratio rho u^2 / p exceeds fixed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 64,
+   "name": "total energy built with the measured polytropic exponent: level, trend and kinetic share",
+   "numbers": []
+  },
+  {
+   "index": 65,
+   "name": "share of the domain where the relative pressure gradient exceeds fixed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 66,
+   "name": "share of the domain where the entropy gradient grad log p - gamma grad log rho exceeds fixed thresholds (contacts and shocks)",
+   "numbers": []
+  },
+  {
+   "index": 67,
+   "name": "share of the domain where the flow compresses or expands faster than fixed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 68,
+   "name": "share of the domain where the vorticity is above or below signed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 69,
+   "name": "share of the domain where the normal strain is above or below signed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 70,
+   "name": "share of the domain where the shear strain is above or below signed thresholds",
+   "numbers": []
+  },
+  {
+   "index": 71,
+   "name": "geometry of a static medium: corner counts of its level sets at fixed levels",
+   "numbers": []
+  },
+  {
+   "index": 72,
+   "name": "geometry of a static medium: corner counts of its level sets at relative levels and four strides",
+   "numbers": []
+  }
+ ]
+}

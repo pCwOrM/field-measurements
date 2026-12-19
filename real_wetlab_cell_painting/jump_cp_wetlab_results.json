@@ -1,0 +1,231 @@
+{
+  "schema": "werr.phase3.real_jump_cp_wetlab.v1",
+  "dataset": "Broad Institute Cell Painting Gallery cpg0000-jump-pilot (2020_11_04_CPJUMP1, CC0)",
+  "citation": "Chandrasekaran et al., Nature Methods 21 (2024); Bray et al., Nature Protocols 11 (2016)",
+  "train_plates": [
+    "BR00116991",
+    "BR00116992"
+  ],
+  "test_plates": [
+    "BR00116993",
+    "BR00116994"
+  ],
+  "n_train_fields": 72,
+  "n_test_fields": 72,
+  "n_total_fields": 144,
+  "n_total_raw_tiffs": 720,
+  "downsample_shape": [
+    5,
+    128,
+    128
+  ],
+  "classes": [
+    {
+      "id": 0,
+      "compound": "DMSO",
+      "target": "negcon",
+      "wells": [
+        "A02",
+        "A09"
+      ]
+    },
+    {
+      "id": 1,
+      "compound": "CYT-997",
+      "target": "TUBB",
+      "wells": [
+        "C09",
+        "E06"
+      ]
+    },
+    {
+      "id": 2,
+      "compound": "BI-2536",
+      "target": "PLK1",
+      "wells": [
+        "E21",
+        "I14"
+      ]
+    },
+    {
+      "id": 3,
+      "compound": "danusertib",
+      "target": "AURK/RET",
+      "wells": [
+        "E05",
+        "N18"
+      ]
+    },
+    {
+      "id": 4,
+      "compound": "PF-03758309",
+      "target": "PAK4",
+      "wells": [
+        "D05",
+        "N21"
+      ]
+    },
+    {
+      "id": 5,
+      "compound": "ganetespib",
+      "target": "HSP90AA1",
+      "wells": [
+        "I17",
+        "M10"
+      ]
+    }
+  ],
+  "plate_intensity_stats": {
+    "BR00116991": {
+      "n_fields": 36,
+      "channel_means_kcounts": [
+        1.3389,
+        2.349,
+        3.7564,
+        3.0358,
+        2.135
+      ],
+      "channel_rms_kcounts": [
+        3.1191,
+        4.4433,
+        7.0816,
+        5.2947,
+        2.6611
+      ]
+    },
+    "BR00116992": {
+      "n_fields": 36,
+      "channel_means_kcounts": [
+        1.3603,
+        2.6598,
+        4.5813,
+        3.2044,
+        3.3332
+      ],
+      "channel_rms_kcounts": [
+        2.9415,
+        5.0976,
+        8.8617,
+        5.6846,
+        4.3225
+      ]
+    },
+    "BR00116993": {
+      "n_fields": 36,
+      "channel_means_kcounts": [
+        1.2682,
+        2.4343,
+        4.1953,
+        2.9754,
+        2.7284
+      ],
+      "channel_rms_kcounts": [
+        2.7288,
+        4.6199,
+        7.999,
+        5.2332,
+        3.4466
+      ]
+    },
+    "BR00116994": {
+      "n_fields": 36,
+      "channel_means_kcounts": [
+        1.306,
+        2.5109,
+        4.5751,
+        3.3105,
+        2.609
+      ],
+      "channel_rms_kcounts": [
+        2.8976,
+        4.7359,
+        8.6839,
+        5.8307,
+        3.2467
+      ]
+    }
+  },
+  "real_image_7p5x_gain_drift_l2": {
+    "fixed_unpatched": 43.14697916168627,
+    "patch_p6_rms_only": 1.4628809445813533e-09,
+    "patch_p6_plus_fam77": 1.4628809445829787e-09
+  },
+  "ablation_4way": {
+    "fixed_unpatched": {
+      "label": "Fixed 10^(0.5k) Unpatched",
+      "n_features": 70,
+      "best_alpha": 0.01,
+      "natural_cross_plate_6class_acc": 0.875,
+      "natural_cross_plate_macro_f1": 0.8692,
+      "natural_pert_vs_dmso_acc": 0.9167,
+      "gain_shift_cross_plate_6class_acc": 0.1667,
+      "gain_shift_cross_plate_macro_f1": 0.1141,
+      "gain_shift_pert_vs_dmso_acc": 0.6667,
+      "per_class_natural_acc": {
+        "DMSO": 0.5,
+        "CYT-997": 1.0,
+        "BI-2536": 0.9167,
+        "danusertib": 1.0,
+        "PF-03758309": 1.0,
+        "ganetespib": 0.8333
+      }
+    },
+    "per_image_zscore": {
+      "label": "Per-Image Z-Score",
+      "n_features": 70,
+      "best_alpha": 1.0,
+      "natural_cross_plate_6class_acc": 0.5417,
+      "natural_cross_plate_macro_f1": 0.5467,
+      "natural_pert_vs_dmso_acc": 0.7639,
+      "gain_shift_cross_plate_6class_acc": 0.5417,
+      "gain_shift_cross_plate_macro_f1": 0.5467,
+      "gain_shift_pert_vs_dmso_acc": 0.7639,
+      "per_class_natural_acc": {
+        "DMSO": 0.25,
+        "CYT-997": 0.5833,
+        "BI-2536": 0.8333,
+        "danusertib": 0.5833,
+        "PF-03758309": 0.4167,
+        "ganetespib": 0.5833
+      }
+    },
+    "patched_rms_only": {
+      "label": "Patch P6 RMS Only",
+      "n_features": 65,
+      "best_alpha": 5.0,
+      "natural_cross_plate_6class_acc": 0.8333,
+      "natural_cross_plate_macro_f1": 0.8343,
+      "natural_pert_vs_dmso_acc": 0.9861,
+      "gain_shift_cross_plate_6class_acc": 0.8333,
+      "gain_shift_cross_plate_macro_f1": 0.8343,
+      "gain_shift_pert_vs_dmso_acc": 0.9861,
+      "per_class_natural_acc": {
+        "DMSO": 0.9167,
+        "CYT-997": 0.75,
+        "BI-2536": 0.9167,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.9167,
+        "ganetespib": 0.8333
+      }
+    },
+    "patched_rms_zernike": {
+      "label": "Patch P6 + Fam 77 Zernike",
+      "n_features": 90,
+      "best_alpha": 50.0,
+      "natural_cross_plate_6class_acc": 0.8333,
+      "natural_cross_plate_macro_f1": 0.8172,
+      "natural_pert_vs_dmso_acc": 0.9444,
+      "gain_shift_cross_plate_6class_acc": 0.8333,
+      "gain_shift_cross_plate_macro_f1": 0.8172,
+      "gain_shift_pert_vs_dmso_acc": 0.9444,
+      "per_class_natural_acc": {
+        "DMSO": 1.0,
+        "CYT-997": 0.9167,
+        "BI-2536": 1.0,
+        "danusertib": 0.6667,
+        "PF-03758309": 0.4167,
+        "ganetespib": 1.0
+      }
+    }
+  }
+}

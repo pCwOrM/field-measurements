@@ -1,0 +1,16 @@
+condition,noise_pct,partial_crop,parameter,n_clips,log10_mae_lap2_baseline,log10_mae_raw_1st_order,log10_mae_lag1_f74_76,improvement_vs_lap2_x,improvement_vs_raw1_x
+clean_0pct,0.0,False,Re,25,0.00035,0.00125,0.00134,0.26,0.94
+clean_0pct,0.0,False,Sc,25,0.00068,0.00237,0.00244,0.28,0.97
+clean_0pct,0.0,False,Pr,25,0.00066,0.003,0.00241,0.27,1.24
+noise_1pct,1.0,False,Re,25,0.56783,0.00093,0.00157,361.05,0.59
+noise_1pct,1.0,False,Sc,25,1.46732,0.00584,0.00315,465.52,1.85
+noise_1pct,1.0,False,Pr,25,1.45725,0.006,0.00341,427.97,1.76
+noise_5pct,5.0,False,Re,25,1.84783,0.02592,0.00467,395.5,5.55
+noise_5pct,5.0,False,Sc,25,3.37905,0.07961,0.01078,313.53,7.39
+noise_5pct,5.0,False,Pr,25,3.21248,0.0776,0.01309,245.33,5.93
+noise_10pct,10.0,False,Re,25,2.87802,0.09859,0.00919,313.2,10.73
+noise_10pct,10.0,False,Sc,25,4.49241,0.2242,0.02106,213.31,10.65
+noise_10pct,10.0,False,Pr,25,3.94627,0.22144,0.02549,154.79,8.69
+partial_50pct_noise_5pct,5.0,True,Re,25,1.877,0.0302,0.19753,9.5,0.15
+partial_50pct_noise_5pct,5.0,True,Sc,25,1.00471,0.4978,0.3534,2.84,1.41
+partial_50pct_noise_5pct,5.0,True,Pr,25,0.96283,0.50886,0.35686,2.7,1.43

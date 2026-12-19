@@ -1,0 +1,102 @@
+{
+  "lean_version": "Lean (version 4.21.0, x86_64-w64-windows-gnu, commit 6741444a63ee, Release)",
+  "negative_controls_total": 8,
+  "negative_controls_rejected": 8,
+  "all_semantic_rejections": true,
+  "multiline_sorry_gate_verified": true,
+  "live_sorry_probe_caught": true,
+  "mean_compile_ms": 1807.9,
+  "controls": [
+    {
+      "id": "NC01",
+      "file": "NC01_dimexpr_inhomogeneous_add.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "not definitionally equal",
+        "rfl"
+      ],
+      "compile_ms": 1586.4,
+      "diagnostic": "formal_lean4\\negative_controls\\NC01_dimexpr_inhomogeneous_add.lean:34:2: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "id": "NC02",
+      "file": "NC02_dimexpr_wrong_target_dim.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "not definitionally equal",
+        "rfl"
+      ],
+      "compile_ms": 1504.7,
+      "diagnostic": "formal_lean4\\negative_controls\\NC02_dimexpr_wrong_target_dim.lean:31:2: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "id": "NC03",
+      "file": "NC03_grid64_pad36_underflow.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "rfl",
+        "omega could not prove"
+      ],
+      "compile_ms": 1460.7,
+      "diagnostic": "formal_lean4\\negative_controls\\NC03_grid64_pad36_underflow.lean:17:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "NC04",
+      "file": "NC04_same_frame_noise_unbiased_false.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "omega could not prove"
+      ],
+      "compile_ms": 1172.2,
+      "diagnostic": "formal_lean4\\negative_controls\\NC04_same_frame_noise_unbiased_false.lean:19:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "NC05",
+      "file": "NC05_reynolds_orr_missing_nonzero_enstrophy.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "omega could not prove"
+      ],
+      "compile_ms": 1722.4,
+      "diagnostic": "formal_lean4\\negative_controls\\NC05_reynolds_orr_missing_nonzero_enstrophy.lean:21:39: error: omega could not prove the goal:"
+    },
+    {
+      "id": "NC06",
+      "file": "NC06_euler_gamma_missing_nonzero_grad_rho.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "omega could not prove"
+      ],
+      "compile_ms": 1669.5,
+      "diagnostic": "formal_lean4\\negative_controls\\NC06_euler_gamma_missing_nonzero_grad_rho.lean:21:39: error: omega could not prove the goal:"
+    },
+    {
+      "id": "NC07",
+      "file": "NC07_fixed_threshold_exposure_invariance_false.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "omega could not prove"
+      ],
+      "compile_ms": 3142.3,
+      "diagnostic": "formal_lean4\\negative_controls\\NC07_fixed_threshold_exposure_invariance_false.lean:23:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "NC08",
+      "file": "NC08_causal_lookahead_leakage_false.lean",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "semantic_markers": [
+        "omega could not prove"
+      ],
+      "compile_ms": 2204.8,
+      "diagnostic": "formal_lean4\\negative_controls\\NC08_causal_lookahead_leakage_false.lean:16:2: error: omega could not prove the goal:"
+    }
+  ]
+}

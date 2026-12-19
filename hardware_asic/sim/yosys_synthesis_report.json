@@ -1,0 +1,63 @@
+{
+  "yosys_version": "Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "targets": {
+    "jlcpcb_ice40up5k": {
+      "device": "Lattice iCE40UP5K-SG48I (LCSC C135942)",
+      "lut4_used": 2076,
+      "lut4_capacity": 5280,
+      "lut4_util_pct": 39.32,
+      "dff_used": 1297,
+      "dsp_mac16_used": 3,
+      "dsp_mac16_capacity": 8,
+      "bram_4k_used": 2,
+      "bram_4k_capacity": 30,
+      "fits_device": true,
+      "total_cells": 4172
+    },
+    "jlcpcb_gowin_gw1nr9": {
+      "device": "Gowin GW1NR-LV9QN88PC6/I5 (LCSC C5799578)",
+      "lut_used": 2090,
+      "alu_used": 857,
+      "lut_capacity": 8640,
+      "lut_util_pct": 34.11,
+      "dff_used": 1257,
+      "fits_device": true,
+      "total_cells": 4596
+    },
+    "wafer_space_gf180mcu_quarter_slot": {
+      "flip_flops": 3212,
+      "combinational_ge": 25675.0,
+      "total_nand2_ge": 46553.0,
+      "gf180mcu_stdcell_area_mm2": 1.3035,
+      "gf180mcu_routed_area_35pct_mm2": 3.7242,
+      "sky130_routed_area_45pct_mm2": 0.7759,
+      "target": "wafer.space GF180MCU Quarter Slot (1.94 x 2.53 mm = 4.91 mm^2, ~4.67 mm^2 usable)",
+      "quarter_slot_util_pct": 79.75,
+      "fits_quarter_slot": true,
+      "total_cells": 31021
+    },
+    "tiny_tapeout_130nm": {
+      "flip_flops": 1501,
+      "combinational_ge": 18756.0,
+      "total_nand2_ge": 28512.5,
+      "gf180mcu_stdcell_area_mm2": 0.7984,
+      "gf180mcu_routed_area_35pct_mm2": 2.281,
+      "sky130_routed_area_45pct_mm2": 0.4752,
+      "target": "Tiny Tapeout SKY130 / IHP SG13G2 (130nm modular tiles)",
+      "estimated_tt_tiles": 30,
+      "recommended_tt_grid": "8x4 (32 tiles, or Lite Lag-1-only 4x2)",
+      "total_cells": 21671
+    }
+  },
+  "golden_q16_verification": {
+    "lag1_clean_enstr": 164419806,
+    "lag1_noisy10pct_enstr": 163741508,
+    "raw_clean_enstr": 163593274,
+    "raw_noisy10pct_enstr": 325137947,
+    "raw_10pct_noise_rel_err": 0.9875,
+    "lag1_10pct_noise_rel_err": 0.0041,
+    "hardware_lag1_suppression_ratio": 239.37,
+    "patch_p6_4x_gain_max_pixel_diff": 1,
+    "patch_p6_4x_gain_max_rel_drift": 0.000977
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema": "werr.phase3.ast_proof_gate.v1",
+  "pool_size": 120,
+  "ground_truth_valid": 60,
+  "ground_truth_defective": 60,
+  "confusion": {
+    "TP": 60,
+    "TN": 60,
+    "FP": 0,
+    "FN": 0
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "specificity": 1.0,
+  "gpu_evaluations_saved_pct": 50.0,
+  "mean_ast_screen_us": 1252.8391667274263,
+  "median_ast_screen_us": 652.3999991259188,
+  "max_ast_screen_us": 6420.400000934023,
+  "total_ast_screen_ms_for_120": 150.34070000729116,
+  "est_gpu_unscreened_s_at_1600ms_cand": 192.0,
+  "est_gpu_screened_s_at_1600ms_cand": 96.15034070000729,
+  "live_lean4_certs_compiled": 6,
+  "live_lean4_certs_target": 6,
+  "mean_lean4_compile_ms": 1733.3260333328628,
+  "category_breakdown": {
+    "valid_lag1_reynolds_orr": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "valid_lag1_batchelor_yaglom": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "valid_lag1_prandtl_ratio": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "valid_dxdy_euler_gamma": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "valid_even_m_zernike": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "valid_rms_levelset": {
+      "total": 10,
+      "accepted": 10,
+      "rejected": 0
+    },
+    "defect_2nd_order_lap2_noise": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_missing_dx_dy": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_grid64_pad_crash": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_fixed_dim_threshold": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_brittle_exact_eq": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_buckingham_pi_mismatch": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_acausal_future_leak": {
+      "total": 8,
+      "accepted": 0,
+      "rejected": 8
+    },
+    "defect_line127_heterogeneous_stack": {
+      "total": 4,
+      "accepted": 0,
+      "rejected": 4
+    }
+  },
+  "local_it98b_aggregate_ast_audit": {
+    "confidentiality_note": "Aggregate AST counts across all 73 discovered families.",
+    "total_feat_nodes_parsed": 73,
+    "line127_stack_in_forward": true,
+    "summary_counts": {
+      "fixed_10pow_threshold_nodes": 18,
+      "exact_eq_or_neq_static_gate_nodes": 19,
+      "hardcoded_t8_or_7frame_nodes": 7,
+      "second_order_laplacian_nodes": 9,
+      "raw_pixel_fd_without_dxdy_nodes": 14,
+      "large_box_or_pad_gt30_nodes": 2
+    },
+    "flagged_node_count_total": 69
+  },
+  "compiled_certificates": [
+    {
+      "func_name": "cand_valid_ro_lag1_00",
+      "inferred_dim": [
+        2,
+        -1,
+        0
+      ],
+      "max_pad": 2,
+      "deriv_order": 1,
+      "lean_verified": true,
+      "lean_compile_ms": 4256.2,
+      "sha256": "eb6c4ae6e77113d8334039447b2f11380cc03e9bd58539152a5ea234df58cddc",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_ro_lag1_00.lean"
+    },
+    {
+      "func_name": "cand_valid_by_lag1_00",
+      "inferred_dim": [
+        2,
+        -1,
+        0
+      ],
+      "max_pad": 2,
+      "deriv_order": 1,
+      "lean_verified": true,
+      "lean_compile_ms": 1125.1,
+      "sha256": "8bdbcfe633598167729879112566b70f5b91fd3340f21ebd405ce95c437403cf",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_by_lag1_00.lean"
+    },
+    {
+      "func_name": "cand_valid_pr_ratio_00",
+      "inferred_dim": [
+        0,
+        0,
+        0
+      ],
+      "max_pad": 2,
+      "deriv_order": 1,
+      "lean_verified": true,
+      "lean_compile_ms": 1026.3,
+      "sha256": "a1a940eb837cde57e2f7e163dec00827fc4008bda02ced4efd9453ed8bc05d76",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_pr_ratio_00.lean"
+    },
+    {
+      "func_name": "cand_valid_euler_gamma_00",
+      "inferred_dim": [
+        0,
+        0,
+        0
+      ],
+      "max_pad": 2,
+      "deriv_order": 1,
+      "lean_verified": true,
+      "lean_compile_ms": 1030.5,
+      "sha256": "104f464caf8f0e718248800741a3898aebbc701feeb146eeda649a47bd0c2d74",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_euler_gamma_00.lean"
+    },
+    {
+      "func_name": "cand_valid_zernike_fourier_00",
+      "inferred_dim": [
+        0,
+        0,
+        0
+      ],
+      "max_pad": 2,
+      "deriv_order": 0,
+      "lean_verified": true,
+      "lean_compile_ms": 1065.5,
+      "sha256": "4fa0235a400a83f1cac8061f54edc964abc929ddfe78ffcef1f39bc55fc267a0",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_zernike_fourier_00.lean"
+    },
+    {
+      "func_name": "cand_valid_rms_levelset_00",
+      "inferred_dim": [
+        0,
+        0,
+        0
+      ],
+      "max_pad": 0,
+      "deriv_order": 0,
+      "lean_verified": true,
+      "lean_compile_ms": 1896.4,
+      "sha256": "699008d7bd159b697fe565d01be32420c577a42670fccd8442d2ab7ba16bebda",
+      "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_rms_levelset_00.lean"
+    }
+  ]
+}
