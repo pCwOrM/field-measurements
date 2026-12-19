@@ -6,15 +6,17 @@ import numpy as np
 
 
 def library(repo):
-    sys.path.insert(0, str(repo / 'experiments/convection'))
-    import convection
-    return convection
+    sys.path.insert(0, str(repo / 'real_pde_the_well_eval'))
+    sys.path.insert(0, str(repo / 'physics_extension'))
+    import run_the_well_later_ablation as rwla
+    import run_the_well_noise_eval as rwe
+    return rwla, rwe
 
 
 def init(repo):
     global c
-    c = library(repo)
-    c._init_program_worker(str(repo / 'experiments/unified_formula_wm/program_patched.py'), 'rb_base')
+    c, _ = library(repo)
+    c._init_program_worker(str(repo / 'unified_formula_wm/program_patched.py'), 'rb_base')
 
 
 def one(row):
@@ -34,7 +36,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     repo = args.repo.resolve()
-    lib = library(repo)
+    _, lib = library(repo)
     d = lib.load_or_stream_the_well_rb(args.cache or lib.DEFAULT_CACHE)
     clips = d['clips4']
     assert clips.shape == (63, 8, 4, 128, 128)

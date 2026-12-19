@@ -1017,7 +1017,7 @@ def run_120_mutation_benchmark(compile_sample_n: int = 6) -> Dict[str, Any]:
     gpu_unscreened_s = (len(pool) * est_gpu_ms_per_cand) / 1e3
     gpu_screened_s = (tp * est_gpu_ms_per_cand + total_ast_ms) / 1e3
 
-    local_it98b = audit_local_it98b_aggregate(pathlib.Path(r"unified_formula_wm/program_upstream_base.py"))
+    local_it98b = audit_local_it98b_aggregate(REPO_ROOT / "unified_formula_wm" / "program_upstream_base.py")
 
     telemetry = {
         "schema": "werr.phase3.ast_proof_gate.v1",

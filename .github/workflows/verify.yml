@@ -24,6 +24,7 @@ jobs:
           python cross_domain_benchmarks/test_cross_domain_benchmarks.py
           python real_pde_the_well_eval/test_convection_5draw_loo.py
           python real_pde_the_well_eval/test_the_well_later_ablation.py
+          python real_wetlab_cell_painting/test_jump_cp_wetlab.py
           python real_wetlab_cell_painting/test_jump_cp_dl_baselines.py
 
   verify-lean4:
@@ -34,7 +35,7 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Compile all 4 standalone Lean 4.21.0 modules (86 public theorems, 0 sorry)
+      - name: Compile all 4 standalone Lean 4.21.0 algebraic modules (0 sorry)
         run: |
           lean --version
           for f in formal_lean4/*.lean; do

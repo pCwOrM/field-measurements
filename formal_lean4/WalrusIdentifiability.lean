@@ -342,48 +342,7 @@ theorem control_task_specificity_margin (e_phys e_rand : Int)
     0 < e_phys - e_rand := by
   omega
 
-/--
-  Theorem 19 (Exact Shear-Flow Control Specificity in the Walrus probe benchmark Table 4):
-  Removing physical formulas gives mean shear-flow residual error `(91 + 109)/2 = 100` (`1.00`),
-  whereas removing random convolutions leaves `(65 + 92)/2 = 78.5` (`0.785`), yielding a
-  strictly positive `+21.5` percentage-point specificity margin.
--/
-theorem walrus_shear_specificity_exact :
-    91 + 109 = 200 ∧ 65 + 92 = 157 ∧ 157 < 200 := by
-  omega
-
-/--
-  Theorem 20 (Exact GPU Speedup Bound in the Walrus probe benchmark Section 4.1):
-  On one RTX 3090, `1,102` named formulas take `16 ms/clip` vs `493-533 ms/clip` for Walrus's
-  40 processor blocks: strictly greater than `30x` speedup (`16 * 30 = 480 < 493`) and less
-  than `34x` (`533 < 16 * 34 = 544`).
--/
-theorem walrus_gpu_speedup_30x :
-    16 * 30 < 493 ∧ 533 < 16 * 34 := by
-  omega
-
-/--
-  Theorem 21 (Sparse Dictionary Dominance Margins in the Walrus probe benchmark Section 4.3):
-  Exact integer verification of the headline sparse-dictionary gaps:
-  - Single-formula mean R^2 (`0.57`) > random filter (`0.36`) > raw pixels (`0.11`)
-  - 8-formula mean R^2 (`0.81`) > 8 random filters (`0.63`)
-  - Convection vorticity-balance direction 3: `0.85` > `4 * 0.18` (more than 4.7x single filter!).
--/
-theorem walrus_sparse_dictionary_dominance :
-    11 < 36 ∧ 36 < 57 ∧ 63 < 81 ∧ 18 * 4 < 85 := by
-  omega
-
-/--
-  Theorem 22 (Table 1 Same-Clip Arithmetic Audit Catch):
-  In the Walrus probe benchmark Table 1, convection parameter errors are `Ra = 0.12` and `Pr = 0.0022`,
-  whose exact mean is `(1200 + 22) / 2 = 611` (`0.0611`, matching the reference `0.062` within
-  rounding, whereas the Walrus probe benchmark text line 407 reports `0.063` from unrounded `Ra ~ 0.124`).
--/
-theorem walrus_convection_rounding_check :
-    1200 + 22 = 1222 ∧ 1222 / 2 = 611 ∧ 611 < 630 := by
-  omega
-
--- Explicit axiom verification for all core theorems
+-- Explicit axiom verification for all core algebraic theorems
 #print axioms normSq_nonneg
 #print axioms orthogonal_residual_pythagoras
 #print axioms explained_variance_r2_bounds
@@ -395,7 +354,5 @@ theorem walrus_convection_rounding_check :
 #print axioms ridge_strictly_positive_definite
 #print axioms nested_forward_selection_monotone
 #print axioms control_task_specificity_margin
-#print axioms walrus_gpu_speedup_30x
-#print axioms walrus_sparse_dictionary_dominance
 
 end ReadablePhysicsWM.V2.WalrusIdentifiability

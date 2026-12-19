@@ -57,8 +57,11 @@ def test_03_materials_blind_phi_and_biology_ablation_pass() -> None:
     bio = run_cell_painting_benchmark()
     b = mat["blind_phi_only"]
     assert mat["n_train_alloys"] > mat["blind_phi_feature_dim"], "Must have n_train > p!"
-    assert b["mobility_log10_M_noise5pct"]["r2"] > 0.75, b["mobility_log10_M_noise5pct"]
-    assert b["interface_log10_eps_noise5pct"]["r2"] > 0.75, b["interface_log10_eps_noise5pct"]
+    assert b["mobility_log10_M_clean"]["r2"] > 0.95, b["mobility_log10_M_clean"]
+    assert b["mobility_log10_M_clean_to_noise5pct"]["r2"] < 0.75, b["mobility_log10_M_clean_to_noise5pct"]
+    assert b["mobility_log10_M_noise5pct"]["r2"] > 0.90, b["mobility_log10_M_noise5pct"]
+    assert b["interface_log10_eps_clean_to_noise5pct"]["r2"] > 0.85, b["interface_log10_eps_clean_to_noise5pct"]
+    assert b["interface_log10_eps_noise5pct"]["r2"] > 0.90, b["interface_log10_eps_noise5pct"]
     assert bio["cross_plate_gain_shift_accuracy_patched_rms_only"] > bio["cross_plate_gain_shift_accuracy_fixed_thresholds"] + 0.25, bio
     assert bio["cross_plate_gain_shift_accuracy_patched_rms_zernike"] >= 0.90, bio
     print(

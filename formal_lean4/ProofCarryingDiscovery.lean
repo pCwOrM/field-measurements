@@ -164,17 +164,6 @@ theorem prescreen_strict_compute_savings
     rw [← Nat.add_mul, Nat.sub_add_cancel hRK]
   omega
 
-/--
-  Theorem 13 (Concrete 50% Rejection Speedup Bound):
-  When Stage-1 rejects half the pool (`K = 12, R = 6`, matching our 12-candidate benchmark)
-  with CPU gate cost `1` unit vs GPU scoring cost `1000` units, pre-screening saves `5,988`
-  cost units (nearly 2x faster with 100% proof soundness).
--/
-theorem concrete_12_candidate_savings :
-    12 * 1 + (12 - 6) * 1000 < 12 * 1000 ∧
-    12 * 1000 - (12 * 1 + 6 * 1000) = (5988 : Nat) := by
-  decide
-
 /-! ## Section 3: Materials Science (Cahn-Hilliard Mass Conservation & LSW Coarsening) -/
 
 /-- Theorem 14 (Discrete Cahn-Hilliard Flux-Form Mass Conservation):
@@ -283,14 +272,6 @@ theorem cell_painting_dimensionless_threshold_invariant (x r tau g : Int) (hg : 
     above threshold (`50 > 10`), explaining why Patch P3 is essential for *Cell Painting*. -/
 theorem fixed_threshold_breaks_under_10x_gain :
     ¬ ((5 : Int) > 10) ∧ (10 * 5 > (10 : Int)) := by
-  decide
-
-/-- Theorem 20 (5-Channel Cell Painting Embedding Dimension Consistency):
-    Mapping the 5 Broad JUMP-CP fluorescence channels (DNA, ER, RNA, AGP, Mito) directly
-    into `it98b`'s 12-channel tensor leaves `7` channels cleanly available for velocity/orientation
-    or zero-padding (`5 + 7 = 12`), requiring zero architecture modification. -/
-theorem cell_painting_5ch_fits_12ch_tensor :
-    (5 : Nat) + 7 = 12 ∧ 5 ≤ 12 := by
   decide
 
 /-! ## Mandatory Kernel Axiom Audit (`0 sorry`, Standard Axioms Only) -/

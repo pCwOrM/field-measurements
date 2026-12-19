@@ -15,9 +15,13 @@ Direct, drop-in integration of:
 (`active_matter`, `shear_flow`, `rayleigh_benard`), plus selectable readout modes:
   - `mode="unified_1126"` (default): all 77 families (`1,102 + 24 = 1,126` outputs),
   - `mode="base_1102"`: hardened 73-family core only (`1,102` outputs),
-  - `mode="noise_shield_24"`: zero-shot noise-shield subspace only (`24` outputs,
-    achieving `7.48x-9.44x` lower `log10 Ra` error on real *The Well* RB under
-    `5%-10%` unseen sensor noise without noise retraining).
+  - `mode="reduced_20"`: 20-output noise-robust subset of `Family 74..77` (omitting the
+    four single-frame gradient-energy diagnostics at indices `[0, 4, 6, 10]`; achieves
+    `0.3687` vs. `2.3892` `log10 Ra` MAE on The Well Rayleigh-Benard at 10% noise after
+    clean calibration),
+  - `mode="noise_shield_24"`: full 24-output extension (`Family 74..77`; includes the
+    four single-frame diagnostics, which improve clean-calibration `log10 Pr` to `0.1959`
+    at 10% noise while raising `log10 Ra` to `3.8952`).
 """
 
 from __future__ import annotations
@@ -72,7 +76,7 @@ class UnifiedBestStrategy(nn.Module):
         anisotropic_euler_dxdy: bool = True,
     ) -> None:
         super().__init__()
-        if mode not in ("unified_1126", "base_1102", "noise_shield_24"):
+        if mode not in ("unified_1126", "base_1102", "reduced_20", "noise_shield_24"):
             raise ValueError(f"Unsupported mode: {mode}")
         self.mode = mode
         self.base = PatchedBaseStrategy()
@@ -93,6 +97,13 @@ class UnifiedBestStrategy(nn.Module):
         return_list: bool = False,
     ) -> Union[List[torch.Tensor], torch.Tensor]:
         B = inp["x"].shape[0]
+        if self.mode == "reduced_20":
+            ext24 = compute_families_74_77_torch(inp)
+            keep_idx = [i for i in range(24) if i not in (0, 4, 6, 10)]
+            ext20 = ext24[:, keep_idx]
+            if return_list:
+                return [ext20[:, 0:4], ext20[:, 4:8], ext20[:, 8:14], ext20[:, 14:20]]
+            return ext20
         if self.mode == "noise_shield_24":
             ext24 = compute_families_74_77_torch(inp)
             if return_list:

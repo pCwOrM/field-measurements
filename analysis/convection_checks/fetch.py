@@ -91,8 +91,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True, help='Directory for per-file and combined caches')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    sys.path.insert(0, str(args.repo.resolve() / 'experiments/convection'))
-    import well_data as w
+    sys.path.insert(0, str(args.repo.resolve() / 'real_pde_the_well_eval'))
+    import run_the_well_noise_eval as w
     listing = requests.get(LISTING, timeout=30)
     listing.raise_for_status()
     items = [i for i in listing.json() if any(v in i['path'] for v in ['Rayleigh_1e6_', 'Rayleigh_1e8_', 'Rayleigh_1e10_'])]

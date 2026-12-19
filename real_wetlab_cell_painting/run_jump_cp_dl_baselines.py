@@ -433,9 +433,6 @@ def run_dl_baselines() -> Dict[str, Any]:
 
     out_png = FIG_DIR / "fig9_jump_cp_vs_frozen_dl.png"
     _plot_dl_comparison(report, out_png)
-    flagship_fig = REPO_ROOT / "manuscript_unified_flagship" / "figures" / "fig9_jump_cp_vs_frozen_dl.png"
-    if flagship_fig.parent.is_dir():
-        flagship_fig.write_bytes(out_png.read_bytes())
 
     print("\n=== SAVED ===")
     print("  JSON:", out_json)

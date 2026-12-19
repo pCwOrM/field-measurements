@@ -44,11 +44,21 @@ def run():
     return rows
 
 if __name__ == '__main__':
+    import sys
     rows=run()
-    with Path(__file__).with_name('motion.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
+    csv_path = Path(__file__).with_name('motion.csv')
+    if '--check' in sys.argv:
+        stored = list(csv.DictReader(csv_path.open(encoding='utf-8')))
+        assert len(stored) == len(rows), (len(stored), len(rows))
+        for s, r in zip(stored, rows):
+            for k in ('expected_bias', 'mean_error', 'se', 'mean_absolute_error', 'crossover_pixels'):
+                assert abs(float(s[k]) - float(r[k])) < 1e-12, (k, s[k], r[k])
+        print('motion.csv verified against fresh 256-pair simulation within 1e-12.')
+    else:
+        with csv_path.open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=rows[0])
+            writer.writeheader()
+            writer.writerows(rows)
     for r in rows:
         if r['method']=='cross':
             print('r={correlation:.2f}  shift={shift_pixels}  bias={mean_error:.5f}  MAE={mean_absolute_error:.5f}  crossover={crossover_pixels:.3f}'.format(**r))

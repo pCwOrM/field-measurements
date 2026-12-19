@@ -28,8 +28,8 @@ def main():
     (ROOT / "figures").mkdir(exist_ok=True)
     verify_api_smoke()
     run([sys.executable, "analysis/check_decay.py"])
-    run([sys.executable, "analysis/motion.py"])
-    run([sys.executable, "analysis/convection_checks/mismatched_noise.py"])
+    run([sys.executable, "analysis/motion.py", "--check"])
+    run([sys.executable, "analysis/convection_checks/mismatched_noise.py", "--verify-csv"])
     run([sys.executable, "analysis/figures.py"])
     expected_figs = ["convection.pdf", "motion.pdf", "decay.pdf", "parameters.pdf", "walrus.pdf", "fields.pdf"]
     for name in expected_figs:
@@ -38,6 +38,7 @@ def main():
             print(f"MISSING OR EMPTY FIGURE: {p}")
             sys.exit(1)
     run([sys.executable, "ast_proof_gate/test_ast_proof_gate.py"])
+    run([sys.executable, "physics_extension/test_families_74_77.py"])
     run([sys.executable, "hardware_asic/sim/test_rtl_open.py"])
     print("\nALL OFFLINE VERIFICATION CHECKS PASSED (API + 6/6 figures + decay + motion + AST 120-mutation gate + 5/5 open-hardware RTL tests).")
 

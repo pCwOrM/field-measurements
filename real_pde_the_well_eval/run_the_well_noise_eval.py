@@ -3,16 +3,15 @@
 run_the_well_noise_eval.py
 ==========================
 Phase 3.3: Real Nonlinear Forced Convection Evaluation on `The Well`
-(`polymathic-ai/rayleigh_benard`, 35 Validation HDF5 Files, 105 Independent Trajectories)
+(`polymathic-ai/rayleigh_benard`, 21 Validation HDF5 Files, 63 Independent Trajectories)
 Comparing Patched `it98b.py` (`1,102` Outputs) vs. `Family 74..77` (`24` Outputs) vs.
 Unified `it98b + P1..P7` (`1,126` Outputs) at `0%`, `5%`, and `10%` Gaussian Noise.
 
-Closes `Section 8 Limitation #2` (*Coupled Nonlinear Validation of Families 74-77 on The Well*):
-  - Streams real 8-frame developed-convection clips directly from HuggingFace Hub
-    (`polymathic-ai/rayleigh_benard/data/valid/*.hdf5`) via HTTP Range requests
-    across ALL 35 `(Ra, Pr)` validation files (`Ra in {1e6..1e10}`, `Pr in {0.1..10}`),
-    3 independent trajectories per file (`105` real clips: `70` train trajectories /
-    `35` strictly unseen held-out test trajectories).
+Streams real 8-frame developed-convection clips directly from HuggingFace Hub
+(`polymathic-ai/rayleigh_benard/data/valid/*.hdf5`) via HTTP Range requests
+across the 21 balanced `(Ra, Pr)` validation files (`Ra in {1e6, 1e8, 1e10}`, `Pr in {0.1..10}`),
+3 independent trajectories per file (`63` real clips: `42` train trajectories /
+`21` strictly unseen held-out test trajectories).
   - Applies our confidentiality-preserving local patcher (`apply_it98b_patches.py`) to
     the in-repo merged `v2/unified_formula_wm/program_patched.py` (falling back to local patcher if needed).
   - Evaluates BOTH:
@@ -172,22 +171,12 @@ def load_or_stream_the_well_rb(cache_path: pathlib.Path = DEFAULT_CACHE) -> Dict
 
 
 def _load_patched_it98b_model():
-    """Load merged in-repo `v2/unified_formula_wm/program_patched.py` (or fallback to local patcher)."""
+    """Load merged in-repo `unified_formula_wm/program_patched.py`."""
     import torch
 
-    in_repo_patched = REPO_ROOT / "unified_formula_wm" / "program_patched.py"
-    if in_repo_patched.is_file():
-        target = in_repo_patched
-    else:
-        if not LOCAL_IT98B.exists():
-            raise FileNotFoundError(f"Neither {in_repo_patched} nor local {LOCAL_IT98B} found.")
-        SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
-        patcher = REPO_ROOT / "camera_ready_pack" / "apply_it98b_patches.py"
-        subprocess.run(
-            [sys.executable, str(patcher), str(LOCAL_IT98B), "-o", str(PATCHED_IT98B_SCRATCH)],
-            check=True,
-        )
-        target = PATCHED_IT98B_SCRATCH
+    target = REPO_ROOT / "unified_formula_wm" / "program_patched.py"
+    if not target.is_file():
+        raise FileNotFoundError(f"Expected patched base program at {target}.")
     spec = importlib.util.spec_from_file_location("it98b_patched_local", str(target))
     mod = importlib.util.module_from_spec(spec)
     assert spec and spec.loader

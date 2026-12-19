@@ -20,8 +20,8 @@ def main():
     args=parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     if args.repo:
-        sys.path.insert(0,str(args.repo.resolve()/'experiments/convection'))
-        import well_data as w
+        sys.path.insert(0,str(args.repo.resolve()/'real_pde_the_well_eval'))
+        import run_the_well_noise_eval as w
     else:
         import dual as w
     start=time.monotonic()

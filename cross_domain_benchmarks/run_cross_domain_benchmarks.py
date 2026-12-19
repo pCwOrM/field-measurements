@@ -321,8 +321,10 @@ def run_materials_benchmark() -> Dict[str, object]:
 
     # Strictly held-out evaluation on alloys [60:100] (40 unseen alloys!)
     pM_bc, maeM_bc, seM_bc, r2M_bc, _ = _nested_holdout_ridge(Xb_c_a[:n_train], y_M[:n_train], Xb_c_a[n_train:], y_M[n_train:])
+    pM_bcn, maeM_bcn, seM_bcn, r2M_bcn, _ = _nested_holdout_ridge(Xb_c_a[:n_train], y_M[:n_train], Xb_n_a[n_train:], y_M[n_train:])
     pM_bn, maeM_bn, seM_bn, r2M_bn, _ = _nested_holdout_ridge(Xb_n_a[:n_train], y_M[:n_train], Xb_n_a[n_train:], y_M[n_train:])
     pE_bc, maeE_bc, seE_bc, r2E_bc, _ = _nested_holdout_ridge(Xb_c_a[:n_train], y_E[:n_train], Xb_c_a[n_train:], y_E[n_train:])
+    pE_bcn, maeE_bcn, seE_bcn, r2E_bcn, _ = _nested_holdout_ridge(Xb_c_a[:n_train], y_E[:n_train], Xb_n_a[n_train:], y_E[n_train:])
     pE_bn, maeE_bn, seE_bn, r2E_bn, _ = _nested_holdout_ridge(Xb_n_a[:n_train], y_E[:n_train], Xb_n_a[n_train:], y_E[n_train:])
 
     # Secondary ablation: joint (phi, mu) simulation-field observation
@@ -338,8 +340,10 @@ def run_materials_benchmark() -> Dict[str, object]:
         "max_mass_conservation_drift": max_mass_drift,
         "blind_phi_only": {
             "mobility_log10_M_clean": {"mae": round(maeM_bc, 4), "se": round(seM_bc, 4), "r2": round(r2M_bc, 4)},
+            "mobility_log10_M_clean_to_noise5pct": {"mae": round(maeM_bcn, 4), "se": round(seM_bcn, 4), "r2": round(r2M_bcn, 4)},
             "mobility_log10_M_noise5pct": {"mae": round(maeM_bn, 4), "se": round(seM_bn, 4), "r2": round(r2M_bn, 4)},
             "interface_log10_eps_clean": {"mae": round(maeE_bc, 4), "se": round(seE_bc, 4), "r2": round(r2E_bc, 4)},
+            "interface_log10_eps_clean_to_noise5pct": {"mae": round(maeE_bcn, 4), "se": round(seE_bcn, 4), "r2": round(r2E_bcn, 4)},
             "interface_log10_eps_noise5pct": {"mae": round(maeE_bn, 4), "se": round(seE_bn, 4), "r2": round(r2E_bn, 4)},
         },
         "joint_phi_mu_simulation_ablation": {

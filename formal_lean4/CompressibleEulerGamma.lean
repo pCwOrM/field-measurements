@@ -475,16 +475,6 @@ theorem widened_gamma_range_subsumes_raw (q_milli : Int)
     900 < q_milli ∧ q_milli < 2500 := by
   omega
 
-/--
-  Theorem 22 (Exact Headline Verification of Unseen-Gas Extrapolation):
-  On unseen compressible gases, zero-fit polytropic formula error `0.061` (`61` milli-units)
-  is more than `4.5x` lower than ridge on all 1,102 features (`0.280`, `280` milli-units)
-  and more than `49x` lower than ridge without the exponent family (`3.000`, `3000` milli-units).
--/
-theorem unseen_gas_gamma_dominance :
-    61 * 4 < 280 ∧ 61 * 49 < 3000 ∧ 10 * 10 < 104 := by
-  omega
-
 -- Explicit axiom verification for all key theorems (must show only standard axioms or none)
 #print axioms isentropic_exact_ratio
 #print axioms isentropic_anisotropic_cancellation
@@ -500,6 +490,6 @@ theorem unseen_gas_gamma_dominance :
 #print axioms ideal_gas_total_energy_pos
 #print axioms internal_energy_antitone_in_gamma
 #print axioms histogram_quantile_bounds
-#print axioms unseen_gas_gamma_dominance
+#print axioms widened_gamma_range_subsumes_raw
 
 end ReadablePhysicsWM.V2.CompressibleEulerGamma

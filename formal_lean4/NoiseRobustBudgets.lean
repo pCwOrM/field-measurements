@@ -7,12 +7,12 @@
     1. Exact 1st-Order Conservation Budget Recovery (`Family 74..76`):
        Reynolds-Orr viscosity (nu), Batchelor-Yaglom diffusivity (D), Shraiman-Siggia
        Prandtl ratio (Pr = nu / kappa), field-amplitude scale invariance, and dt invariance.
-    2. Exact Mechanism of the 56x Prandtl Noise Spike:
+    2. Exact Mechanism of Multi-Scale Laplacian Attenuation Under Noise:
        - Pointwise 2nd-order Laplacian OLS strictly underestimates diffusivity under
          additive noise variance N2 > 0.
        - When momentum and scalar share identical wavenumber (k_u = k_s), biases
          accidentally cancel; under real scale separation (k_s != k_u), attenuation
-         diverges as (k_s / k_u)^4 (e.g., 3^4 = 81x!).
+         diverges as (k_s / k_u)^4.
        - Exact finite-difference noise-variance stencil separation: 2D 5-point Laplacian
          amplifies variance by `20 / h^2` relative to 2D 1st-order centered gradient
          (>= 8,000x on a 128x128 domain with 1/h >= 20).
@@ -147,7 +147,7 @@ theorem prandtl_ratio_dt_invariant
     _ = (neg_dE_dt * Gt) * (Omega * (c * neg_dVt_dt)) := by
           rw [Int.mul_left_comm c Omega neg_dVt_dt]
 
-/-! ## Section 2: Mechanism of the 2nd-Order Laplacian 56x Prandtl Noise Spike -/
+/-! ## Section 2: Mechanism of Multi-Scale 2nd-Order Laplacian Attenuation -/
 
 /--
   Theorem 6 (Strict Attenuation Bias of Pointwise Laplacian OLS):
@@ -201,15 +201,6 @@ theorem lap2_multiscale_k4_strict_asymmetry
   have hmul : ku4 * N < ks4 * N := Int.mul_lt_mul_of_pos_right h4 hN
   rw [Int.mul_add, Int.mul_add, Int.mul_comm ku4 ks4]
   omega
-
-/--
-  Theorem 9 (Concrete k_s / k_u = 3 Scale-Separation Factor = 81x):
-  When thermal plumes have 3x the wavenumber of convection rolls, the Laplacian signal
-  power ratio `(k_s / k_u)^4` is exactly `81`, explaining the order-of-magnitude (`56x`)
-  Prandtl explosion under observation noise.
--/
-theorem lap2_k3_signal_ratio_81 :
-    (3 * 3) * (3 * 3) = (81 : Int) := by decide
 
 /--
   Theorem 10 (Exact 1D Finite-Difference Stencil Noise-Variance Separation = 12 / h^2):

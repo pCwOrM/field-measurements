@@ -13,15 +13,15 @@
   "recall": 1.0,
   "specificity": 1.0,
   "gpu_evaluations_saved_pct": 50.0,
-  "mean_ast_screen_us": 1252.8391667274263,
-  "median_ast_screen_us": 652.3999991259188,
-  "max_ast_screen_us": 6420.400000934023,
-  "total_ast_screen_ms_for_120": 150.34070000729116,
+  "mean_ast_screen_us": 678.7908334445092,
+  "median_ast_screen_us": 397.55000034347177,
+  "max_ast_screen_us": 3089.9000012141187,
+  "total_ast_screen_ms_for_120": 81.4549000133411,
   "est_gpu_unscreened_s_at_1600ms_cand": 192.0,
-  "est_gpu_screened_s_at_1600ms_cand": 96.15034070000729,
+  "est_gpu_screened_s_at_1600ms_cand": 96.08145490001334,
   "live_lean4_certs_compiled": 6,
   "live_lean4_certs_target": 6,
-  "mean_lean4_compile_ms": 1733.3260333328628,
+  "mean_lean4_compile_ms": 1689.875499999592,
   "category_breakdown": {
     "valid_lag1_reynolds_orr": {
       "total": 10,
@@ -97,7 +97,7 @@
   "local_it98b_aggregate_ast_audit": {
     "confidentiality_note": "Aggregate AST counts across all 73 discovered families.",
     "total_feat_nodes_parsed": 73,
-    "line127_stack_in_forward": true,
+    "line127_stack_in_forward": false,
     "summary_counts": {
       "fixed_10pow_threshold_nodes": 18,
       "exact_eq_or_neq_static_gate_nodes": 19,
@@ -119,7 +119,7 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 4256.2,
+      "lean_compile_ms": 4431.6,
       "sha256": "eb6c4ae6e77113d8334039447b2f11380cc03e9bd58539152a5ea234df58cddc",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_ro_lag1_00.lean"
     },
@@ -133,7 +133,7 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1125.1,
+      "lean_compile_ms": 1133.4,
       "sha256": "8bdbcfe633598167729879112566b70f5b91fd3340f21ebd405ce95c437403cf",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_by_lag1_00.lean"
     },
@@ -147,7 +147,7 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1026.3,
+      "lean_compile_ms": 1176.6,
       "sha256": "a1a940eb837cde57e2f7e163dec00827fc4008bda02ced4efd9453ed8bc05d76",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_pr_ratio_00.lean"
     },
@@ -161,7 +161,7 @@
       "max_pad": 2,
       "deriv_order": 1,
       "lean_verified": true,
-      "lean_compile_ms": 1030.5,
+      "lean_compile_ms": 1156.3,
       "sha256": "104f464caf8f0e718248800741a3898aebbc701feeb146eeda649a47bd0c2d74",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_euler_gamma_00.lean"
     },
@@ -175,7 +175,7 @@
       "max_pad": 2,
       "deriv_order": 0,
       "lean_verified": true,
-      "lean_compile_ms": 1065.5,
+      "lean_compile_ms": 1095.5,
       "sha256": "4fa0235a400a83f1cac8061f54edc964abc929ddfe78ffcef1f39bc55fc267a0",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_zernike_fourier_00.lean"
     },
@@ -189,7 +189,7 @@
       "max_pad": 0,
       "deriv_order": 0,
       "lean_verified": true,
-      "lean_compile_ms": 1896.4,
+      "lean_compile_ms": 1145.9,
       "sha256": "699008d7bd159b697fe565d01be32420c577a42670fccd8442d2ab7ba16bebda",
       "file": "ast_proof_gate/generated_ast_certificates/ASTCert_cand_valid_rms_levelset_00.lean"
     }

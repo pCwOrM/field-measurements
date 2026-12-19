@@ -3,7 +3,7 @@
 run_the_well_later_ablation.py
 ==============================
 Rayleigh-Benard Later-Program Calibration Ablation:
-8-Way Controlled Ablation on Real `The Well` Rayleigh-Benard Convection
+9-Dictionary Controlled Ablation on Real `The Well` Rayleigh-Benard Convection
 (`polymathic-ai/rayleigh_benard`, 21 HDF5 regimes spanning Ra in {1e6, 1e8, 1e10}
 x Pr in {0.1, 0.2, 0.5, 1, 2, 5, 10}; 63 independent trajectories: 42 train / 21 unseen test).
 
@@ -482,7 +482,7 @@ def run_later_ablation() -> Dict[str, Any]:
     pr_zs10_u20 = zeroshot["log10_Pr"]["fam74_77_unbiased20"]["noise_10pct"]["log10_mae"]
 
     report: Dict[str, Any] = {
-        "benchmark": "Real The Well Rayleigh-Benard 8-Way Evolutionary vs. Analytical Shield Ablation",
+        "benchmark": "Real The Well Rayleigh-Benard 9-Dictionary Evolutionary vs. Analytical Extension Ablation",
         "dataset": "polymathic-ai/rayleigh_benard (valid split, 21 HDF5 regimes x 3 trajectories = 63 real clips)",
         "split": {"n_train_trajectories": int(tr_mask.sum()), "n_test_trajectories": int(te_mask.sum())},
         "program_summary": program_summary,
@@ -496,7 +496,7 @@ def run_later_ablation() -> Dict[str, Any]:
             "pr_mae_it125a_over_fam74_77_all24": round(pr_zs10_it125a / max(1e-9, pr_zs10_f74), 2),
         },
         "upstream_realpdebench_note": {
-            "source": "Kamer Ali Yuksel physwm_later_programs/README.md (Table 24 / search monitor)",
+            "source": "Upstream companion RealPDEBench search monitor (it98b, it111b, it121a, it125a)",
             "active_fluid_qu_noise_error": {"it98b": 0.108, "it111b": 0.105, "it121a": 0.084, "it125a": 0.067, "JEPA_Qu": 0.079, "DISCO_Qu": 0.057},
             "realpdebench_forced_cyl_freq_error": {"it98b": 0.065, "it111b": 0.062, "it121a": 0.076, "it125a": 0.085},
             "realpdebench_free_cyl_mass_ratio_error": {"it98b": 0.564, "it111b": 0.592, "it121a": 0.899, "it125a": 0.714},
@@ -509,10 +509,6 @@ def run_later_ablation() -> Dict[str, Any]:
 
     out_png = FIG_DIR / "fig8_the_well_evolution_vs_analytical_shield.png"
     _plot_ablation_figure(report, out_png)
-    # Also copy into flagship figures directory so Nature manuscript can include it directly
-    flagship_fig = REPO_ROOT / "manuscript_unified_flagship" / "figures" / "fig8_the_well_evolution_vs_analytical_shield.png"
-    if flagship_fig.parent.is_dir():
-        flagship_fig.write_bytes(out_png.read_bytes())
 
     print("\n=== SAVED ===", flush=True)
     print("  JSON:", out_json)

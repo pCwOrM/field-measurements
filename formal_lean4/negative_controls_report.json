@@ -5,7 +5,7 @@
   "all_semantic_rejections": true,
   "multiline_sorry_gate_verified": true,
   "live_sorry_probe_caught": true,
-  "mean_compile_ms": 1807.9,
+  "mean_compile_ms": 884.4,
   "controls": [
     {
       "id": "NC01",
@@ -16,8 +16,8 @@
         "not definitionally equal",
         "rfl"
       ],
-      "compile_ms": 1586.4,
-      "diagnostic": "formal_lean4\\negative_controls\\NC01_dimexpr_inhomogeneous_add.lean:34:2: error: tactic 'rfl' failed, the left-hand side"
+      "compile_ms": 846.6,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC01_dimexpr_inhomogeneous_add.lean:34:2: error: tactic 'rfl' failed, the left-hand side"
     },
     {
       "id": "NC02",
@@ -28,8 +28,8 @@
         "not definitionally equal",
         "rfl"
       ],
-      "compile_ms": 1504.7,
-      "diagnostic": "formal_lean4\\negative_controls\\NC02_dimexpr_wrong_target_dim.lean:31:2: error: tactic 'rfl' failed, the left-hand side"
+      "compile_ms": 1060.6,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC02_dimexpr_wrong_target_dim.lean:31:2: error: tactic 'rfl' failed, the left-hand side"
     },
     {
       "id": "NC03",
@@ -40,8 +40,8 @@
         "rfl",
         "omega could not prove"
       ],
-      "compile_ms": 1460.7,
-      "diagnostic": "formal_lean4\\negative_controls\\NC03_grid64_pad36_underflow.lean:17:2: error: omega could not prove the goal:"
+      "compile_ms": 962.4,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC03_grid64_pad36_underflow.lean:17:2: error: omega could not prove the goal:"
     },
     {
       "id": "NC04",
@@ -51,8 +51,8 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 1172.2,
-      "diagnostic": "formal_lean4\\negative_controls\\NC04_same_frame_noise_unbiased_false.lean:19:2: error: omega could not prove the goal:"
+      "compile_ms": 725.1,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC04_same_frame_noise_unbiased_false.lean:19:2: error: omega could not prove the goal:"
     },
     {
       "id": "NC05",
@@ -62,8 +62,8 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 1722.4,
-      "diagnostic": "formal_lean4\\negative_controls\\NC05_reynolds_orr_missing_nonzero_enstrophy.lean:21:39: error: omega could not prove the goal:"
+      "compile_ms": 787.9,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC05_reynolds_orr_missing_nonzero_enstrophy.lean:21:39: error: omega could not prove the goal:"
     },
     {
       "id": "NC06",
@@ -73,8 +73,8 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 1669.5,
-      "diagnostic": "formal_lean4\\negative_controls\\NC06_euler_gamma_missing_nonzero_grad_rho.lean:21:39: error: omega could not prove the goal:"
+      "compile_ms": 839.7,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC06_euler_gamma_missing_nonzero_grad_rho.lean:21:39: error: omega could not prove the goal:"
     },
     {
       "id": "NC07",
@@ -84,8 +84,8 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 3142.3,
-      "diagnostic": "formal_lean4\\negative_controls\\NC07_fixed_threshold_exposure_invariance_false.lean:23:2: error: omega could not prove the goal:"
+      "compile_ms": 933.8,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC07_fixed_threshold_exposure_invariance_false.lean:23:2: error: omega could not prove the goal:"
     },
     {
       "id": "NC08",
@@ -95,8 +95,8 @@
       "semantic_markers": [
         "omega could not prove"
       ],
-      "compile_ms": 2204.8,
-      "diagnostic": "formal_lean4\\negative_controls\\NC08_causal_lookahead_leakage_false.lean:16:2: error: omega could not prove the goal:"
+      "compile_ms": 919.1,
+      "diagnostic": "C:\\Users\\maat\\Documents\\antigravity\\field-measurements\\formal_lean4\\negative_controls\\NC08_causal_lookahead_leakage_false.lean:16:2: error: omega could not prove the goal:"
     }
   ]
 }

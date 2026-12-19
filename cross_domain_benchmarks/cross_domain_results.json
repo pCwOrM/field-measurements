@@ -13,6 +13,11 @@
         "se": 0.0041,
         "r2": 0.9787
       },
+      "mobility_log10_M_clean_to_noise5pct": {
+        "mae": 0.1461,
+        "se": 0.0206,
+        "r2": 0.6917
+      },
       "mobility_log10_M_noise5pct": {
         "mae": 0.057,
         "se": 0.0071,
@@ -22,6 +27,11 @@
         "mae": 0.0171,
         "se": 0.0036,
         "r2": 0.9575
+      },
+      "interface_log10_eps_clean_to_noise5pct": {
+        "mae": 0.0284,
+        "se": 0.0046,
+        "r2": 0.9127
       },
       "interface_log10_eps_noise5pct": {
         "mae": 0.0148,

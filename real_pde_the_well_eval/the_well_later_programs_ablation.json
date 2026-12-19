@@ -1,5 +1,5 @@
 {
-  "benchmark": "Real The Well Rayleigh-Benard 8-Way Evolutionary vs. Analytical Shield Ablation",
+  "benchmark": "Real The Well Rayleigh-Benard 9-Dictionary Evolutionary vs. Analytical Extension Ablation",
   "dataset": "polymathic-ai/rayleigh_benard (valid split, 21 HDF5 regimes x 3 trajectories = 63 real clips)",
   "split": {
     "n_train_trajectories": 42,
@@ -728,7 +728,7 @@
     "pr_mae_it125a_over_fam74_77_all24": 3.11
   },
   "upstream_realpdebench_note": {
-    "source": "Kamer Ali Yuksel physwm_later_programs/README.md (Table 24 / search monitor)",
+    "source": "Upstream companion RealPDEBench search monitor (it98b, it111b, it121a, it125a)",
     "active_fluid_qu_noise_error": {
       "it98b": 0.108,
       "it111b": 0.105,
