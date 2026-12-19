@@ -7,3 +7,5 @@ data/
 *.aux
 *.log
 *.out
+
+ast_proof_gate/generated_ast_certificates/ASTCert_ast_*.lean
